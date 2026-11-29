@@ -255,7 +255,8 @@ def preflight(io, need_cloud=True):
     if t - s.get("sport_t", 0) > .5: bad.append("khong co rt/sportmodestate")
     if t - s.get("odom_t", 0) > .3: bad.append("khong co rt/utlidar/robot_odom")
     if need_cloud and t - s.get("cloud_t", 0) > 1.0: bad.append("khong co rt/utlidar/cloud (LiDAR la may quet chong va, bat buoc)")
-    if t - s.get("remote_seen", 0) > 1.0: bad.append("khong thay remote (rt/wirelesscontroller)")
+    # 29/11 tren cho: rt/wirelesscontroller CHI phat khi can/nut thay doi (dung yen -> im lang), nen "khong thay" != mat song.
+    # Bang chung co song = buoc gat can remote truoc khi chay (bat buoc, ben duoi).
     if t - s.get("low_t", 0) > 2.0 or s.get("batt") is None: bad.append("khong co rt/lf/lowstate")
     if bad: return bad
     if s["batt"] < BAT_MIN: bad.append("pin %d %% < %d" % (s["batt"], BAT_MIN))
@@ -271,7 +272,7 @@ def danger(io, u, home):
     s, t = io.st, io.now()
     if t - s["sport_t"] > .5 or t - s["odom_t"] > .2: return "mat trang thai/odom"
     if t - s["cloud_t"] > .6: return "mat LiDAR"
-    if t - s.get("remote_seen", 0) > 1.5: return "mat song remote"
+    # (bo "mat song remote": topic im khi remote khong dong -> dung oan ngay khi chay, 29/11). Gianh quyen van bat o dong duoi.
     if t - s["remote_t"] < 1.0 and s["remote_t"] > 0: return "nguoi gat remote - nhuong"
     if max(abs(s["rpy"][0]), abs(s["rpy"][1])) > TILT_RUN: return "nghieng qua"
     if s["bh"] < .20: return "than thap"

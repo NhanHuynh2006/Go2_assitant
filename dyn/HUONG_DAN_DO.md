@@ -48,13 +48,15 @@ Mỗi bước `--go` sẽ: kiểm tra tự động -> đòi **gạt nhẹ cần 
 `TOI CAM REMOTE` -> BalanceStand -> chạy.
 
 ## 3. Script tự dừng khi
-mất odom > 0.2 s, mất trạng thái > 0.5 s, mất LiDAR > 0.6 s, mất sóng remote > 1.5 s, gạt remote, nghiêng > 20°, thân thấp,
+mất odom > 0.2 s, mất trạng thái > 0.5 s, mất LiDAR > 0.6 s, gạt remote, nghiêng > 20°, thân thấp,
 quá 170 s, ENTER, Ctrl-C, đóng SSH (SIGHUP). Ra ngoài hàng rào 2.2 m hoặc vật trên LiDAR gần hơn ~0.7 m: bỏ đoạn đó, đứng yên.
 Hàng rào dùng odom nhân 1.25 vì odom thô đo thiếu ~18 %.
 
 **Điều script KHÔNG bảo vệ được:** LiDAR L1 gần như mù phía sau thân, mù kính và vật thấp; không thấy bậc thềm xuống; hàng rào
 không biết tường ở đâu. Vì vậy phải có sân trống và người cầm remote. Nếu máy treo cứng, theo tài liệu thứ cấp lệnh Move chỉ
 sống 1 s, nhưng **điều này chưa được kiểm trên con chó này**: coi L2+B là phanh duy nhất.
+
+**Không còn kiểm "mất sóng remote" (29/11):** trên chó này `rt/wirelesscontroller` chỉ phát khi cần hoặc nút thay đổi. Để remote yên thì topic im lặng, nên phép kiểm đó dừng chó oan ngay giây đầu. Bằng chứng còn sóng là bước gạt cần trước khi chạy. Giữ remote trong tầm, pin đầy; phanh vẫn là L2+B, chạy thẳng trong firmware.
 
 ## 4. Dừng đo ngay nếu
 chó trượt, vấp, lắc mạnh, kêu lạ, đi lệch > 30° so với lệnh; tốc độ thật nhanh hơn lệnh rõ rệt (có thể xảy ra: nếu firmware
