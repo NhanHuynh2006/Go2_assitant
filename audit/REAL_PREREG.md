@@ -174,10 +174,10 @@ Không dùng "hơn hẳn" hay "chắc chắn". Không gộp số chó thật v�
 | mục | giá trị |
 |---|---|
 | ngày, nơi, sàn, nhiệt độ | |
-| sha256 `dist/govoice_real_*.tar.gz` | |
-| `~/realprep/verify_*.txt`: ĐẠT? sha256 | |
-| bench Orin: C1 / B1 step p95 (ms), Python / fast.so | |
-| quyết định §3: cloud / depth / fast.so / kẹp | |
+| sha256 `dist/govoice_real_*.tar.gz` | govoice_real_20261129.tar.gz, a1453f10723f55a7… (đã chép lên chó ngày 29/11, MANIFEST khớp) |
+| `~/realprep/verify_*.txt`: ĐẠT? sha256 | **ĐẠT** (29/11 16:16), 07a42fb99d7aa097…; bản sao: results/REALPREP/dog_20261129/ |
+| bench Orin: C1 / B1 step p95 (ms), Python / fast.so | Python: 32,6 / 31,8 (C1+cs 33,6); fast.so aarch64: 27,2 / 25,8. Chế độ nguồn Orin 15 W |
+| quyết định §3: cloud / depth / fast.so / kẹp | fast.so: **KHÔNG dùng** (dề xuất 29/11, chốt trong ngày chạy): Python p95 33 ms < 60 ms (DEPLOY §6), và fast.so trên aarch64 không trùng bit với Python (1/4 thế giới bench đổi kết quả), nên giữ bản Python giống mã đã khoá. Kẹp 0,30/0,15/0,50 (sửa đổi #1). cloud/depth: chốt trong ngày |
 | sha256 `schedule.csv` trong thư mục phiên (phải = cea711d1…) | |
 | firmware Go2, dáng đi (mặc định), tránh vật cản của app: TẮT | |
 | người: remote = R, chạy runner = O, đi bộ = P1, P2, chấm video = V (mã, không tên) | |

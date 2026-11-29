@@ -21,10 +21,14 @@ assert sys.version_info >= (3, 8)
 assert tuple(int(x) for x in numpy.__version__.split(".")[:2]) >= (1, 17), "can numpy >= 1.17 (default_rng)"
 EOF
 python3 deploy/py38check.py nav_local.py nav_prism2.py robot_ros.py robot_real.py isaac_val/cmd_shaper.py \
-    deploy/real_trial.py deploy/replay_perception.py deploy/bench_steps.py | grep -v " OK$" && bad "cu phap" || echo "  OK cu phap"
+    deploy/real_trial.py deploy/replay_perception.py deploy/bench_steps.py > /tmp/py38check.txt 2>&1 || bad "py38check loi chay"
+grep -v " OK$" /tmp/py38check.txt && bad "cu phap" || echo "  OK cu phap"
+python3 -m py_compile nav_local.py nav_prism2.py robot_ros.py robot_real.py isaac_val/cmd_shaper.py deploy/*.py || bad "py_compile"
 echo "== 4. ROS"
+set +u                                   # setup.bash cua ROS dung bien chua dat -> voi set -u script chet im lang (26/11 tren cho)
 source /opt/ros/foxy/setup.bash 2>/dev/null || bad "khong co /opt/ros/foxy"
 source ~/cyclonedds_ws/install/local_setup.bash 2>/dev/null || bad "khong co ~/cyclonedds_ws"
+set -u
 echo "  ROS_DISTRO=$ROS_DISTRO"
 python3 -c "import rclpy, tf2_ros; from sensor_msgs.msg import PointCloud2, Image, CameraInfo, Imu; from nav_msgs.msg import Odometry, Path; from std_msgs.msg import String; print('  OK rclpy/tf2_ros/msgs')" || bad "rclpy/tf2_ros"
 ros2 bag -h >/dev/null 2>&1 && echo "  OK ros2 bag" || bad "khong co ros2 bag (rosbag2)"

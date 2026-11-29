@@ -16,7 +16,7 @@ for f in sys.argv[1:]:
         elif isinstance(n, ast.AnnAssign) and not isinstance(getattr(n, 'parent', None), ast.ClassDef):
             anns = [n.annotation]
         for a in anns:
-            s = ast.unparse(a)
+            s = ast.unparse(a) if hasattr(ast, "unparse") else ast.get_source_segment(src, a) or ""   # 3.8: khong co unparse
             if not fut and (re.search(r"\b(list|dict|tuple|set|type)\[", s) or "|" in s):
                 msgs.append(f"line {a.lineno}: runtime annotation {s!r} fails on 3.8")
         if isinstance(n, ast.Call) and getattr(n.func, 'attr', '') in ('removeprefix', 'removesuffix'):

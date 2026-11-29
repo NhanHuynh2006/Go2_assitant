@@ -1,0 +1,40 @@
+== 1. sha256 goi (deploy/MANIFEST.sha256)
+  OK moi file trong goi
+== 2. file dong bang khop SHA256SUMS_TEST (cung so bam voi TEST fastsim/Gazebo)
+fastsim.py: OK
+nav_local.py: OK
+nav_prism2.py: OK
+robot_ros.py: OK
+movers.py: OK
+crowd_models.py: OK
+oracle_ctrl.py: OK
+dyn/go2_params.py: OK
+dyn/go2_params.yaml: OK
+isaac_val/cmd_shaper.py: OK
+research/algo_fast/fast.c: OK
+  OK 11 file dong bang
+== 3. may / Python / thu vien
+  aarch64 Ubuntu 20.04.5 LTS L4T: # R35 (release), REVISION: 3.1, GCID: 32827747, BOARD: t186ref, EABI: aarch64, DATE: Sun Mar 19 15:19:21 UTC 2023
+  python 3.8.10 numpy 1.24.4 scipy 1.10.1
+  OK cu phap
+== 4. ROS
+  ROS_DISTRO=foxy
+  OK rclpy/tf2_ros/msgs
+  OK ros2 bag
+  OK real_trial --dry
+== 5. dia trong (moi luot ~60-120 MB bag voi /go2/lidar/merged)
+/dev/nvme0n1p1  469G  256G  194G  57% /
+== 6. che do nguon Orin (memory: nvpmodel 0 + jetson_clocks)
+NV Power Mode: 15W
+0
+== 7. tien trinh dang chay (KHONG duoc co go2_auto / tour_driver / 2 bridge)
+  (khong co)
+== 8a. dung fast.so cho aarch64 tu fast.c DA BAM (fast.so x86 trong goi KHONG dung duoc)
+7a72735500427bd7a9a39c33c2a722d7aa1d5dda76b35f9ddf4d08717b8a0bec  research/algo_fast/fast_aarch64.so
+== 8. thoi gian ctrl.step tren Orin (fastsim go2, 4 the gioi DEV, khong chuyen dong) ~5-10 phut
+{"fast_so": "", "seeds": [0, 1, 2, 3], "steps": {"C1": {"n": 1960, "p50": 27.28, "p95": 32.59, "p99": 34.63, "max": 37.3, "wall_s": 78.5}, "B1": {"n": 2360, "p50": 26.51, "p95": 31.81, "p99": 35.75, "max": 39.18, "wall_s": 94.1}, "C1cs": {"n": 1895, "p50": 27.47, "p95": 33.57, "p99": 36.03, "max": 40.15, "wall_s": 76.9}}, "outcomes": {"C1": [[0, 1, 59.9, 0.181], [1, 1, 39.9, 0.178], [2, 1, 45.0, 0.189], [3, 1, 51.6, 0.192]], "B1": [[0, 1, 59.1, 0.164], [1, 1, 58.7, 0.187], [2, 1, 70.2, 0.143], [3, 1, 48.5, 0.175]], "C1cs": [[0, 1, 55.0, 0.183], [1, 1, 40.5, 0.185], [2, 1, 43.8, 0.152], [3, 1, 50.6, 0.189]]}, "outcome_digest": "3fc9d5efd9b45ae3", "python": "3.8.10", "numpy": "1.24.4", "machine": "aarch64"}
+{"fast_so": "/home/unitree/govoice_real/research/algo_fast/fast_aarch64.so", "seeds": [0, 1, 2, 3], "steps": {"C1": {"n": 2088, "p50": 20.95, "p95": 27.16, "p99": 29.78, "max": 32.8, "wall_s": 65.1}, "B1": {"n": 2405, "p50": 20.0, "p95": 25.81, "p99": 28.26, "max": 30.41, "wall_s": 73.6}, "C1cs": {"n": 1985, "p50": 21.61, "p95": 27.42, "p99": 30.04, "max": 32.54, "wall_s": 62.3}}, "outcomes": {"C1": [[0, 1, 51.5, 0.201], [1, 1, 60.0, 0.196], [2, 0, 33.8, 4.935], [3, 1, 63.8, 0.191]], "B1": [[0, 1, 56.7, 0.184], [1, 1, 58.9, 0.151], [2, 1, 63.2, 0.195], [3, 1, 62.1, 0.177]], "C1cs": [[0, 1, 51.0, 0.174], [1, 1, 54.6, 0.204], [2, 0, 33.0, 5.015], [3, 1, 60.2, 0.2]]}, "outcome_digest": "fc778ff855a33cac", "python": "3.8.10", "numpy": "1.24.4", "machine": "aarch64"}
+  C1    p50 27.3  p95 32.6  max 37.3 ms
+  B1    p50 26.5  p95 31.8  max 39.2 ms
+  C1cs  p50 27.5  p95 33.6  max 40.1 ms
+== KET QUA: DAT   -> /home/unitree/realprep/verify_20261129_161611.txt
