@@ -297,7 +297,8 @@ def danger(io, u, home):
 def key():
     try:
         if select.select([sys.stdin], [], [], 0)[0]:
-            return sys.stdin.readline()
+            line = sys.stdin.readline()
+            return None if line == "" else line          # EOF (chay qua ong tu may khac) KHONG phai ENTER (29/11)
     except Exception:
         pass
     return None
@@ -350,15 +351,20 @@ def main():
         print("KHONG CHAY:", "; ".join(bad)); return 2
     if a.go:
         print("\n1) San trong >= 6 x 6 m, khong nguoi/vat, san kho.  2) TAY CAM REMOTE.  3) Phim ENTER = dung, Ctrl-C = dung.  L2+B = phanh khan.")
-        print("   Thu remote: gat nhe can trai trong 15 s de xac nhan co the gianh quyen...", flush=True)
+        wait_s = float(os.environ.get("SYSID_REMOTE_WAIT", "15"))
+        print("   Thu remote: gat nhe can trai trong %.0f s de xac nhan co the gianh quyen..." % wait_s, flush=True)
         t0, io.st["remote_t"] = time.monotonic(), 0.0
-        while time.monotonic() - t0 < 15 and not io.st["remote_t"]:
+        while time.monotonic() - t0 < wait_s and not io.st["remote_t"]:
             time.sleep(.05)
         if not io.st["remote_t"]:
             print("KHONG thay remote -> khong chay."); return 2
         print("   OK. Tha remote."); time.sleep(2.0)
-        if input("   Go dung chu  TOI CAM REMOTE  de bat dau: ").strip() != "TOI CAM REMOTE":
-            print("huy"); return 2
+        ans = input("   Go dung chu  TOI CAM REMOTE  de bat dau: ")
+        import unicodedata                            # 29/11: bo dau tieng Viet / chu thuong / khoang trang thua (bo go Telex)
+        norm = " ".join("".join(ch for ch in unicodedata.normalize("NFD", ans) if unicodedata.category(ch) != "Mn")
+                        .replace("Đ", "D").replace("đ", "d").upper().split())
+        if norm != "TOI CAM REMOTE":
+            print("huy (nhan duoc %r)" % ans); return 2
         io.st["remote_t"] = 0.0
     halt = {"why": None}
     for sg in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
