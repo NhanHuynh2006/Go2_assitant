@@ -365,6 +365,11 @@ def main():
     try:
         io.prepare()                                  # BalanceStand; firmware bo Move ~1 s sau do
         io.sleep(2.0)
+        try:                                          # 29/11: bo phim da go truoc (Enter thua sau "TOI CAM REMOTE" dung oan)
+            import termios
+            termios.tcflush(sys.stdin, termios.TCIFLUSH)
+        except Exception:
+            pass
         home = np.array(io.st["odom"][:2])
         t_next = io.now(); t_run = io.now()
         for k, (nm, vx, vy, wz, T) in enumerate(sch):
