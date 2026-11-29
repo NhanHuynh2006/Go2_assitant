@@ -160,3 +160,28 @@ Chạy tiếp lần dở trước, đủ 101 thế giới có người (DEV seed
 - **Chênh C1−B1:** +9 lượt trên Py3.8, +12 lượt trên Py3.14.
 
 **Dùng trên chó thật:** chạy được trên Python 3.8 của chó. Chênh lệch từng lượt chỉ là nhiễu số học, nên không cần tái lập từng bit.
+
+## §8 Ghi trong ngày 29/11 (bước 4 CHECKLIST): chỉ có L1, 1 người đi bộ, chó đứng yên (coordinator)
+
+**Dữ liệu ghi:** bag `~/realprep/people10_20261129_170043`, dài 216 s.
+- Topic: L1 7,7 Hz, odom, imu, khớp, camera (ảnh độ sâu + ảnh màu nén), tf.
+- Không có OS1, nên phát lại chỉ bằng `/go2/lidar/points`.
+- Lệnh phát lại: `replay_perception.py --tum odom`. Kết quả ở results/REALPREP/dog_20261129/replay10/.
+
+**Kết quả phát lại** (183 vết được xác nhận):
+
+| Nhóm vết | Số vết | Đặc điểm |
+|---|---|---|
+| Đi được ≥ 1 m (người thật đang đi) | 34 | v trung vị 1,04 m/s; xác nhận sau 0,26 s kể từ lúc tracker thấy lần đầu; khoảng cách lúc xác nhận trung vị **1,6 m**; tồn tại trung vị **1,3 s** (dài nhất 4,7 s) |
+| Đi < 0,3 m | 68 | độ bền tĩnh trung vị 0,01, nghĩa là KHÔNG nằm trên vật tĩnh; tồn tại 0,3 s; cách 1–2 m; góc −80…−20° |
+| Đi 0,3–1 m | 81 | — |
+
+**Đọc kết quả:**
+- **Không có ma trên vật tĩnh.** Bộ phân loại tìm thấy 0 vết ma; vết ngắn có độ bền tĩnh ≈ 0. Gần như mọi vết ngắn là mảnh vỡ của chính người đi bộ: vết bị đứt rồi sinh lại mỗi 1–2 s.
+- **Người được thấy muộn và vết bị đứt quãng.** L1 gắn thấp chỉ quét trúng chân (đỉnh cụm điểm khoảng 0,3 m), và tầm nhìn ngắn: xác nhận ở khoảng 1,6 m. Với robot 0,3 m/s và người 1 m/s đi đối đầu, từ lúc xác nhận tới lúc chạm chỉ còn khoảng 1,2 s.
+- **Cột "người thật" trong summary.json bằng 0 là do bộ phân loại**, không phải do không thấy người. Tiêu chí người thật đòi đỉnh cụm 1,2–2,1 m, điều kiện chỉ đạt được khi có OS1. Với chỉ L1, mọi vết đều bị xếp "unsure".
+- **CPU trên Orin đủ dư:** mỗi lần quét trung bình 3,3 ms (p95 8,7 ms); tracker trung bình 5,8 ms (p95 9,3 ms).
+
+**Đề xuất cho thí nghiệm chính (§9: cloud):**
+- **Dùng OS1 với lidar_merge** nếu có thể. Cần nguồn riêng cho OS1 và hiệu chỉnh `~/go2_maps/ouster_extrinsic.txt`.
+- Nếu chỉ có L1: ghi rõ trong bài là người được thấy ở khoảng 1,6 m. Hệ quả dự kiến là cả C1 lẫn B1 đều có tỉ lệ thành công thấp hơn fastsim, nhưng so sánh giữa hai cấu hình vẫn công bằng vì dùng chung nhận thức.
