@@ -33,6 +33,21 @@ Khoảng 2 buổi: buổi A gồm bước 1–9 và S1–S2; buổi B gồm S3�
   - có người lạ vào sân;
   - có ai muốn dừng.
 
+## Xem trực tiếp trên laptop (digital twin)
+`start_stack.sh` (cả chế độ chỉ đọc) tự bật `live_view_dog.py` trên chó. Trên laptop chạy:
+
+```bash
+bash ~/Documents/Go2_assitant/deploy/live_view_laptop.sh
+```
+
+RViz sẽ hiện:
+- con chó 3D đi theo chó thật;
+- chấm trắng: lần quét LiDAR mới nhất;
+- vòng đỏ có vạch: người robot đang theo dõi, vạch là hướng đi dự đoán trong 1,2 s;
+- bản đồ sống mà robot tự vẽ.
+
+Lệnh này chỉ để xem, không gửi lệnh nào cho chó. Nếu hình bị giật, tắt chế độ tiết kiệm điện Wi-Fi của laptop: `sudo iw dev wlo1 set power_save off`.
+
 ## Thứ tự (thời gian ước tính)
 | # | việc | lệnh / ghi chú | phút |
 |---|---|---|---|

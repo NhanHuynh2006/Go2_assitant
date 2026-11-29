@@ -5,8 +5,10 @@
 #   bash deploy/estop.sh           # SIGINT real_trial (no tu _halt + thoat) roi gui 5 lenh 0 len /go2/cmd_vel
 #   bash deploy/estop.sh --bridge  # them: TERM bridge (bridge goi StopMove khi tat)
 set -u
+set +u                                   # setup.bash cua ROS dung bien chua dat: voi set -u script chet TRUOC khi dung chó (sua 29/11)
 source /opt/ros/foxy/setup.bash
 source ~/cyclonedds_ws/install/local_setup.bash 2>/dev/null
+set -u
 export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-1}
 export CYCLONEDDS_URI=${CYCLONEDDS_URI:-file://$HOME/go2_bridge/cyclonedds_go2.xml}
 f=$HOME/realprep/pids/real_trial.pid

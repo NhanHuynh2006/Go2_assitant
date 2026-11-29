@@ -11,10 +11,12 @@ set -u
 VX=${VX:-0.20}; VY=${VY:-0.15}; WZ=${WZ:-0.40}; MERGED=${MERGED:-1}; DEPTH=${DEPTH:-0}; READONLY=${READONLY:-0}
 # READONLY=1: bridge KHONG --allow-motion (ghi bag 10 phut, phien do dong hoc dyn/sysid_real.py)
 PIDS=$HOME/realprep/pids; mkdir -p "$PIDS" "$HOME/realprep/logs"; LOG=$HOME/realprep/logs
+set +u                                   # setup.bash cua ROS dung bien chua dat (29/11: set -u lam script chet ngay dong nay)
 source /opt/ros/foxy/setup.bash
 source ~/cyclonedds_ws/install/local_setup.bash 2>/dev/null || echo "CANH BAO: khong co cyclonedds_ws (Cyclone cua Foxy khong doc <Interfaces>)"
 source ~/go2_ws/install/setup.bash 2>/dev/null || echo "CANH BAO: khong co ~/go2_ws (ouster_node / lidar_merge)"
-export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-1}
+set -u
+export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-1} PYTHONUNBUFFERED=1   # unbuffered cho ros2 topic hz | grep (29/11)
 export CYCLONEDDS_URI=${CYCLONEDDS_URI:-file://$HOME/go2_bridge/cyclonedds_go2.xml}
 
 stop_all() {
@@ -71,6 +73,12 @@ if [ "$DEPTH" == "1" ]; then
         start caminfo_relay python3 "$(dirname "$0")/caminfo_relay.py"
     fi
     sleep 6
+fi
+if [ "${VIEW:-1}" == "1" ]; then
+    echo "[4] xem tren laptop: viz_relay (cloud nhe 2 Hz) + live_view_dog (nguoi + ban do, KHONG chuyen dong)"
+    start viz_relay ros2 run go2_perception viz_relay
+    start live_view python3 "$(dirname "$0")/live_view_dog.py" --cloud "$( [ "$MERGED" == "1" ] && echo /go2/lidar/merged || echo /go2/lidar/points )"
+    sleep 3
 fi
 echo "--- kiem tan so (moi cai ~5 s)"
 for t in /go2/odom /go2/imu/data /go2/lidar/points $( [ "$MERGED" == "1" ] && echo /go2/lidar/merged ); do
