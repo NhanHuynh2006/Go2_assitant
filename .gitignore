@@ -45,3 +45,6 @@ sev/data/
 results/GZ_ident/scanprobe/
 results/model_pred_data/
 isaac_val/raw_*_steps.npz
+
+# du lieu do dong hoc that (lon) - giu tren may, khong day len git
+dyn/real_*/
