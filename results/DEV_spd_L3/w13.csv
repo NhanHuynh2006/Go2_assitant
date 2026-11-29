@@ -1,0 +1,29 @@
+world,kind,npeople,trial,config,success,why,err,time,travel,col,fault,min_static,min_person,info,cpu
+28,corridor,5,0,p3+geo-haz+gcv~t3~nl~cs:ppl=32;ppl_len=0.5,1,ok,0.193,34.7,18.04,,,0.233,0.063,{},13.8
+28,corridor,5,0,mppi~t3~nl~cs:ppl=100;ppl_len=0.5,1,ok,0.146,23.5,14.87,,,0.174,0.429,{},8.7
+48,corridor,2,0,p3+geo-haz+gcv~t3~nl~cs:ppl=32;ppl_len=0.5,1,ok,0.173,23.2,13.21,,,0.541,1.617,{},6.3
+48,corridor,2,0,mppi~t3~nl~cs:ppl=100;ppl_len=0.5,1,ok,0.174,23.8,13.8,,,0.504,1.583,{},6.9
+68,corridor,3,0,p3+geo-haz+gcv~t3~nl~cs:ppl=32;ppl_len=0.5,1,ok,0.195,37.6,21.71,,,0.077,0.541,{},13.3
+68,corridor,3,0,mppi~t3~nl~cs:ppl=100;ppl_len=0.5,1,ok,0.173,39.2,23.87,,,0.116,0.4,{},14.5
+87,lobby,4,0,p3+geo-haz+gcv~t3~nl~cs:ppl=32;ppl_len=0.5,1,ok,0.198,22.4,14.23,,,0.174,0.278,{},6.4
+87,lobby,4,0,mppi~t3~nl~cs:ppl=100;ppl_len=0.5,1,ok,0.125,22.4,15.15,,,0.281,0.639,{},6.7
+116,warehouse,2,0,p3+geo-haz+gcv~t3~nl~cs:ppl=32;ppl_len=0.5,1,ok,0.169,28.4,16.67,,,0.31,1.03,{},8.6
+116,warehouse,2,0,mppi~t3~nl~cs:ppl=100;ppl_len=0.5,1,ok,0.191,30.0,18.69,,,0.202,1.121,{},8.8
+135,office,3,0,p3+geo-haz+gcv~t3~nl~cs:ppl=32;ppl_len=0.5,1,ok,0.15,41.4,24.95,,,0.256,0.275,{},14.2
+135,office,3,0,mppi~t3~nl~cs:ppl=100;ppl_len=0.5,1,ok,0.186,78.2,41.17,,,0.158,0.001,{},25.6
+153,corridor,2,0,p3+geo-haz+gcv~t3~nl~cs:ppl=32;ppl_len=0.5,1,ok,0.18,25.1,17.7,,,0.33,1.034,{},7.7
+153,corridor,2,0,mppi~t3~nl~cs:ppl=100;ppl_len=0.5,1,ok,0.189,26.5,18.58,,,0.191,0.724,{},8.2
+175,office,3,0,p3+geo-haz+gcv~t3~nl~cs:ppl=32;ppl_len=0.5,1,ok,0.182,31.0,18.87,,,0.176,0.404,{},10.5
+175,office,3,0,mppi~t3~nl~cs:ppl=100;ppl_len=0.5,1,ok,0.144,36.1,22.2,,,0.132,0.771,{},13.1
+190,office,5,0,p3+geo-haz+gcv~t3~nl~cs:ppl=32;ppl_len=0.5,1,ok,0.201,33.3,20.59,,,0.159,0.94,{},11.3
+190,office,5,0,mppi~t3~nl~cs:ppl=100;ppl_len=0.5,0,va nguoi,4.241,30.9,19.99,person,1,0.091,-0.0,"{""kind"": ""person"", ""t"": 30.9, ""robot_in"": 0.3, ""person_in"": 0.39, ""robot_v"": 0.78, ""wz"": 0.19, ""bearing"": 40, ""at_fault"": 1, ""lead"": {""0.5"": {""d"": 0.96, ""miss"": 0.59, ""ahead"": 0.76, ""trk"": 1, ""sp"": 0.62, ""rv"": 0.76, ""wall"": 0.53}, ""1.0"": {""d"": 1.45, ""miss"": 0.89, ""ahead"": 1.15, ""trk"": 0, ""sp"": 0.61, ""rv"": 0.75, ""wall"": 0.48}, ""1.5"": {""d"": 2.0, ""miss"": 1.1, ""ahead"": 1.67, ""trk"": 0, ""sp"": 0.36, ""rv"": 0.79, ""wall"": 0.58}, ""2.0"": {""d"": 2.4, ""miss"": 9.0, ""ahead"": 0.0, ""trk"": 0, ""sp"": 0.0, ""rv"": 0.71, ""wall"": 0.71}, ""3.0"": {""d"": 2.8, ""miss"": 9.0, ""ahead"": 0.0, ""trk"": 0, ""sp"": 0.0, ""rv"": 0.79, ""wall"": 0.65}}, ""distracted"": 0}",12.6
+206,warehouse,4,0,p3+geo-haz+gcv~t3~nl~cs:ppl=32;ppl_len=0.5,1,ok,0.191,30.8,13.89,,,0.113,0.084,{},11.2
+206,warehouse,4,0,mppi~t3~nl~cs:ppl=100;ppl_len=0.5,0,va vat,5.705,28.7,13.97,static,1,-0.006,0.455,"{""kind"": ""static"", ""t"": 28.7, ""robot_v"": 0.32, ""wz"": -0.82, ""at_fault"": 1}",11.0
+221,warehouse,3,0,p3+geo-haz+gcv~t3~nl~cs:ppl=32;ppl_len=0.5,1,ok,0.185,32.4,22.12,,,0.25,1.346,{},10.7
+221,warehouse,3,0,mppi~t3~nl~cs:ppl=100;ppl_len=0.5,1,ok,0.182,55.8,26.46,,,0.089,0.144,{},17.7
+241,warehouse,5,0,p3+geo-haz+gcv~t3~nl~cs:ppl=32;ppl_len=0.5,1,ok,0.2,22.6,11.9,,,0.643,1.012,{},7.9
+241,warehouse,5,0,mppi~t3~nl~cs:ppl=100;ppl_len=0.5,1,ok,0.196,22.8,12.52,,,0.48,1.303,{},6.9
+262,lobby,4,0,p3+geo-haz+gcv~t3~nl~cs:ppl=32;ppl_len=0.5,1,ok,0.183,22.2,12.71,,,0.254,0.332,{},6.1
+262,lobby,4,0,mppi~t3~nl~cs:ppl=100;ppl_len=0.5,1,ok,0.182,22.7,13.0,,,0.298,0.319,{},5.3
+297,lobby,5,0,p3+geo-haz+gcv~t3~nl~cs:ppl=32;ppl_len=0.5,0,va nguoi,3.998,17.9,11.74,person,1,0.406,-0.036,"{""kind"": ""person"", ""t"": 17.9, ""robot_in"": -0.18, ""person_in"": 0.28, ""robot_v"": 0.43, ""wz"": -0.4, ""bearing"": 26, ""at_fault"": 1, ""lead"": {""0.5"": {""d"": 0.91, ""miss"": 0.15, ""ahead"": 0.9, ""trk"": 1, ""sp"": 0.74, ""rv"": 0.64, ""wall"": 0.72}, ""1.0"": {""d"": 1.63, ""miss"": 0.11, ""ahead"": 1.63, ""trk"": 0, ""sp"": 0.6, ""rv"": 0.76, ""wall"": 0.8}, ""1.5"": {""d"": 2.16, ""miss"": 9.0, ""ahead"": 0.0, ""trk"": 0, ""sp"": 0.0, ""rv"": 0.69, ""wall"": 1.06}, ""2.0"": {""d"": 2.39, ""miss"": 9.0, ""ahead"": 0.0, ""trk"": 0, ""sp"": 0.0, ""rv"": 0.7, ""wall"": 1.4}, ""3.0"": {""d"": 2.81, ""miss"": 9.0, ""ahead"": 0.0, ""trk"": 0, ""sp"": 0.0, ""rv"": 0.75, ""wall"": 2.03}}, ""distracted"": 0}",3.5
+297,lobby,5,0,mppi~t3~nl~cs:ppl=100;ppl_len=0.5,1,ok,0.188,26.4,14.91,,,0.31,0.296,{},4.2

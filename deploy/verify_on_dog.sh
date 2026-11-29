@@ -21,7 +21,7 @@ assert sys.version_info >= (3, 8)
 assert tuple(int(x) for x in numpy.__version__.split(".")[:2]) >= (1, 17), "can numpy >= 1.17 (default_rng)"
 EOF
 python3 deploy/py38check.py nav_local.py nav_prism2.py robot_ros.py robot_real.py isaac_val/cmd_shaper.py \
-    deploy/real_trial.py deploy/replay_perception.py deploy/bench_steps.py > /tmp/py38check.txt 2>&1 || bad "py38check loi chay"
+    deploy/real_trial.py deploy/replay_perception.py deploy/bench_steps.py deploy/speed_level.py dyn/sysid_real.py > /tmp/py38check.txt 2>&1 || bad "py38check loi chay"
 grep -v " OK$" /tmp/py38check.txt && bad "cu phap" || echo "  OK cu phap"
 python3 -m py_compile nav_local.py nav_prism2.py robot_ros.py robot_real.py isaac_val/cmd_shaper.py deploy/*.py || bad "py_compile"
 echo "== 4. ROS"

@@ -3,11 +3,22 @@
 #
 #   VX=0.20 VY=0.15 WZ=0.40 DEPTH=0 bash deploy/start_stack.sh      # chay thu (shakedown)
 #   VX=0.30 VY=0.15 WZ=0.50 DEPTH=0 bash deploy/start_stack.sh      # thi nghiem chinh (vy 0.15: sua doi #1 REAL_PREREG, 26/11)
+#   LEVEL=3 DEPTH=0 bash deploy/start_stack.sh                       # nac toc do 3 (1.0 m/s; sua doi #3, 30/11)
 #   bash deploy/start_stack.sh stop                                         # dung MOI tien trinh do script nay bat (theo PID)
 #
-# Gioi han CUNG: script tu choi VX > 0.35, VY > 0.30, WZ > 0.80 (REAL_PREREG §3).
+# Gioi han CUNG: khong LEVEL thi tu choi VX > 0.35, VY > 0.30, WZ > 0.80 (REAL_PREREG §3); co LEVEL thi tran = nac (sua doi #3).
 # Moi truong giong tools/scan_map_fused.sh cua repo ROS: ROS_DOMAIN_ID=1, Cyclone o ~/go2_bridge/cyclonedds_go2.xml.
 set -u
+# 30/11 (sua doi #3): LEVEL=0..7 dat san VX VY WZ theo nac toc do (trung bang SPEED_LEVELS trong deploy/real_trial.py)
+if [ -n "${LEVEL:-}" ]; then
+    case "$LEVEL" in
+        0) VX=0.30; VY=0.15; WZ=0.50;; 1) VX=0.60; VY=0.30; WZ=1.00;; 2) VX=0.80; VY=0.40; WZ=1.20;;
+        3) VX=1.00; VY=0.50; WZ=1.50;; 4) VX=1.50; VY=0.60; WZ=2.00;; 5) VX=2.00; VY=0.80; WZ=2.50;;
+        6) VX=2.50; VY=1.00; WZ=3.00;; 7) VX=3.70; VY=1.00; WZ=4.00;;
+        *) echo "LEVEL phai 0..7"; exit 2;;
+    esac
+    echo "nac toc do $LEVEL: VX=$VX VY=$VY WZ=$WZ  -> real_trial.py --speed-level $LEVEL"
+fi
 VX=${VX:-0.20}; VY=${VY:-0.15}; WZ=${WZ:-0.40}; MERGED=${MERGED:-0};   # 29/11: KHONG dung OS1 nua (nguoi dung) -> chi L1 /go2/lidar/points
  DEPTH=${DEPTH:-0}; READONLY=${READONLY:-0}
 # READONLY=1: bridge KHONG --allow-motion (ghi bag 10 phut, phien do dong hoc dyn/sysid_real.py)
@@ -34,8 +45,10 @@ stop_all() {
 }
 if [ "${1:-}" == "stop" ]; then stop_all; exit 0; fi
 
-awk -v a="$VX" -v b="$VY" -v c="$WZ" 'BEGIN{exit !(a<=0.35 && b<=0.30 && c<=0.80 && a>0 && b>0 && c>0)}' \
-    || { echo "TU CHOI: cap ($VX, $VY, $WZ) vuot (0.35, 0.30, 0.80)"; exit 2; }
+# khong co LEVEL: tran cu 0.35/0.30/0.80; co LEVEL: tran = dung nac do (da thu trong fastsim, sua doi #3)
+if [ -n "${LEVEL:-}" ]; then HX=$VX; HY=$VY; HW=$WZ; else HX=0.35; HY=0.30; HW=0.80; fi
+awk -v a="$VX" -v b="$VY" -v c="$WZ" -v hx="$HX" -v hy="$HY" -v hw="$HW" 'BEGIN{exit !(a<=hx+1e-6 && b<=hy+1e-6 && c<=hw+1e-6 && a>0 && b>0 && c>0)}' \
+    || { echo "TU CHOI: cap ($VX, $VY, $WZ) vuot ($HX, $HY, $HW)"; exit 2; }
 n=$(ps -o args -C python3 | grep -c go2_hardware_bridge)
 [ "$n" = 0 ] || { echo "DA CO $n bridge dang chay (ps -o pid,args -C python3 | grep bridge). Tat bang PID truoc."; exit 2; }
 for x in go2_auto tour_driver; do pgrep -f "$x" >/dev/null && { echo "DANG CHAY $x: tat truoc (2 nguon lenh)"; exit 2; }; done

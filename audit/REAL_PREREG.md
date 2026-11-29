@@ -226,3 +226,33 @@ Không dùng "hơn hẳn" hay "chắc chắn". Không gộp số chó thật v�
   - Không có ma trên vật tĩnh.
   - L1 gần như mù phía sau, nên thao tác lùi (S5) phải ghi vào hạn chế.
 - **Công bố:** nêu trong mục Limitations của bài, cùng với §10.
+
+## Sửa đổi #3 (coordinator, 30/11/2026, TRƯỚC mọi lượt thí nghiệm; người dùng yêu cầu chó đi nhanh hơn)
+- **Bằng chứng mới (giai đoạn 1 đo động học, REPORT_REALPREP §9):**
+  - SportClient.Move có vùng chết lớn: vx 0,1 → 0; vx 0,2 → 0,1; vy 0,15 một mình → 0; wz 0,28 → 0,02.
+  - Ở mức kẹp 0,30 / 0,15 / 0,50 của §3, phần lớn lệnh nhường hoặc áp sát của cả hai bộ điều khiển sẽ thành dậm tại chỗ.
+- **Thay đổi:** dòng "kẹp bridge" và "goto_speed / goto_turn" ở §3 được thay bằng **một nấc tốc độ** N, lấy từ `deploy/speed_level.py`:
+  - Bảng nấc (vx / vy / wz): 0 = 0,3 / 0,15 / 0,5; 1 = 0,6 / 0,3 / 1,0; 2 = 0,8 / 0,4 / 1,2; 3 = 1,0 / 0,5 / 1,5; 4 = 1,5 / 0,6 / 2,0; 5 = 2,0 / 0,8 / 2,5; 6 = 2,5 / 1,0 / 3,0; 7 = 3,7 / 1,0 / 4,0.
+  - Ở nấc N, bridge kẹp đúng (vx, vy, wz) của nấc; bộ điều khiển dùng `goto_speed` = vx / 1,7, `goto_turn` = wz / 1,25, trục y của MPPI = ±vy. Mọi thứ khác của C1 và B1 giữ đóng băng.
+  - Gọi bằng `LEVEL=N bash deploy/start_stack.sh` và `real_trial.py --speed-level N`.
+  - Vy tăng theo nấc theo yêu cầu người dùng ngày 30/11, thay cho mức 0,15 cố định của sửa đổi #1.
+- **Cách chọn N (đăng ký trước):**
+  1. Đo giai đoạn 2 trên chó (`fit`, `test`, `db`; HUONG_DAN_DO).
+  2. Trong buổi chạy thử (shakedown, chỉ C1, không tính), bắt đầu ở nấc 1. Người cầm remote nâng dần từng nấc, **tối đa nấc 3**, cho tới khi thấy đủ nhanh mà vẫn an toàn.
+  3. Nấc cuối cùng được chấp nhận là N. Ghi N vào §9 **trước lượt 1**, dùng **cho cả C1 lẫn B1 suốt phiên**; không đổi N giữa phiên.
+- **Lý do giới hạn ở nấc 3:** trong fastsim (REPORT_REALPREP §10b), nấc 2–3 cho thành công cao nhất (C1 91–93 %, B1 84–88 %) và ít va chạm nhất. Từ nấc 4 trở lên thời gian không giảm nữa, còn B1 đụng vật tĩnh nhiều hơn. L1 chỉ xác nhận người ở khoảng 1,6 m (§10), nên tốc độ cao trên chó thật rủi ro hơn mô phỏng.
+- **Ảnh hưởng đo được (thăm dò fastsim DEV, 205 thế giới, ghép cặp):**
+
+  | Nấc | C1 | B1 | C1 − B1 (p) |
+  |---|---|---|---|
+  | 0 (đăng ký cũ, có vùng chết dạng cổng) | 74,6 % | 66,8 % | +7,8 (0,026) |
+  | 1 | 85,9 % | 78,5 % | +7,3 (0,028) |
+  | 2 | 93,2 % | 87,8 % | +5,4 (0,035) |
+  | 3 | 91,2 % | 84,4 % | +6,8 (0,024) |
+
+  Chênh C1 − B1 giữ dấu và độ lớn ở mọi nấc. Câu hỏi nghiên cứu (§0), kịch bản, tiêu chí thành công và phép thống kê không đổi.
+- **Ràng buộc phụ:**
+  - `real_trial.py` từ chối mức kẹp vượt nấc.
+  - Hàng rào ±1,8 / 1,5 m và canh gác quá tốc (`--overspeed` 0,15 m/s trên mức kẹp) giữ nguyên.
+  - Ở nấc ≥ 2 phải kiểm quãng phanh trong buổi chạy thử (dừng bằng E-STOP từ 0,8 m/s trước một thùng mềm). Nếu chó trượt quá 0,5 m thì hạ một nấc.
+- **Công bố:** nêu trong bài (mục thiết lập thực nghiệm và Limitations): nấc, cách chọn, và vùng chết đo được.

@@ -1,0 +1,40 @@
+gate C1 74.6% 49 63.0 63.0 0/0 p=1.000
+gate B1 66.8% 67 70.8 70.8 0/0 p=1.000
+ C1-B1: +7.8 diem, cap bat dong 31/15, p=0.026
+ ly do that bai C1: {'va nguoi': 49, 'ket': 3}
+ ly do that bai B1: {'va nguoi': 67, 'het gio': 1}
+spd_L1 C1 85.9% 28 46.0 61.9 38/15 p=0.002
+spd_L1 B1 78.5% 43 48.9 67.9 41/17 p=0.002
+ C1-B1: +7.3 diem, cap bat dong 28/13, p=0.028
+ ly do that bai C1: {'va nguoi': 28, 'ket': 1}
+ ly do that bai B1: {'va nguoi': 42, 'va vat': 1, 'ket': 1}
+spd_L2 C1 93.2% 14 34.3 61.1 42/4 p=0.000
+spd_L2 B1 87.8% 22 38.8 70.3 50/7 p=0.000
+ C1-B1: +5.4 diem, cap bat dong 17/6, p=0.035
+ ly do that bai C1: {'va nguoi': 13, 'va vat': 1}
+ ly do that bai B1: {'va nguoi': 22, 'khong co duong': 2, 'ket': 1}
+spd_L3 C1 91.2% 18 27.9 61.4 44/10 p=0.000
+spd_L3 B1 84.4% 31 29.9 70.5 47/11 p=0.000
+ C1-B1: +6.8 diem, cap bat dong 24/10, p=0.024
+ ly do that bai C1: {'va nguoi': 17, 'va vat': 1}
+ ly do that bai B1: {'va nguoi': 25, 'va vat': 6, 'ket': 1}
+spd_L4 C1 89.3% 22 24.5 62.6 40/10 p=0.000
+spd_L4 B1 82.9% 35 27.2 70.5 48/15 p=0.000
+ C1-B1: +6.3 diem, cap bat dong 27/14, p=0.060
+ ly do that bai C1: {'va vat': 9, 'va nguoi': 13}
+ ly do that bai B1: {'va vat': 9, 'va nguoi': 26}
+spd_L5 C1 92.7% 15 25.3 63.0 42/5 p=0.000
+spd_L5 B1 81.5% 38 27.8 70.3 46/16 p=0.000
+ C1-B1: +11.2 diem, cap bat dong 32/9, p=0.000
+ ly do that bai C1: {'va nguoi': 12, 'va vat': 3}
+ ly do that bai B1: {'va vat': 17, 'va nguoi': 21}
+spd_L6 C1 92.2% 14 25.1 63.1 45/9 p=0.000
+spd_L6 B1 84.9% 31 26.1 69.6 54/17 p=0.000
+ C1-B1: +7.3 diem, cap bat dong 26/11, p=0.020
+ ly do that bai C1: {'va vat': 2, 'va nguoi': 12, 'ket': 2}
+ ly do that bai B1: {'va vat': 11, 'va nguoi': 20}
+spd_L7 C1 88.3% 17 25.4 61.0 43/15 p=0.000
+spd_L7 B1 76.1% 41 27.0 70.7 42/23 p=0.025
+ C1-B1: +12.2 diem, cap bat dong 37/12, p=0.000
+ ly do that bai C1: {'va vat': 2, 'va nguoi': 15, 'ket': 7}
+ ly do that bai B1: {'va nguoi': 25, 'va vat': 16, 'ket': 8}

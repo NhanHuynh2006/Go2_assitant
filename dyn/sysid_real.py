@@ -68,6 +68,20 @@ def schedule(stage, which):
             out.append(("nghi", 0, 0, 0, 1.0))
             out.append(("daow", 0, 0, f * W, .8)); out.append(("daow", 0, 0, -f * W, .8))
             out.append(("nghi", 0, 0, 0, 1.0))
+    elif which == "db":                                             # 29/11: nguong bat dang buoc + tre (hysteresis), doan dai 3 s
+        assert stage >= 2, "--set db can giai doan >= 2"
+        for v in (0.15, 0.2, 0.25, 0.3, 0.35):
+            pair("dbx", (min(v, X), 0, 0), 3.0)
+        for v in (0.3, 0.45, 0.6):
+            pair("dbw", (0, 0, min(v, W)), 3.0)
+        for v in (0.2, 0.25):
+            pair("dby", (0, min(v, Y), 0), 3.0)
+        for s in (1, -1):                                           # da dang buoc roi ha lenh: con buoc tiep khong?
+            out += [("kick", s * min(.35, X), 0, 0, 1.0), ("giu", s * .12, 0, 0, 2.5), ("nghi", 0, 0, 0, 1.2)]
+        for s in (1, -1):
+            out += [("kickw", 0, 0, s * min(.6, W), 1.0), ("giuw", 0, 0, s * .2, 2.5), ("nghi", 0, 0, 0, 1.2)]
+        for s in (1, -1):                                           # vx nho + vy 0.15: cong chung co mo vy khong
+            out += [("xy15", s * .2, s * min(.15, Y), 0, 3.0), ("nghi", 0, 0, 0, 1.2)]
     else:
         r = np.random.RandomState(100 + stage)
         for k in range(12):
@@ -307,7 +321,7 @@ def key():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--stage", type=int, default=1, choices=(1, 2, 3))
-    ap.add_argument("--set", default="fit", choices=("fit", "test"))
+    ap.add_argument("--set", default="fit", choices=("fit", "test", "db"))
     ap.add_argument("--iface", default="eth0")
     ap.add_argument("--out", default="sysid.npz")
     g = ap.add_mutually_exclusive_group()

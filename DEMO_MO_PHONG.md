@@ -95,6 +95,23 @@ Trong Studio, sim có thêm hai điều chỉnh chỉ dùng cho demo:
 
 Nút **C1+êm** là C1 cộng bộ nắn lệnh `~cs`, đúng cấu hình sẽ dùng cho chó thật.
 
+**Chọn tốc độ (thêm 30/11):** ở thẻ **Đội robot**, hàng **Tốc độ** có 8 nấc, giống hệt nấc trên chó thật (`LEVEL=n` / `--speed-level n`):
+
+| Nấc | Tiến (m/s) | Ngang (m/s) | Quay (rad/s) |
+|---|---|---|---|
+| 0 | 0,3 | 0,15 | 0,5 |
+| 1 | 0,6 | 0,3 | 1,0 |
+| 2 | 0,8 | 0,4 | 1,2 |
+| 3 | 1,0 | 0,5 | 1,5 |
+| 4 | 1,5 | 0,6 | 2,0 |
+| 5 | 2,0 | 0,8 | 2,5 |
+| 6 | 2,5 | 1,0 | 3,0 |
+| 7 | 3,7 | 1,0 | 4,0 |
+
+- Đổi nấc thì bộ điều khiển nhận ngay ở lệnh đi kế tiếp.
+- Thân chó trong Gazebo (dáng đi CHAMP) chỉ đi nhanh được tới nấc đã chọn **lúc bật Mô phỏng**. Muốn lên nấc cao hơn: chọn nấc trước, rồi tắt và bật lại Mô phỏng. App sẽ nhắc khi cần làm vậy.
+- CHAMP chỉ là dáng đi mô phỏng, không phải bộ điều khiển của Unitree: ở nấc cao nó có thể vấp hoặc lật sớm hơn chó thật (xem `research/REPORT_REALPREP.md` §10).
+
 **Xem tia LiDAR và camera trước:** Studio không có hai khung này, phải mở RViz:
 
 ```bash

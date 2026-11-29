@@ -57,7 +57,7 @@ VX=0.20 VY=0.15 WZ=0.40 DEPTH=0 bash deploy/start_stack.sh    # CHẠY THỬ, t�
 bash deploy/start_stack.sh stop
 VX=0.30 VY=0.15 WZ=0.50 DEPTH=0 bash deploy/start_stack.sh    # THÍ NGHIỆM CHÍNH (vy 0,15: sửa đổi #1 REAL_PREREG, 26/11)
 ```
-- Script **từ chối** VX > 0,35, VY > 0,30, WZ > 0,80.
+- Script **từ chối** VX > 0,35, VY > 0,30, WZ > 0,80 nếu không đặt `LEVEL`. Có `LEVEL=0..7` (sửa đổi #3, 30/11) thì trần là đúng nấc đó; `real_trial.py --speed-level` phải cùng nấc.
 - Script không chạy nếu đã có bridge, go2_auto hoặc tour_driver.
 - Script lưu PID vào `~/realprep/pids/` và chỉ dừng theo PID hoặc nhóm tiến trình.
 - **29/11: bỏ OS1, chỉ dùng L1 (`/go2/lidar/points`).** `MERGED=1` (mặc định tắt) chạy ouster_node + lidar_merge để có `/go2/lidar/merged` (L1 + OS1, base_link).

@@ -38,6 +38,7 @@ Muốn có mốc LiDAR OS1 (nên có): mở cửa sổ khác, bridge + ouster + 
 | B | `--go --stage 1 --set test --out ~/sysid/s1_test.npz` | như trên | 37 s |
 | C | `--go --stage 1 --tape 0.2 --out ~/sysid/tape_02.npz` + đo thước | thẳng 3 s | 6 s |
 | D | giai đoạn 2, fit rồi test (`s2_*.npz`) | 0.40 / 0.25, 0.80 | 79 + 31 s |
+| D2 | `--go --stage 2 --set db --out ~/sysid/s2_db.npz` (thêm 29/11: ngưỡng bật dáng bước, đoạn 3 s, "đá" rồi hạ lệnh) | 0.35 / 0.25, 0.60 | 113 s |
 | E | `--go --stage 2 --tape 0.4`, 3 lần | thẳng 3 s (~1.2–1.5 m) | 6 s |
 | F | giai đoạn 3, fit rồi test | 0.60 / 0.40, 1.00 | ~73 + 37 s |
 | G | lặp D (cả fit lẫn test) ở **nền khác** (gạch bóng / xi măng / cỏ) và **pin thấp hơn** | | |
@@ -46,6 +47,20 @@ Nghỉ >= 2 phút giữa các giai đoạn (nhiệt động cơ). Trước mỗi
 Đo thước: đặt thước ở mũi chân trước trái lúc đứng yên trước và sau; ghi vào `~/sysid/tape.txt`: `tape_04.npz 1.23`.
 Mỗi bước `--go` sẽ: kiểm tra tự động -> đòi **gạt nhẹ cần remote** (chứng minh người giành được quyền) -> đòi gõ
 `TOI CAM REMOTE` -> BalanceStand -> chạy.
+
+**Kết quả giai đoạn 1 (29/11, REPORT_REALPREP §9):** A, B, C xong. Chó **không** đi nhanh hơn lệnh; ngược lại có vùng chết lớn
+(vx 0,1 → 0; vx 0,2 → 0,1; vy 0,15 một mình → 0; wz 0,28 → 0,02). Giai đoạn 2 cần để đo phía trên ngưỡng. Phân tích:
+`../venv/bin/python dyn/deadband_real.py <các npz>` (vận tốc ổn định theo từng đoạn, mô hình vùng chết).
+
+**Cách chạy đã dùng trên chó (29/11), người dùng cầm remote:** chạy qua `~/sysid/pty_run.py` (tự gõ `TOI CAM REMOTE` khi script hỏi),
+`SYSID_REMOTE_WAIT=300`, và **phải có** `CYCLONEDDS_HOME=$HOME/cyclonedds_ws/install/cyclonedds` (thiếu là BalanceStand segfault):
+```bash
+cd ~/govoice_real && CYCLONEDDS_HOME=$HOME/cyclonedds_ws/install/cyclonedds ROS_DOMAIN_ID=0 \
+  LD_LIBRARY_PATH=/usr/local/cuda-11.4/lib64:/usr/local/cuda-11.4/targets/aarch64-linux/lib:/usr/local/cuda/lib64 SYSID_REMOTE_WAIT=300 \
+  setsid nohup python3 ~/sysid/pty_run.py dyn/sysid_real.py --go --stage 2 --set fit --out ~/sysid/s2_fit.npz > ~/sysid/runD.log 2>&1 < /dev/null &
+```
+Gạt nhẹ cần trái MỘT lần khi log in "Thu remote: gat nhe can trai", rồi buông tay (gạt giữa chừng = nhường = dừng đoạn).
+Sau khi chạy: chép npz về laptop **trước khi tắt chó** (file ~100 MB, Wi-Fi hotspot ~1 MB/s).
 
 ## 3. Script tự dừng khi
 mất odom > 0.2 s, mất trạng thái > 0.5 s, mất LiDAR > 0.6 s, gạt remote, nghiêng > 20°, thân thấp,

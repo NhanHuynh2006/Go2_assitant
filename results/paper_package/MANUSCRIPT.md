@@ -228,6 +228,7 @@ on the CHAMP log is 0.169 m for v = u, 0.088 m for `champ` and 0.062 m for `cham
 regime samples per episode from ranges combining our measurements (odometry scale, stopping distance ≈0.28 s × v₀ as an upper bound,
 body wobble, acceleration lower bounds) with literature values (gain 0.95 [0.75–1.20], τ_x 0.28 s [0.15–0.45]) and assumptions (delay 0.10 s
 [0.04–0.20]) [@yun2025safe; @mei2024pwc].
+*Real Go2 (stage 1, 29/11).* Command-level logs at ≤ 0.2 m/s (Section 8, item 10) show a gait-onset deadband; identification above 0.2 m/s is pending.
 *Isaac Lab.* The official Isaac Lab [@nvidia2025isaaclab; @mittal2023orbit] Go2 rough-terrain policy tracks forward commands up to
 1 m/s with gain 0.99 [0.97, 1.00] at 0.4–0.6 m/s, confirming that the 0.3 m/s limit belongs to CHAMP, not to the Go2 body.
 
@@ -454,7 +455,7 @@ replicated across five seed sets. The same protocol exposed an unequal tuning bu
    multi-modal turning model for DRA\*; tracked rather than ground-truth pedestrians for PGIF\*).
 9. **Inverse-crime risk**: RespModel's tanh form matches the `champ` regime; tracker centroid compensation matches fastsim's circular
    pedestrians; Isaac shares rays, crowd and tracker with fastsim.
-10. **Real-robot dynamics partly assumed**: gain, delay and time constants of the real Go2 are literature values or assumptions.
+10. **Real-robot dynamics partly assumed, and a measured low-speed deadband**: gain, delay and time constants above 0.2 m/s are literature values or assumptions. A first command-level identification on the real Go2 (35 constant-command segments ≤ 0.2 m/s) showed a large gait-onset deadband of SportClient.Move (v_x 0.10 → 0 m/s, 0.20 → 0.10 m/s; v_y ≤ 0.15 alone → 0; ω_z 0.28 → 0.02 rad/s) that the `go2` regime does not model. In exploratory fastsim runs with this deadband (205 DEV crowd worlds), a shared gait-gate model left both planners unchanged, while a pessimistic per-axis model cost both ≈ 20–25 points and removed the C1–B1 gap; raising the speed limits (0.8/0.4/1.2) restored success (C1 93.2 %, B1 87.8 %, gap +5.4, p = 0.035). The real-robot runs therefore use a pre-registered speed level chosen in the shakedown (REAL_PREREG amendment #3).
 11. Other: the any-contact metric is sensitive to shallow contacts; pedestrian density and the distracted fraction are assumptions; the
     Helbing-type model differs from [@helbing1995social] (circular surface-distance potential, continuous anisotropy; checked line by line, and a faithful elliptical re-implementation was run as a robustness arm, Section 6.10); confirmation seeds lie in the nominal development
     range; occlusion is not modelled explicitly; timing on the onboard computer is unmeasured.

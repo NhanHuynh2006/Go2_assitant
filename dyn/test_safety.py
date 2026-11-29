@@ -8,7 +8,7 @@ def chk(name, want, u=u, home=H, **kw):
 t = io.now(); far = np.array([[5., 0.]])
 chk("binh thuong", None)
 chk("mat odom", "odom", odom_t=t - .3); chk("mat sport", "trang thai", sport_t=t - .6); chk("mat lidar", "LiDAR", cloud_t=t - 1)
-chk("mat remote", "remote", remote_seen=t - 2); chk("gat remote", "nhuong", remote_t=t - .2)
+chk("mat remote (co y bo: rt/wirelesscontroller chi phat khi doi)", None, remote_seen=t - 2); chk("gat remote", "nhuong", remote_t=t - .2)
 chk("nghieng", "nghieng", rpy=[.5, 0, 0]); chk("than thap", "than thap", bh=.1)
 chk("ngoai hang rao", "hang rao", odom=(1.9, 0., 0.)); chk("dang ve trong rao", None, odom=(1.9, 0., 0.), u=np.array([-.3, 0, 0]))
 chk("rao theo huong than", "hang rao", odom=(0., 1.9, np.pi / 2)); chk("rao: home dich", None, odom=(5., 0., 0.), home=np.array([5., 0.]))

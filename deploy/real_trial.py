@@ -45,6 +45,11 @@ sys.path.insert(0, ROOT)
 CONFIGS = {"C1": "p3+geo-haz+gcv~t3~nl:ppl=32;ppl_len=0.5",
            "B1": "mppi~t3~nl:ppl=100;ppl_len=0.5"}
 
+# 30/11 (sua doi #3, nguoi dung yeu cau): nac toc do, da thu het trong fastsim (research/spd_run.sh, REPORT_REALPREP §10).
+# Bang + cach ap vao bo dieu khien nam o deploy/speed_level.py (dung chung voi fastsim).
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from speed_level import LEVELS as SPEED_LEVELS, apply as apply_speed_level  # noqa: E402
+
 # Kich ban (audit/REAL_PREREG.md §2). goal: dich TUONG DOI tu vach xuat phat (x toi, y trai, m).
 SCENARIOS = [
     ("S1", "vat_tinh", (6.0, 0.0), 0, "3 thung 50 cm so le: x=2.0 y=+0.35, x=3.5 y=-0.35, x=5.0 y=+0.35"),
@@ -116,8 +121,11 @@ class Session(object):
         # goto_speed / goto_turn = gia tri cua fastsim.make_robot (dong bang): vmax bo dieu khien 0.595 m/s, wz 1.0;
         # gioi han THAT do bridge kep (--max-vx ...), thi nghiem chinh 0.30/0.15/0.50 (REAL_PREREG sua doi #1; CHAMP Gazebo TEST kep 0.3/0.25/0.5).
         os.environ["GOVOICE_CONTROLLER"] = CONFIGS["C1"]           # tracker v3 ngay tu dau (khong lan vet v2)
+        # 30/11 (sua doi #3): --speed-level chon nac toc do; nac 0 = gia tri dong bang. Nac >= 1: goto_speed = vx/1.7,
+        # goto_turn = wz/1.25 (dung nhu research/spd_run.sh trong fastsim). Bo dieu khien khong doi gi khac.
         self.r = RealRobotTools(cfg_real=real, sport=None, goto_speed=0.35, goto_turn=0.8,
                                 use_depth=not a.no_depth, shared_map=True)
+        apply_speed_level(self.r, level=a.speed_level)            # goto_speed/goto_turn + truc y MPPI theo nac (nac 0: dong bang)
         if a.cloud.endswith("merged"):
             # lidar_merge da o base_link; RosRobotTools hoi TF go2/base_link<-base_link (khong co) roi ROI ve
             # R_BASE_LIDAR cua L1 -> sai. Dat san don vi (khong sua file dong bang).
@@ -247,9 +255,10 @@ def run(a):
     cap = ask("vx vy wz = ")
     try:
         caps = [float(v) for v in cap.split()]
-        assert len(caps) == 3 and caps[0] <= 0.35 and caps[1] <= 0.30 and caps[2] <= 0.80
+        lv = SPEED_LEVELS[a.speed_level]
+        assert len(caps) == 3 and caps[0] <= lv[0] + 1e-6 and caps[1] <= lv[1] + 1e-6 and caps[2] <= lv[2] + 1e-6
     except (ValueError, AssertionError):
-        sys.exit("cap khong hop le (toi da 0.35 0.30 0.80 theo REAL_PREREG)")
+        sys.exit("cap khong hop le: nac %d cho toi da %.2f %.2f %.2f (start_stack.sh: VX VY WZ phai <= nac)" % ((a.speed_level,) + SPEED_LEVELS[a.speed_level]))
     if ask("  go 'co' de bat dau: ").lower() not in ("co", "yes"):
         sys.exit("da huy")
     if not r.wait_ready(5.0) or not r.wait_sensors(10.0):
@@ -471,6 +480,8 @@ def main():
     ap.add_argument("--depth-topic", default="/camera/camera/depth/image_rect_raw")
     ap.add_argument("--no-depth", action="store_true", help="khong dung D435i (phai giong nhau CA phien)")
     ap.add_argument("--cs", action="store_true", help="them ~cs (nan lenh) cho CA C1 va B1 (REAL_PREREG §3)")
+    ap.add_argument("--speed-level", type=int, default=0, choices=sorted(SPEED_LEVELS),
+                    help="nac toc do (vx vy wz toi da): " + "; ".join("%d=%.1f/%.2f/%.1f" % ((k,) + v) for k, v in sorted(SPEED_LEVELS.items())))
     ap.add_argument("--timeout", type=float, default=90.0)
     ap.add_argument("--overspeed", type=float, default=0.15, help="m/s tren cap vx -> dung (canh gac doc lap bang odom)")
     ap.add_argument("--fence-y", type=float, default=1.8)

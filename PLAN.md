@@ -9,6 +9,16 @@
 ---
 
 ## 00. KẾ HOẠCH TỔNG TỚI KHI CÓ KẾT QUẢ VIẾT BÁO (23h30 22/11 — người dùng giao toàn quyền điều phối)
+**TRẠNG THÁI 30/11 01:10 (mới nhất):**
+- **Chó thật đã làm (29/11):** kiểm gói (ĐẠT), bước 4 ghi có người (chỉ L1, bỏ OS1 — sửa đổi #2), đo động học giai đoạn 1 (A, B, C).
+- **Phát hiện:** SportClient.Move có vùng chết lớn ở tốc độ thấp (REPORT_REALPREP §9). Thăm dò fastsim §10: nấc tốc độ 2–3 tốt nhất, C1 > B1 ở mọi nấc → **sửa đổi #3** (nấc tốc độ, tối đa nấc 3, chọn trong buổi chạy thử).
+- **Phần mềm đã thêm:** `deploy/speed_level.py` (dùng chung sim/chó), `LEVEL=n` trong `start_stack.sh`, `real_trial.py --speed-level`, `sysid_real.py --set db`, `dyn/deadband_real.py`; Studio có hàng chọn tốc độ, sửa lỗi đổi số robot. Agent đang làm lại giao diện Studio + chế độ chó thật (REPORT_STUDIO).
+- **Việc còn lại CẦN chó (theo thứ tự):**
+  1. Giai đoạn 2 đo động học: `--stage 2 --set fit`, `--set test`, `--set db`, rồi `--tape 0.4` ×3 (người dùng cầm remote; HUONG_DAN_DO §2).
+  2. (Tuỳ) giai đoạn 3.
+  3. Chạy thử (shakedown) chỉ C1: chọn nấc N từ 1 lên tối đa 3, kiểm quãng phanh; ghi §9 REAL_PREREG.
+  4. Thí nghiệm chính S1–S5 (C1 vs B1, lịch REAL_SCHEDULE).
+
 **TRẠNG THÁI 25/11 23:50 — mọi phần KHÔNG cần chó đã xong:**
 - **Đã xong:** fastsim TEST, Gazebo TEST (C1 hơn B1 +15,0) kèm phần DRA* thăm dò (+12,9) và kiểm trôi, Isaac TEST.
 - **Các nhánh kiểm thêm:** vết ma, lỗi KeyError lúc khởi động, HM95, Py3.8, bản đồ office.
