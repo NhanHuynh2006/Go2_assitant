@@ -45,7 +45,7 @@ Vạch xuất phát x = 0, hướng +x. Thùng carton 50 × 50 × 50 cm. Băng d
 |---|---|---|
 | kẹp bridge (vx/vy/wz) | **0,30 / 0,15 / 0,50** (thí nghiệm chính; vy hạ từ 0,25, sửa đổi #1). Chạy thử: 0,20 / 0,15 / 0,40 | trùng mức CHAMP cắt trong Gazebo TEST; người dùng yêu cầu bắt đầu ở 0,2 |
 | goto_speed / goto_turn | 0,35 / 0,8 → vmax bộ điều khiển (0,595; 0,3; 1,0) | giá trị của fastsim.make_robot (đóng băng); bridge cắt giống Gazebo |
-| cảm biến LiDAR | `/go2/lidar/merged` (L1 + OS1). Chỉ dùng L1 nếu bench quá ngân sách (DEPLOY §6) | replay: L1 thấy rất ít (r95 ≈ 3,6 m, mù phía sau) |
+| cảm biến LiDAR | **`/go2/lidar/points` (chỉ L1; sửa đổi #2)** — trước: `/go2/lidar/merged` (L1 + OS1). Chỉ dùng L1 nếu bench quá ngân sách (DEPLOY §6) | replay: L1 thấy rất ít (r95 ≈ 3,6 m, mù phía sau) |
 | D435i | quyết định theo DEPLOY §6 (mặc định TẮT) | CPU Orin; USB 2.1; thiếu camera_info |
 | `~cs` | **BẬT** cho cả hai | an toàn phần cứng (Isaac ngã 6/200 → 0/200). Giá ở fastsim n.s. |
 | fast.so | dùng nếu build được trên aarch64 và bench nhanh hơn | trùng bit với Python (đã kiểm trên laptop) |
@@ -217,3 +217,12 @@ Không dùng "hơn hẳn" hay "chắc chắn". Không gộp số chó thật v�
   Chênh C1 − B1: +6,3 điểm (p = 0,12) ở mức 0,15, so với +5,9 điểm (p = 0,10) ở mức 0,25.
 
   **Kết luận:** hạ kẹp làm cả hai cấu hình giảm khoảng 3 điểm (không có ý nghĩa thống kê); khoảng cách giữa C1 và B1 giữ nguyên.
+
+## Sửa đổi #2 (coordinator, 29/11/2026, TRƯỚC mọi lượt thí nghiệm; người dùng quyết định)
+- **Thay đổi:** bỏ OS1. Thí nghiệm chính chỉ dùng **LiDAR L1** (`/go2/lidar/points`, khoảng 7,7 Hz). Áp dụng cho cả C1 lẫn B1, vì hai bên dùng chung khâu nhận thức. Lịch chạy, tiêu chí và phép thống kê không đổi.
+- **Hệ quả đo được** (bước 4 ngày 29/11, REPORT_REALPREP §8):
+  - Người được xác nhận ở khoảng cách khoảng 1,6 m.
+  - Mỗi vết người tồn tại trung vị khoảng 1,3 s.
+  - Không có ma trên vật tĩnh.
+  - L1 gần như mù phía sau, nên thao tác lùi (S5) phải ghi vào hạn chế.
+- **Công bố:** nêu trong mục Limitations của bài, cùng với §10.

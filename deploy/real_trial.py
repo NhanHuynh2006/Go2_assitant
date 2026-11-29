@@ -15,7 +15,7 @@ Khac eval_real.py (de nguyen, khong sua):
   * cau hinh (C1/B1) KHONG in ra man hinh trong luc chay (mu cho nguoi van hanh va nguoi di bo).
 
   python3 deploy/real_trial.py --make-schedule --seed 20261125 --pairs 20 --out ~/realprep/session1
-  python3 deploy/real_trial.py --run --out ~/realprep/session1 --cloud /go2/lidar/merged [--cs] [--no-depth]
+  python3 deploy/real_trial.py --run --out ~/realprep/session1 --cloud /go2/lidar/points [--cs] [--no-depth]
   python3 deploy/real_trial.py --dry --out /tmp/x            # in lich + kiem import, khong ROS, khong chuyen dong
 """
 from __future__ import print_function
@@ -467,7 +467,7 @@ def main():
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--scenarios", default="", help="vd S1,S2 (chay thu); mac dinh ca 5 theo REAL_PREREG")
     ap.add_argument("--start", type=int, default=1, help="bat dau tu luot so (bo qua luot da xong trong trials.csv)")
-    ap.add_argument("--cloud", default="/go2/lidar/merged", help="/go2/lidar/merged (L1+OS1) hoac /go2/lidar/points (chi L1)")
+    ap.add_argument("--cloud", default="/go2/lidar/points", help="/go2/lidar/points (L1; 29/11 bo OS1) hoac /go2/lidar/merged (L1+OS1, khong con dung)")
     ap.add_argument("--depth-topic", default="/camera/camera/depth/image_rect_raw")
     ap.add_argument("--no-depth", action="store_true", help="khong dung D435i (phai giong nhau CA phien)")
     ap.add_argument("--cs", action="store_true", help="them ~cs (nan lenh) cho CA C1 va B1 (REAL_PREREG §3)")

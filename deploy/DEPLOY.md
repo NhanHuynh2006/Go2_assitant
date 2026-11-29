@@ -52,15 +52,15 @@ Script làm 8 việc:
 ## 4. Bật hệ thống, kẹp tốc độ
 ```bash
 cd ~/govoice_real
-VX=0.20 VY=0.15 WZ=0.40 MERGED=1 DEPTH=0 bash deploy/start_stack.sh    # CHẠY THỬ, tối đa 0,2 m/s
+VX=0.20 VY=0.15 WZ=0.40 DEPTH=0 bash deploy/start_stack.sh    # CHẠY THỬ, tối đa 0,2 m/s
 # ... chạy thử xong và đạt §5 REAL_PREREG:
 bash deploy/start_stack.sh stop
-VX=0.30 VY=0.15 WZ=0.50 MERGED=1 DEPTH=0 bash deploy/start_stack.sh    # THÍ NGHIỆM CHÍNH (vy 0,15: sửa đổi #1 REAL_PREREG, 26/11)
+VX=0.30 VY=0.15 WZ=0.50 DEPTH=0 bash deploy/start_stack.sh    # THÍ NGHIỆM CHÍNH (vy 0,15: sửa đổi #1 REAL_PREREG, 26/11)
 ```
 - Script **từ chối** VX > 0,35, VY > 0,30, WZ > 0,80.
 - Script không chạy nếu đã có bridge, go2_auto hoặc tour_driver.
 - Script lưu PID vào `~/realprep/pids/` và chỉ dừng theo PID hoặc nhóm tiến trình.
-- `MERGED=1`: chạy ouster_node + lidar_merge để có `/go2/lidar/merged` (L1 + OS1, base_link).
+- **29/11: bỏ OS1, chỉ dùng L1 (`/go2/lidar/points`).** `MERGED=1` (mặc định tắt) chạy ouster_node + lidar_merge để có `/go2/lidar/merged` (L1 + OS1, base_link).
   **OS1 phải dùng nguồn riêng**: cấp từ Go2 thì Orin treo vì NVMe rớt.
 - `DEPTH=1`: dùng realsense2_camera nếu có. Nếu không có, script chạy realsense_node + `caminfo_relay.py`
   (anh depth đã căn theo màu nhưng không có camera_info → robot_ros dùng sai FOV). Khi đó chạy real_trial với `--depth-topic /go2/camera/aligned_depth/image_raw`.
@@ -69,7 +69,7 @@ VX=0.30 VY=0.15 WZ=0.50 MERGED=1 DEPTH=0 bash deploy/start_stack.sh    # THÍ NG
 ```bash
 mkdir -p ~/realprep/main && cp audit/REAL_SCHEDULE.csv ~/realprep/main/schedule.csv
 sha256sum ~/realprep/main/schedule.csv      # phải là cea711d1… (REAL_PREREG §4)
-python3 deploy/real_trial.py --run --out ~/realprep/main --cloud /go2/lidar/merged --cs --no-depth
+python3 deploy/real_trial.py --run --out ~/realprep/main --cloud /go2/lidar/points --cs --no-depth
 ```
 - Chạy **trực tiếp trong cửa sổ SSH, không dùng tmux**. Nếu SSH rớt, SIGHUP làm runner dừng robot.
   Bridge (chạy nohup) giữ Move(0) rồi gọi StopMove. Lượt đó ghi là lỗi hạ tầng.

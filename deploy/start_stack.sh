@@ -1,14 +1,15 @@
 #!/bin/bash
 # start_stack.sh (REALPREP) - CHAY TREN ORIN CUA CHO. Bat bridge (CO kep toc do) + cam bien cho deploy/real_trial.py.
 #
-#   VX=0.20 VY=0.15 WZ=0.40 MERGED=1 DEPTH=0 bash deploy/start_stack.sh      # chay thu (shakedown)
-#   VX=0.30 VY=0.15 WZ=0.50 MERGED=1 DEPTH=0 bash deploy/start_stack.sh      # thi nghiem chinh (vy 0.15: sua doi #1 REAL_PREREG, 26/11)
+#   VX=0.20 VY=0.15 WZ=0.40 DEPTH=0 bash deploy/start_stack.sh      # chay thu (shakedown)
+#   VX=0.30 VY=0.15 WZ=0.50 DEPTH=0 bash deploy/start_stack.sh      # thi nghiem chinh (vy 0.15: sua doi #1 REAL_PREREG, 26/11)
 #   bash deploy/start_stack.sh stop                                         # dung MOI tien trinh do script nay bat (theo PID)
 #
 # Gioi han CUNG: script tu choi VX > 0.35, VY > 0.30, WZ > 0.80 (REAL_PREREG §3).
 # Moi truong giong tools/scan_map_fused.sh cua repo ROS: ROS_DOMAIN_ID=1, Cyclone o ~/go2_bridge/cyclonedds_go2.xml.
 set -u
-VX=${VX:-0.20}; VY=${VY:-0.15}; WZ=${WZ:-0.40}; MERGED=${MERGED:-1}; DEPTH=${DEPTH:-0}; READONLY=${READONLY:-0}
+VX=${VX:-0.20}; VY=${VY:-0.15}; WZ=${WZ:-0.40}; MERGED=${MERGED:-0};   # 29/11: KHONG dung OS1 nua (nguoi dung) -> chi L1 /go2/lidar/points
+ DEPTH=${DEPTH:-0}; READONLY=${READONLY:-0}
 # READONLY=1: bridge KHONG --allow-motion (ghi bag 10 phut, phien do dong hoc dyn/sysid_real.py)
 PIDS=$HOME/realprep/pids; mkdir -p "$PIDS" "$HOME/realprep/logs"; LOG=$HOME/realprep/logs
 set +u                                   # setup.bash cua ROS dung bien chua dat (29/11: set -u lam script chet ngay dong nay)
