@@ -19,8 +19,8 @@ Visualization Manager:
     Value: true
   - Class: rviz_default_plugins/PointCloud2
     Name: Map 3D
-    Enabled: true
-    Value: true
+    Enabled: false
+    Value: false
     Topic:
       Value: /go2/map/points
       Depth: 1
@@ -52,8 +52,8 @@ Visualization Manager:
     Draw Behind: true
   - Class: rviz_default_plugins/PointCloud2
     Name: LiDAR (live)
-    Enabled: true
-    Value: true
+    Enabled: false
+    Value: false
     Topic:
       Value: /go2/lidar/points_viz
       Depth: 1
@@ -69,8 +69,8 @@ Visualization Manager:
     Alpha: 0.9
   - Class: rviz_default_plugins/PointCloud2
     Name: Ouster OS1 (live)
-    Enabled: true
-    Value: true
+    Enabled: false
+    Value: false
     Topic:
       Value: /go2/ouster/points_viz
       Depth: 1
@@ -87,8 +87,8 @@ Visualization Manager:
     Alpha: 1
   - Class: rviz_default_plugins/PointCloud2
     Name: Obstacles - Ouster
-    Enabled: true
-    Value: true
+    Enabled: false
+    Value: false
     Topic:
       Value: /go2/ouster/obstacles
       Depth: 1
@@ -104,8 +104,8 @@ Visualization Manager:
     Alpha: 0.8
   - Class: rviz_default_plugins/PointCloud2
     Name: Obstacles - terrain map
-    Enabled: true
-    Value: true
+    Enabled: false
+    Value: false
     Topic:
       Value: /go2/terrain/obstacles
       Depth: 1
@@ -121,8 +121,8 @@ Visualization Manager:
     Alpha: 0.7
   - Class: rviz_default_plugins/PointCloud2
     Name: Obstacles - RealSense depth
-    Enabled: true
-    Value: true
+    Enabled: false
+    Value: false
     Topic:
       Value: /go2/camera/obstacles
       Depth: 1
@@ -138,8 +138,8 @@ Visualization Manager:
     Alpha: 0.85
   - Class: rviz_default_plugins/MarkerArray
     Name: AI detections
-    Enabled: true
-    Value: true
+    Enabled: false
+    Value: false
     Topic:
       Value: /go2/detections/markers_twin
       Depth: 5
@@ -149,8 +149,8 @@ Visualization Manager:
     Namespaces: {}
   - Class: rviz_default_plugins/MarkerArray
     Name: Scene graph
-    Enabled: true
-    Value: true
+    Enabled: false
+    Value: false
     Topic:
       Value: /scene_graph/markers
       Depth: 1
@@ -160,8 +160,8 @@ Visualization Manager:
     Namespaces: {}
   - Class: rviz_default_plugins/PointCloud2
     Name: Localisation match
-    Enabled: true
-    Value: true
+    Enabled: false
+    Value: false
     Topic:
       Value: /go2/localization/matched_scan
       Depth: 2
@@ -177,8 +177,8 @@ Visualization Manager:
     Alpha: 1
   - Class: rviz_default_plugins/Path
     Name: Tour route
-    Enabled: true
-    Value: true
+    Enabled: false
+    Value: false
     Topic:
       Value: /go2/tour/path
       Depth: 1
@@ -191,8 +191,8 @@ Visualization Manager:
     Alpha: 0.6
   - Class: rviz_default_plugins/Path
     Name: Detour (A*)
-    Enabled: true
-    Value: true
+    Enabled: false
+    Value: false
     Topic:
       Value: /go2/tour/detour
       Depth: 1
@@ -205,8 +205,8 @@ Visualization Manager:
     Alpha: 1
   - Class: rviz_default_plugins/Path
     Name: Planned trajectory (RPP / MPPI)
-    Enabled: true
-    Value: true
+    Enabled: false
+    Value: false
     Topic:
       Value: /go2/tour/plan
       Depth: 1
@@ -219,8 +219,8 @@ Visualization Manager:
     Alpha: 1
   - Class: rviz_default_plugins/Path
     Name: Where it has walked
-    Enabled: true
-    Value: true
+    Enabled: false
+    Value: false
     Topic:
       Value: /go2/tour/trail
       Depth: 1
@@ -232,8 +232,8 @@ Visualization Manager:
     Alpha: 1
   - Class: rviz_default_plugins/PointStamped
     Name: Carrot (steering target)
-    Enabled: true
-    Value: true
+    Enabled: false
+    Value: false
     Topic:
       Value: /go2/tour/carrot_point
       Depth: 1
@@ -273,8 +273,8 @@ Visualization Manager:
     Alpha: 1
   - Class: rviz_default_plugins/MarkerArray
     Name: HUD
-    Enabled: true
-    Value: true
+    Enabled: false
+    Value: false
     Topic:
       Value: /go2/hud
       Depth: 1
@@ -291,8 +291,8 @@ Visualization Manager:
     Marker Scale: 0.5
   - Class: rviz_default_plugins/Image
     Name: Camera + AI
-    Enabled: true
-    Value: true
+    Enabled: false
+    Value: false
     Topic:
       Value: /go2/camera/detections/image/compressed
       Depth: 1
@@ -304,7 +304,7 @@ Visualization Manager:
     Min Value: 0
     Max Value: 1
   - Class: rviz_default_plugins/Image
-    Name: Camera (raw preview)
+    Name: Camera (D435i)
     Enabled: false
     Value: false
     Topic:
@@ -363,7 +363,7 @@ Visualization Manager:
     Size (m): 0.04
   - Class: rviz_default_plugins/Map
     Name: 'GoVoice: ban do song cua robot'
-    Enabled: true
+    Enabled: false
     Value: false
     Topic:
       Value: /realprep/map_viz
