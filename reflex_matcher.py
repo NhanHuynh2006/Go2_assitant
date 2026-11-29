@@ -64,6 +64,9 @@ _WORD_NUM = {
     "mot": 1, "hai": 2, "ba": 3, "bon": 4, "nam": 5,
     "sau": 6, "bay": 7, "tam": 8, "chin": 9, "muoi": 10,
 }
+# chu duoc phep sau "đi tới/đến" ma VAN la lenh di thang (luong, don vi, tu dem)
+_AMOUNT_OK = set(_WORD_NUM) | {"met", "m", "cm", "giay", "s", "buoc", "chut", "xiu", "ti", "nua", "them", "ruoi",
+                               "di", "nhe", "nao", "luon", "phia", "truoc", "len", "thang", "em", "oi", "ne", "nha"}
 
 
 def _parse_amount(t: str):
@@ -221,6 +224,16 @@ class ReflexMatcher:
             return {"intent": "xoay_vong",
                     "say": f"Xoay {n:g} v\u00f2ng n\u00e8, ch\u00f3ng m\u1eb7t lu\u00f4n!",
                     "actions": actions}
+
+        # ---- 30/11 AN TOAN: "đi tới/đến <ten la>" KHONG phai di thang ----
+        # Truoc: "đi tới phòng ngủ" (chua co dia diem do) khop "di toi" -> chó đi thẳng 2 s (thu tren chó giả, Studio).
+        # Sau "toi/den" con chu khac luong/don vi -> nhuong (None) cho LLM / hoi lai.
+        md = re.search(r"\b(?:di|tien|chay|buoc)\s+(?:toi|den)\b(.*)$", t)
+        if md:
+            rest = [w for w in re.findall(r"\w+", md.group(1))
+                    if w not in _AMOUNT_OK and not re.fullmatch(r"\d+(?:[.,]\d+)?", w)]
+            if rest:
+                return None
 
         for keywords, builder in _RULES:
             if any(k in t for k in keywords):

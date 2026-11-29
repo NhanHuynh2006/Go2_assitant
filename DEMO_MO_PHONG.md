@@ -78,24 +78,32 @@ GOVOICE_CONTROLLER='p3+geo-haz+gcv~t3~nl:ppl=32;ppl_len=0.5' python3 studio/govo
 
 Muốn mở trên trình duyệt thay cho cửa sổ app thì thêm `--browser`. Muốn cài hẳn thì chạy `sudo apt install ./dist/govoice-studio_0.2.0_all.deb`, sau đó tìm **GoVoice Studio** trong menu.
 
-0. Ở dòng **Mô phỏng**, mặc định đã chọn bản đồ **Văn phòng 30×20** và tick **3D**; tick 3D thì cửa sổ Gazebo sẽ mở.
-   Ở hàng **bộ điều khiển**, bấm **C1** (thuật toán trong bài). Có thể bấm **B1** hoặc **DRA\*** để so sánh.
+Giao diện mới (30/11, v0.4): thanh trên cùng có công tắc **Mô phỏng / Chó thật**, trạng thái và nút **E‑STOP**;
+cột trái là các bước; giữa là bản đồ; cột phải là ô Ra lệnh. Mục này dùng chế độ **Mô phỏng**
+(chế độ Chó thật: xem `studio/HUONG_DAN_CHO_THAT.md`).
+
+0. Ở bước **1 · Mô phỏng**, mặc định đã chọn **Văn phòng** (30×20 m) và tick **3D**; tick 3D thì cửa sổ Gazebo sẽ mở.
+   Ở thẻ **Robot**, ô **Né vật cản** chọn **C1 · MPPI nhận biết rủi ro** (thuật toán trong bài). Có thể chọn **B1** hoặc **DRA\*** để so sánh.
    Nếu sim đang chạy sẵn bản đồ cũ (Nhà nhỏ), tắt nó trước.
-1. Bấm **▶ Chạy tất cả**. App tự bật mô phỏng, LLM và trợ lý, mất khoảng 40 s. Nếu sim đã chạy sẵn từ Terminal 1 thì app dùng luôn sim đó.
+1. Bấm **Chạy tất cả**. App tự bật mô phỏng, LLM và trợ lý, mất khoảng 40 s. Nếu sim đã chạy sẵn từ Terminal 1 thì app dùng luôn sim đó.
 2. Có nhiều cách ra lệnh:
-   - bấm lên bản đồ rồi bấm **▶ Đi tới đây**, hoặc **bấm đúp** để đi luôn;
-   - **⌖ Chấm nhanh** (phím G): bấm rồi kéo để chọn cả hướng quay mặt khi tới nơi;
-   - **Shift + bấm nhiều điểm** để tạo lộ trình, rồi bấm **▶ Đi lộ trình** hoặc **↻ Tuần tra**;
+   - bấm lên bản đồ rồi bấm **Đi tới đây**, hoặc **bấm đúp** để đi luôn;
+   - **Chấm nhanh** (phím G, trên thanh công cụ bản đồ): bấm rồi kéo để chọn cả hướng quay mặt khi tới nơi;
+   - **Shift + bấm nhiều điểm** để tạo lộ trình, rồi bấm **Đi lộ trình** hoặc **Tuần tra**;
    - gõ hoặc nói lệnh như "đi tới bếp".
 3. Bấm **E‑STOP** hoặc phím **Esc** để dừng ngay.
+
+Nút **Lớp** trên thanh công cụ bật/tắt từng lớp (bản đồ, đồ vật, địa điểm, quỹ đạo, người, nhãn chữ). Nhãn trên bản đồ
+không bao giờ đè lên nhau: nhãn nào sẽ đè thì tạm ẩn, phóng to là hiện. Lưu/mở bản đồ nằm trong menu **Bản đồ ▾**.
+Tắt mô phỏng hỏi lại bằng hộp thoại; tắt xong trợ lý tự nạp lại để lần bật sau nhận đúng số robot.
 
 Trong Studio, sim có thêm hai điều chỉnh chỉ dùng cho demo:
 - Vận tốc ngang bị kẹp ở 0,15 m/s, giống bridge của chó thật. Muốn đổi thì đặt `GOVOICE_SIM_VY_CAP=0.25` trước lệnh mở Studio; đặt `0` để tắt.
 - Đường kế hoạch MPPI trên bản đồ chỉ vẽ lại tối đa 2 lần mỗi giây.
 
-Nút **C1+êm** là C1 cộng bộ nắn lệnh `~cs`, đúng cấu hình sẽ dùng cho chó thật.
+Lựa chọn **C1 + êm (cấu hình chó thật)** là C1 cộng bộ nắn lệnh `~cs`, đúng cấu hình sẽ dùng cho chó thật.
 
-**Chọn tốc độ (thêm 30/11):** ở thẻ **Đội robot**, hàng **Tốc độ** có 8 nấc, giống hệt nấc trên chó thật (`LEVEL=n` / `--speed-level n`):
+**Chọn tốc độ (thêm 30/11):** ở thẻ **Robot**, ô **Tốc độ** có 8 nấc (nhớ qua lần tắt/mở app), giống hệt nấc trên chó thật (`LEVEL=n` / `--speed-level n`):
 
 | Nấc | Tiến (m/s) | Ngang (m/s) | Quay (rad/s) |
 |---|---|---|---|
@@ -110,7 +118,7 @@ Nút **C1+êm** là C1 cộng bộ nắn lệnh `~cs`, đúng cấu hình sẽ d
 
 - Đổi nấc thì bộ điều khiển nhận ngay ở lệnh đi kế tiếp.
 - Thân chó trong Gazebo (dáng đi CHAMP) chỉ đi nhanh được tới nấc đã chọn **lúc bật Mô phỏng**. Muốn lên nấc cao hơn: chọn nấc trước, rồi tắt và bật lại Mô phỏng. App sẽ nhắc khi cần làm vậy.
-- CHAMP chỉ là dáng đi mô phỏng, không phải bộ điều khiển của Unitree: ở nấc cao nó có thể vấp hoặc lật sớm hơn chó thật (xem `research/REPORT_REALPREP.md` §10).
+- CHAMP chỉ là dáng đi mô phỏng, không phải bộ điều khiển của Unitree. Đo ngày 30/11 trên bản đồ văn phòng: **nấc 3** chạy tối đa 1,06 m/s, tới đích lệch 0,16 m; **nấc 5** chỉ đạt khoảng 1,1 m/s, lệch hướng rồi kẹt. Vì vậy trong Gazebo nên dùng **tối đa nấc 3**. Các nấc cao hơn chỉ có ý nghĩa với chó thật và fastsim (xem `research/REPORT_REALPREP.md` §10).
 
 **Xem tia LiDAR và camera trước:** Studio không có hai khung này, phải mở RViz:
 

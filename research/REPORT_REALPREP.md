@@ -261,4 +261,4 @@ Chạy tiếp lần dở trước, đủ 101 thế giới có người (DEV seed
   - Vì vậy nấc ≥ 3 lạc quan hơn trên chó thật.
 - **Đề nghị** (đưa vào sửa đổi #3): ngoài sân bắt đầu ở nấc 1, tăng dần tới nấc 2–3 theo cảm nhận của người cầm remote. Trong nhà không có lý do lên quá nấc 3: mô phỏng không còn nhanh hơn, còn rủi ro cảm biến thì tăng.
 
-**Studio:** từ 30/11 có hàng "Tốc độ" (nấc 0–7) dùng đúng `deploy/speed_level.py`. Thân CHAMP trong Gazebo nhận nấc khi bật mô phỏng qua `GOVOICE_GAIT_YAML`; đã kiểm `gait.max_linear_velocity_x` = 1,0 ở nấc 3. Chưa đo CHAMP đi nhanh tới đâu, vì lúc thử máy đang quá tải và robot báo "mất cảm biến".
+**Studio:** từ 30/11 có hàng "Tốc độ" (nấc 0–7) dùng đúng `deploy/speed_level.py`. Thân CHAMP trong Gazebo nhận nấc khi bật mô phỏng qua `GOVOICE_GAIT_YAML`; đã kiểm `gait.max_linear_velocity_x` = 1,0 ở nấc 3. Đo lại lúc máy rảnh (30/11 01:30, văn phòng, đích cách 5 m): nấc 3 đạt tối đa 1,06 m/s, tới đích lệch 0,16 m sau 16 s; nấc 5 chỉ đạt khoảng 1,1 m/s, CHAMP lệch hướng 90° rồi kẹt. Vậy trong Gazebo dùng tối đa nấc 3.

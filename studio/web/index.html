@@ -8,194 +8,306 @@
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<header class="top">
-  <div class="brand">
-    <img src="icon.svg" alt="" class="logo">
-    <div>
-      <div class="name">GoVoice <b>Studio</b></div>
-      <div class="sub" id="modeChip">MÔ PHỎNG</div>
-    </div>
+<!-- bo bieu tuong (net 1.8, kieu Lucide) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5v14l11-7z"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8M6.3 7.3a8 8 0 1 0 11.4 0"/></symbol>
+  <symbol id="i-octagon" viewBox="0 0 24 24"><path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z"/><path d="M8 12h8"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol>
+  <symbol id="i-follow" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7M8 21v-7h8v7"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-6 16-3-7z"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24"><path d="m5 8 4 4-4 4M12 16h7"/><rect x="2" y="3" width="20" height="18" rx="2"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 9v5M12 17.5v.5"/></symbol>
+  <symbol id="i-anchor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M5 12H3a9 9 0 0 0 18 0h-2M8 10h8"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V3h4M21 7V3h-4M3 17v4h4M21 17v4h-4M7 12h10"/></symbol>
+  <symbol id="i-dog" viewBox="0 0 24 24"><path d="M4 14h12l3-3V8l-2-1-2 2H7L5 11z"/><path d="M6 14v5M9 14v5M14 14v5M17 13v6"/></symbol>
+  <symbol id="i-sim" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="brand"><img src="icon.svg" alt=""><div class="name">GoVoice <b>Studio</b></div></div>
+  <div class="seg mode" id="modeSeg" role="tablist" title="Chế độ làm việc">
+    <button data-m="sim"><svg class="i sm"><use href="#i-sim"/></svg>Mô phỏng</button>
+    <button data-m="dog"><svg class="i sm"><use href="#i-dog"/></svg>Chó thật</button>
   </div>
-  <div class="pills">
-    <span class="pill" id="pillSim"><i></i>Mô phỏng</span>
-    <span class="pill" id="pillLlm"><i></i>Bộ não LLM</span>
-    <span class="pill" id="pillAsst"><i></i>Trợ lý</span>
-    <span class="pill" id="pillLink"><i></i>Kết nối</span>
+  <span class="tag warn hidden" id="fakeTag" title="GOVOICE_STUDIO_FAKE_DOG=1: không dùng tới chó, SSH và agent đều là giả lập trên laptop">CHÓ GIẢ</span>
+  <div class="chips" id="chips">
+    <span class="chip" id="chipBody" title="Mô phỏng Gazebo"><i class="dot"></i><span class="lbl" id="chipBodyTxt">Mô phỏng</span></span>
+    <span class="chip opt" id="chipLlm" title="Bộ não LLM (llama-server, cổng 8080)"><i class="dot"></i><span class="lbl">LLM</span></span>
+    <span class="chip" id="chipAsst" title="Trợ lý GoVoice"><i class="dot"></i><span class="lbl">Trợ lý</span></span>
+    <span class="chip" id="chipLink" title="Kết nối giao diện ↔ backend"><i class="dot"></i><span class="lbl" id="chipLinkTxt">Backend</span></span>
   </div>
   <div class="spacer"></div>
-  <div class="clock" id="clock">--:--:--</div>
-  <button class="estop" id="estop" title="Dừng khẩn cấp tất cả robot (phím Esc)">
-    <svg viewBox="0 0 24 24"><path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z"/><rect x="7" y="10.5" width="10" height="3" rx="1" fill="#fff" stroke="none"/></svg>
-    E-STOP
+  <div class="clock num" id="clock">--:--:--</div>
+  <button class="estop" id="estop" title="Dừng khẩn cấp mọi robot (phím Esc). Chó thật: lệnh dừng tới agent + deploy/estop.sh qua SSH. Phanh chính vẫn là remote L2+B.">
+    <svg class="i"><use href="#i-octagon"/></svg>E-STOP <small>Esc</small>
   </button>
 </header>
 
-<main class="layout">
-  <!-- ============ cot trai ============ -->
-  <aside class="col left">
-    <section class="card" id="startCard">
-      <div class="card-h"><h2>Khởi động</h2><button class="btn primary sm" id="runAll">▶ Chạy tất cả</button></div>
-      <div class="proc" id="procSim">
-        <div class="proc-l"><span class="dot"></span><div><b>Mô phỏng</b><small id="simInfo">đang tắt</small></div></div>
-        <div class="proc-r">
-          <select id="simWorld" title="Bản đồ mô phỏng"><option value="voice_house">Nhà nhỏ</option><option value="voice_office" selected>Văn phòng 30×20</option></select>
-          <select id="simRobots" title="Số robot"><option value="1">1 con</option><option value="2">2 con</option></select>
-          <label class="chk" title="Mở cửa sổ Gazebo (tốn GPU)"><input type="checkbox" id="simGui" checked>3D</label>
-          <button class="btn sm" id="simBtn">Bật</button>
+<main class="app">
+  <!-- ============================================================ cot trai: cac buoc -->
+  <aside class="side" id="side">
+
+    <!-- MO PHONG -->
+    <section class="card" id="simSetup">
+      <div class="card-h"><h2>Khởi động</h2>
+        <button class="btn primary sm" id="runAll" title="Bật mô phỏng → LLM → trợ lý (khoảng 40 giây)"><svg class="i sm"><use href="#i-play"/></svg>Chạy tất cả</button></div>
+      <div class="steps">
+        <div class="step" id="stSim">
+          <div class="step-h"><span class="step-n">1</span>
+            <div class="step-t"><b>Mô phỏng</b><small id="simInfo">đang tắt</small></div>
+            <button class="btn sm" id="simBtn">Bật</button></div>
+          <div class="step-body">
+            <div class="opts">
+              <select class="field sm" id="simWorld" title="Bản đồ mô phỏng"><option value="voice_house">Nhà nhỏ</option><option value="voice_office" selected title="30 × 20 m">Văn phòng</option></select>
+              <select class="field sm" id="simRobots" title="Số robot" style="flex:0 0 74px"><option value="1">1 con</option><option value="2">2 con</option></select>
+              <label class="chk" title="Mở cửa sổ Gazebo 3D (tốn GPU)"><input type="checkbox" id="simGui" checked>3D</label>
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="proc" id="procLlm">
-        <div class="proc-l"><span class="dot"></span><div><b>Bộ não LLM</b><small id="llmInfo">đang tắt</small></div></div>
-        <div class="proc-r">
-          <select id="llmModel" title="Model"></select>
-          <button class="btn sm" id="llmBtn">Bật</button>
+        <div id="brainSlotSim"></div>
+        <div class="step" id="stMovers">
+          <div class="step-h"><span class="step-n">+</span>
+            <div class="step-t"><b>Người đi lại</b><small id="moversInfo">đứng yên</small></div>
+            <button class="btn sm" id="moversBtn">Bật</button></div>
+          <div class="step-body"><div class="opts">
+            <select class="field sm" id="moversN" title="Số người đi bộ (Văn phòng có thêm 3 xe đẩy)"><option value="3">3 người</option><option value="6" selected>6 người</option><option value="12">12 người</option></select>
+          </div></div>
         </div>
-      </div>
-      <div class="proc" id="procMovers">
-        <div class="proc-l"><span class="dot"></span><div><b>Người & xe đẩy</b><small id="moversInfo">đứng yên</small></div></div>
-        <div class="proc-r">
-          <select id="moversN" title="Số người đi lại"><option value="3">3 người</option><option value="6" selected>6 người</option><option value="12">12 người</option></select>
-          <button class="btn sm" id="moversBtn">Bật</button>
-        </div>
-      </div>
-      <div class="proc" id="procAsst">
-        <div class="proc-l"><span class="dot"></span><div><b>Trợ lý GoVoice</b><small id="asstInfo">chưa kết nối</small></div></div>
-        <div class="proc-r"><button class="btn sm" id="asstBtn">Kết nối</button></div>
       </div>
     </section>
 
-    <section class="card">
-      <div class="card-h"><h2>Đội robot</h2><span class="muted" id="fleetCount">0</span></div>
-      <div class="ctrlrow" title="Thuật toán né vật cản khi đi tới đích">
-        <span>Né vật cản</span>
-        <div class="seg" id="ctrlSeg">
-          <button data-c="p3+geo-haz+gcv~t3~nl:ppl=32;ppl_len=0.5" title="C1: MPPI nhận biết rủi ro (thuật toán trong bài báo)">C1</button>
-          <button data-c="p3+geo-haz+gcv~t3~nl~cs:ppl=32;ppl_len=0.5" title="C1 + bộ nắn lệnh ~cs (cấu hình chạy chó thật): rẽ/đi ngang êm hơn">C1+êm</button>
-          <button data-c="mppi~t3~nl:ppl=100;ppl_len=0.5" title="B1: MPPI chuẩn đã chỉnh (baseline trong bài báo)">B1</button>
-          <button data-c="dra~t3~nl:w_soft=300;w_hard=0;sig_w=1.2;sig0=0.05" title="DRA*: DRA-MPPI cài lại (baseline trong bài báo)">DRA*</button>
-          <button data-c="mppi" title="MPPI (Williams 2016, như Nav2): mượt, đi ngang được">MPPI</button>
-          <button data-c="dwa" title="Dynamic Window (Fox 1997)">DWA</button>
-          <button data-c="rl" title="Policy RL (PPO) học trong 100 triệu bước">RL</button>
-          <button data-c="rl_safe" title="RL + MPPI kiểm tra an toàn (kiểu ABS)">RL+</button>
-          <button data-c="pp" title="Bản cũ: dừng-quay-đi + phanh">Cũ</button>
-        </div>
+    <!-- bo nao + tro ly: dung chung 2 che do (JS chuyen vao dung cho) -->
+    <div id="brainBlock">
+      <div class="step" id="stLlm">
+        <div class="step-h"><span class="step-n" id="nLlm">2</span>
+          <div class="step-t"><b>Bộ não LLM</b><small id="llmInfo">đang tắt</small></div>
+          <button class="btn sm" id="llmBtn">Bật</button></div>
+        <div class="step-body"><select class="field sm" id="llmModel" title="Model ngôn ngữ (.gguf)"></select></div>
       </div>
-      <div id="fleet" class="fleet"><div class="empty">Chưa có robot. Bấm “Chạy tất cả”.</div></div>
+      <div class="step" id="stAsst">
+        <div class="step-h"><span class="step-n" id="nAsst">3</span>
+          <div class="step-t"><b>Trợ lý GoVoice</b><small id="asstInfo">chưa kết nối</small></div>
+          <button class="btn sm" id="asstBtn">Kết nối</button></div>
+      </div>
+    </div>
+
+    <!-- CHO THAT: 5 buoc -->
+    <section class="card hidden" id="dogSetup">
+      <div class="card-h"><h2>Chó thật</h2><button class="btn ghost sm" id="dogLogBtn" title="Nhật ký lệnh SSH và agent trên chó"><svg class="i sm"><use href="#i-term"/></svg>Nhật ký</button></div>
+      <div class="steps">
+        <details class="step" id="dStep1" open>
+          <summary class="step-h"><span class="step-n">1</span><div class="step-t"><b>Kết nối</b><small id="d1Info">chưa kiểm tra</small></div><svg class="i sm caret"><use href="#i-chev"/></svg></summary>
+          <div class="step-body">
+            <div class="row">
+              <input class="field grow" id="dogIp" list="dogIps" placeholder="IP của chó" title="Hotspot điện thoại (IP đổi mỗi lần) hoặc dây LAN 192.168.123.18" autocomplete="off">
+              <datalist id="dogIps"></datalist>
+              <button class="btn primary sm" id="dogProbe" title="Ping + SSH chỉ đọc: nhiệt độ, pin, đĩa, tiến trình đang chạy">Kiểm tra</button>
+            </div>
+            <dl class="kv hidden" id="probeKv"></dl>
+            <ul class="proclist hidden" id="probeProcs"></ul>
+            <div id="probeNotes" class="opts"></div>
+          </div>
+        </details>
+        <details class="step" id="dStep2">
+          <summary class="step-h"><span class="step-n">2</span><div class="step-t"><b>Khởi động trên chó</b><small id="d2Info">chưa chạy</small></div><svg class="i sm caret"><use href="#i-chev"/></svg></summary>
+          <div class="step-body">
+            <div class="radio-row" id="stackMode">
+              <label class="radio on" data-v="view" title="Bridge không --allow-motion: chỉ đọc cảm biến, vẽ bản đồ; dắt chó bằng remote"><input type="radio" name="sm" value="view" checked><b>Chỉ đọc</b><small>cảm biến, quét bằng remote</small></label>
+              <label class="radio motion" data-v="motion" title="Bridge --allow-motion, kẹp tốc độ theo nấc; bắt buộc xác nhận an toàn"><input type="radio" name="sm" value="motion"><b>Chuyển động</b><small>chấm để chó tự đi</small></label>
+            </div>
+            <div class="row"><span class="muted" style="font-size:12px">Nấc tốc độ</span><select class="field sm grow" id="dogLevel" title="Bridge kẹp đúng nấc này (start_stack.sh LEVEL=n)"></select></div>
+            <div class="row">
+              <button class="btn primary sm grow" id="dogStart"><svg class="i sm"><use href="#i-power"/></svg>Khởi động</button>
+              <button class="btn danger sm" id="dogStop" title="bash deploy/start_stack.sh stop: tắt bridge + agent theo PID">Tắt trên chó</button>
+            </div>
+            <pre class="joblog hidden" id="dogJob"></pre>
+            <div class="sub-brain" id="brainSlotDog"></div>
+          </div>
+        </details>
+        <details class="step" id="dStep3">
+          <summary class="step-h"><span class="step-n">3</span><div class="step-t"><b>Quét bản đồ</b><small id="d3Info">—</small></div><svg class="i sm caret"><use href="#i-chev"/></svg></summary>
+          <div class="step-body">
+            <div class="hint">Dắt chó đi chậm một vòng (bằng remote, hoặc chấm vào chỗ <b>chưa quét</b>). Tường được giữ lại, vết người tự xoá.</div>
+            <div class="row">
+              <button class="btn primary sm grow" id="scanToggle"><svg class="i sm"><use href="#i-scan"/></svg>Bắt đầu quét</button>
+              <button class="btn sm" id="scanNew" title="Xoá bản đồ quét và bản đồ sống trên chó, quét từ đầu">Quét mới</button>
+            </div>
+            <div class="row">
+              <button class="btn sm grow" id="dogMapSave"><svg class="i sm"><use href="#i-save"/></svg>Lưu bản đồ</button>
+              <button class="btn sm grow" id="dogMapOpen"><svg class="i sm"><use href="#i-folder"/></svg>Mở bản đồ</button>
+            </div>
+          </div>
+        </details>
+        <details class="step" id="dStep4">
+          <summary class="step-h"><span class="step-n">4</span><div class="step-t"><b>Đánh dấu</b><small id="d4Info">bấm lên bản đồ</small></div><svg class="i sm caret"><use href="#i-chev"/></svg></summary>
+          <div class="step-body">
+            <div class="hint">Bấm một điểm trên bản đồ → <b>Đặt tên</b> (địa điểm) hoặc <b>Đồ vật</b>. Lưu kèm bản đồ; sau đó nói “đi tới &lt;tên&gt;”.</div>
+            <div class="row">
+              <button class="btn sm grow" id="markMode" title="Bật: mỗi lần bấm lên bản đồ mở ngay ô đặt tên"><svg class="i sm"><use href="#i-pin"/></svg>Chấm đặt tên</button>
+              <button class="btn sm grow" id="originBtn" title="Mở bản đồ cũ hoặc agent vừa khởi động lại: bấm chỗ chó đang đứng rồi kéo theo hướng mũi chó"><svg class="i sm"><use href="#i-anchor"/></svg>Căn gốc</button>
+            </div>
+          </div>
+        </details>
+        <details class="step" id="dStep5">
+          <summary class="step-h"><span class="step-n">5</span><div class="step-t"><b>Đi tới</b><small id="d5Info">—</small></div><svg class="i sm caret"><use href="#i-chev"/></svg></summary>
+          <div class="step-body">
+            <div class="hint">Bấm điểm → <b>Đi tới đây</b>, bấm đúp để đi luôn, hoặc bấm một địa điểm ở danh sách bên dưới. Bộ điều khiển chạy <b>trên chó</b>; mất liên kết 3 s thì chó tự dừng.</div>
+            <div class="note hidden" id="motionWhy"></div>
+          </div>
+        </details>
+      </div>
     </section>
 
-    <section class="card grow">
-      <div class="tabs">
+    <!-- ROBOT -->
+    <section class="card" id="robotCard">
+      <div class="card-h"><h2>Robot</h2><span class="count" id="fleetCount">0</span></div>
+      <div class="ctl-grid">
+        <label for="ctrlSel" title="Thuật toán né vật cản khi đi tới đích">Né vật cản</label>
+        <select class="field sm" id="ctrlSel"></select>
+        <label for="speedSel" title="Nấc tốc độ tối đa (giống hệt chó thật: LEVEL=n / --speed-level n)">Tốc độ</label>
+        <select class="field sm" id="speedSel"></select>
+      </div>
+      <div class="speedinfo num" id="speedInfo"></div>
+      <dl class="kv hidden" id="vitals" style="margin-top:10px"></dl>
+      <div id="fleet" class="fleet"><div class="empty">Chưa có robot.</div></div>
+    </section>
+
+    <!-- DIA DIEM / DO VAT -->
+    <section class="card listcard">
+      <div class="tabs" id="listTabs">
         <button class="tab on" data-tab="places">Địa điểm</button>
         <button class="tab" data-tab="objects">Đồ vật</button>
       </div>
-      <input class="search" id="search" placeholder="Tìm… (vd: bàn, xanh)">
+      <input class="field search" id="search" placeholder="Tìm (vd: bàn, xanh)">
       <div class="list" id="placeList"></div>
       <div class="list hidden" id="objList"></div>
     </section>
   </aside>
 
-  <!-- ============ ban do ============ -->
-  <section class="col center">
+  <!-- ============================================================ ban do -->
+  <section class="stage">
     <div class="mapwrap" id="mapwrap">
       <canvas id="map"></canvas>
-      <div class="maptools">
-        <button class="tool on" data-layer="grid" title="Bản đồ robot tự vẽ">Bản đồ</button>
-        <button class="tool on" data-layer="objects" title="Đồ vật">Đồ vật</button>
-        <button class="tool on" data-layer="places" title="Địa điểm">Địa điểm</button>
-        <button class="tool on" data-layer="paths" title="Quỹ đạo">Quỹ đạo</button>
-        <button class="tool on" data-layer="people" title="Người">Người</button>
-        <span class="sep"></span>
-        <button class="tool" id="pickGoal" title="Chấm nhanh: bấm = đi tới, bấm-kéo = chọn cả hướng (phím G)">⌖ Chấm nhanh</button>
-        <button class="tool" id="follow" title="Camera bám robot đang chọn (phím F)">◎ Bám</button>
-        <button class="tool" id="fit" title="Xem toàn nhà">⤢</button>
-        <span class="sep"></span>
-        <button class="tool" id="mapSave" title="Lưu bản đồ đã quét (.pgm/.yaml, mở được bằng RViz/Nav2)">💾 Lưu</button>
+      <div class="float toolbar" id="toolbar">
         <span class="dd">
-          <button class="tool" id="mapOpen" title="Mở bản đồ đã lưu">📂 Mở</button>
-          <div class="ddmenu hidden" id="mapMenu"></div>
+          <button class="tbtn" id="layersBtn" title="Lớp hiển thị"><svg class="i sm"><use href="#i-layers"/></svg><span class="lbl">Lớp</span><svg class="i sm"><use href="#i-down"/></svg></button>
+          <div class="menu hidden" id="layersMenu">
+            <label><input type="checkbox" data-layer="grid" checked> Bản đồ quét + sống</label>
+            <label><input type="checkbox" data-layer="objects" checked> Đồ vật</label>
+            <label><input type="checkbox" data-layer="places" checked> Địa điểm</label>
+            <label><input type="checkbox" data-layer="paths" checked> Quỹ đạo</label>
+            <label><input type="checkbox" data-layer="people" checked> Người</label>
+            <label><input type="checkbox" data-layer="labels" checked> Nhãn chữ</label>
+          </div>
         </span>
-        <button class="tool" id="mapClear" title="Xoá bản đồ quét, quét lại từ đầu">🧹 Quét lại</button>
+        <span class="tsep"></span>
+        <button class="tbtn keep" id="pickGoal" title="Chấm nhanh: bấm = đi tới, bấm rồi kéo = chọn hướng quay mặt (phím G)"><svg class="i sm"><use href="#i-target"/></svg><span class="lbl">Chấm nhanh</span></button>
+        <button class="tbtn" id="follow" title="Camera bám robot đang chọn (phím F)"><svg class="i sm"><use href="#i-follow"/></svg><span class="lbl">Bám</span></button>
+        <button class="tbtn" id="fit" title="Xem toàn bộ"><svg class="i sm"><use href="#i-fit"/></svg><span class="lbl">Vừa khung</span></button>
+        <span class="tsep"></span>
+        <span class="dd">
+          <button class="tbtn" id="mapMenuBtn" title="Lưu / mở / quét lại bản đồ"><svg class="i sm"><use href="#i-map"/></svg><span class="lbl">Bản đồ</span><svg class="i sm"><use href="#i-down"/></svg></button>
+          <div class="menu hidden" id="mapMenu"></div>
+        </span>
       </div>
-      <div class="maphint" id="maphint"></div>
-      <div class="pop hidden" id="pop">
+      <div class="float mapstatus" id="mapStatus">
+        <span class="chip bad hidden" id="lostChip" title="Agent trên chó không trả lời. Nút đi bị khoá; agent tự dừng chó sau 3 s mất liên lạc."><i class="dot"></i><span id="lostTxt">Mất liên kết</span></span>
+        <span class="chip hidden" id="scanChip" title="Bản đồ quét đang lớn dần"><i class="dot"></i><span>Đang quét</span></span>
+        <span class="chip hidden" id="mapNameChip" title="Bản đồ đang mở"><svg class="i sm"><use href="#i-map"/></svg><span id="mapName"></span></span>
+      </div>
+      <div class="float maphint" id="maphint"></div>
+      <div class="float pop hidden" id="pop">
         <div class="pop-h"><b id="popXY">x, y</b><span id="popState" class="st">…</span></div>
-        <button class="btn primary sm" id="popGo">▶ Đi tới đây</button>
+        <button class="btn primary sm" id="popGo"><svg class="i sm"><use href="#i-play"/></svg>Đi tới đây</button>
+        <div class="why hidden" id="popWhy"></div>
         <div class="pop-row">
-          <button class="btn sm" id="popRoute" title="Thêm vào lộ trình (Shift+bấm)">+ Lộ trình</button>
-          <button class="btn sm" id="popName" title="Đặt tên chỗ này để gọi bằng giọng nói">📍 Đặt tên</button>
+          <button class="btn sm" id="popRoute" title="Thêm vào lộ trình (Shift + bấm)"><svg class="i sm"><use href="#i-route"/></svg>Lộ trình</button>
+          <button class="btn sm" id="popName" title="Đặt tên chỗ này để gọi bằng giọng nói"><svg class="i sm"><use href="#i-pin"/></svg>Đặt tên</button>
         </div>
-        <div class="pop-row hidden" id="popNameRow">
-          <input id="popNameIn" placeholder="vd: góc đọc sách">
-          <button class="btn sm primary" id="popNameOk">Lưu</button>
+        <button class="btn sm hidden" id="popObj" title="Đánh dấu một đồ vật ở đây (chó thật)"><svg class="i sm"><use href="#i-box"/></svg>Đồ vật</button>
+        <div class="pop-form hidden" id="popNameRow">
+          <input class="field sm" id="popNameIn" placeholder="vd: góc đọc sách" maxlength="40">
+          <select class="field sm hidden" id="popColor" title="Màu đồ vật (để gọi “cái ghế đỏ”)"></select>
+          <button class="btn primary sm" id="popNameOk">Lưu</button>
         </div>
       </div>
-      <div class="routebar hidden" id="routebar">
+      <div class="float routebar hidden" id="routebar">
         <span id="routeN">0 điểm</span>
-        <button class="btn sm primary" id="routeGo">▶ Đi lộ trình</button>
-        <button class="btn sm" id="routeLoop" title="Đi tuần lặp lại 3 vòng">↻ Tuần tra</button>
-        <button class="btn sm" id="routeUndo" title="Bỏ điểm cuối">↶</button>
-        <button class="btn sm ghost" id="routeClear">✕ Xoá</button>
+        <button class="btn primary sm" id="routeGo"><svg class="i sm"><use href="#i-play"/></svg>Đi lộ trình</button>
+        <button class="btn sm" id="routeLoop" title="Đi tuần lặp lại 3 vòng"><svg class="i sm"><use href="#i-loop"/></svg>Tuần tra</button>
+        <button class="btn sm" id="routeUndo" title="Bỏ điểm cuối"><svg class="i sm"><use href="#i-undo"/></svg></button>
+        <button class="btn ghost sm" id="routeClear" title="Xoá lộ trình"><svg class="i sm"><use href="#i-x"/></svg></button>
       </div>
-      <div class="mapfoot">
-        <span id="cursor">x —, y —</span>
-        <span class="mapname" id="mapName"></span>
-        <span class="tip">bấm: chọn điểm · bấm đúp: đi luôn · Shift+bấm: lộ trình</span>
-        <span class="scale"><i id="scaleBar"></i><b id="scaleTxt">1 m</b></span>
-      </div>
-      <div class="legend">
-        <span><i class="lg occ"></i>vật cản</span>
-        <span><i class="lg cam"></i>chỉ camera thấy</span>
-        <span><i class="lg maybe"></i>nghi có</span>
-        <span><i class="lg free"></i>trống</span>
-        <span><i class="lg ppl"></i>người</span>
+      <div class="float mapfoot"><span id="cursor" class="num">x —, y —</span><span class="scale"><i id="scaleBar"></i><b id="scaleTxt">1 m</b></span></div>
+      <div class="float legend" id="legend">
+        <span><i class="lgd occ"></i>vật cản</span><span><i class="lgd cam"></i>chỉ camera</span><span><i class="lgd maybe"></i>nghi có</span><span><i class="lgd free"></i>trống</span><span><i class="lgd ppl"></i>người</span>
       </div>
       <div class="splash" id="splash">
         <img src="icon.svg" alt="">
-        <h1>GoVoice Studio</h1>
-        <p>Điều khiển Go2 bằng giọng nói tiếng Việt — mô phỏng và robot thật.</p>
-        <button class="btn primary lg" id="splashRun">▶ Chạy tất cả</button>
-        <small>Mô phỏng → bộ não LLM → trợ lý. Khoảng 40 giây.</small>
+        <h1 id="splashTitle">GoVoice Studio</h1>
+        <p id="splashText">Điều khiển Go2 bằng giọng nói tiếng Việt, trong mô phỏng và trên chó thật.</p>
+        <div class="row"><button class="btn primary lg" id="splashRun"><svg class="i"><use href="#i-play"/></svg><span id="splashBtnTxt">Chạy tất cả</span></button></div>
+        <small id="splashNote">Mô phỏng → bộ não LLM → trợ lý. Khoảng 40 giây.</small>
       </div>
     </div>
 
-    <div class="telemetry">
-      <div class="meter" data-k="cpu"><span>CPU</span><b>—</b><canvas></canvas></div>
-      <div class="meter" data-k="ram"><span>RAM</span><b>—</b><canvas></canvas></div>
-      <div class="meter" data-k="gpu"><span>GPU</span><b>—</b><canvas></canvas></div>
-      <div class="meter" data-k="vram"><span>VRAM</span><b>—</b><canvas></canvas></div>
-      <button class="btn ghost sm" id="logsBtn">Nhật ký</button>
+    <div class="telemetry" id="telemetry">
+      <div class="meter" data-k="cpu" data-t="CPU laptop"><span>CPU</span><b class="num">—</b><canvas></canvas></div>
+      <div class="meter" data-k="ram" data-t="RAM laptop"><span>RAM</span><b class="num">—</b><canvas></canvas></div>
+      <div class="meter" data-k="gpu" data-t="GPU laptop"><span>GPU</span><b class="num">—</b><canvas></canvas></div>
+      <div class="meter" data-k="vram" data-t="Bộ nhớ GPU"><span>VRAM</span><b class="num">—</b><canvas></canvas></div>
+      <button class="btn ghost sm" id="logsBtn" title="Nhật ký trợ lý, mô phỏng, LLM, chó"><svg class="i sm"><use href="#i-term"/></svg>Nhật ký</button>
     </div>
   </section>
 
-  <!-- ============ ra lenh ============ -->
-  <aside class="col right">
+  <!-- ============================================================ ra lenh -->
+  <aside class="cmd">
     <section class="card chatcard">
-      <div class="card-h">
-        <h2>Ra lệnh</h2>
-        <div class="seg" id="target" title="Gửi lệnh cho robot nào"></div>
-      </div>
-      <div class="chat" id="chat">
-        <div class="hello">
-          <b>Gõ hoặc nói lệnh tiếng Việt.</b>
-          <span>Ví dụ: “đi tới cái bàn màu đen”, “xoay trái 90 độ rồi đi thẳng 2 mét”,
-          “con một ra cửa, còn con hai vào bếp”, “lưu chỗ này là góc đọc sách”.</span>
-          <span>🗺 Bấm lên bản đồ → “Đi tới đây”. Bấm đúp = đi luôn. Shift+bấm = thêm điểm vào lộ trình.
-          “⌖ Chấm nhanh”: bấm rồi kéo để chọn cả hướng robot quay mặt.</span>
+      <div class="card-h"><h2>Ra lệnh</h2><span class="count" id="targetHint"></span></div>
+      <div class="seg target hidden" id="target" title="Gửi lệnh cho robot nào"></div>
+      <div class="cmd-body">
+        <div class="chat" id="chat">
+          <div class="hello">
+            <b>Gõ hoặc nói lệnh tiếng Việt</b>
+            <ul>
+              <li>“đi tới cái bàn màu đen”, “xoay trái 90 độ rồi đi thẳng 2 mét”</li>
+              <li>“lưu chỗ này là góc đọc sách”, “đang ở đâu”</li>
+              <li>Bản đồ: bấm = chọn điểm, bấm đúp = đi luôn, Shift + bấm = lộ trình</li>
+            </ul>
+          </div>
         </div>
-      </div>
-      <div class="quick" id="quick"></div>
-      <form class="composer" id="composer" autocomplete="off">
-        <button type="button" class="mic" id="mic" title="Bật/tắt mic (phím M)">
-          <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
-        </button>
-        <input id="cmd" placeholder="Nhập lệnh… (Enter để gửi, / để gõ nhanh)" disabled>
-        <button class="btn primary" id="send" disabled>Gửi</button>
-      </form>
-      <div class="voicebar">
-        <label class="chk"><input type="checkbox" id="tts" checked>Robot đọc trả lời</label>
-        <label class="wake">Từ đánh thức
-          <input id="wake" placeholder="tắt (vd: gô ơi)" title="Chỉ nghe câu có gọi tên. Phân cách bằng dấu phẩy.">
-        </label>
+        <div class="cmd-ctl">
+          <div class="quick" id="quick"></div>
+          <form class="composer" id="composer" autocomplete="off">
+            <button type="button" class="mic" id="mic" title="Bật/tắt mic (phím M)"><svg class="i"><use href="#i-mic"/></svg></button>
+            <input class="field" id="cmd" placeholder="Nhập lệnh…" disabled>
+            <button class="btn primary" id="send" disabled title="Gửi (Enter)"><svg class="i sm"><use href="#i-send"/></svg>Gửi</button>
+          </form>
+          <div class="voicebar">
+            <label class="chk" title="Robot đọc câu trả lời qua loa"><input type="checkbox" id="tts" checked>Đọc trả lời</label>
+            <label class="wake" title="Chỉ nghe câu có gọi tên. Phân cách bằng dấu phẩy.">Từ gọi <input class="field sm" id="wake" placeholder="tắt (vd: gô ơi)"></label>
+          </div>
+        </div>
       </div>
     </section>
   </aside>
@@ -203,17 +315,28 @@
 
 <div class="drawer hidden" id="drawer">
   <div class="drawer-h">
-    <div class="tabs">
+    <div class="tabs" id="logTabs">
       <button class="tab on" data-log="app">Trợ lý</button>
       <button class="tab" data-log="sim">Mô phỏng</button>
       <button class="tab" data-log="llm">LLM</button>
+      <button class="tab dogonly" data-log="job">Lệnh SSH</button>
+      <button class="tab dogonly" data-log="agent">Agent chó</button>
+      <button class="tab dogonly" data-log="bridge">Bridge chó</button>
     </div>
-    <button class="btn ghost sm" id="drawerClose">Đóng</button>
+    <button class="btn ghost sm" id="drawerClose"><svg class="i sm"><use href="#i-x"/></svg>Đóng</button>
   </div>
   <pre id="logview"></pre>
 </div>
-<div class="toast" id="toast"></div>
-<div class="banner hidden" id="banner"><span id="bannerTxt"></span><button class="btn sm primary" id="bannerBtn">Nối lại trợ lý</button></div>
+
+<div class="modal-bg hidden" id="modalBg">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle"></h3>
+    <div class="body" id="modalBody"></div>
+    <div class="actions" id="modalActions"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div class="banner hidden" id="banner"><svg class="i"><use href="#i-alert"/></svg><span id="bannerTxt"></span><button class="btn sm primary" id="bannerBtn">Nối lại trợ lý</button></div>
 <script src="app.js"></script>
 </body>
 </html>

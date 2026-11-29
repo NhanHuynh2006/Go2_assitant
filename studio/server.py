@@ -238,6 +238,7 @@ class ScanMap:
         self.meta = None
         self.lock = threading.Lock()
         self.name = None
+        self.frozen = False          # True: khong cong them (da mo ban do cu / dung quet) - ban do song van ve chong len
 
     def _ensure(self, g):
         import numpy as np
@@ -249,6 +250,8 @@ class ScanMap:
 
     def update(self, g, d):
         import numpy as np
+        if self.frozen and self.L is not None:
+            return
         with g.lock:
             ev = g.ev.copy()
         with d.lock:
@@ -289,6 +292,7 @@ class ScanMap:
         with self.lock:
             self.L = None
             self.name = None
+            self.frozen = False
 
     def save(self, name):
         import numpy as np
@@ -365,26 +369,173 @@ def _free_ahead(r, p):
 MAP_PERIOD = float(os.environ.get("GOVOICE_STUDIO_MAP_PERIOD", "0.2"))   # gui anh ban do moi 0.2 s (5 Hz = nhip robot ghi ban do); truoc: 1 s
 
 
+sys.path.insert(1, os.path.join(ROOT, "deploy"))
+import speed_level as SL                                      # noqa: E402  (bang nac toc do, dung chung voi cho that)
+
+_SPEED_FILE = os.path.join(os.path.expanduser("~/.config/govoice-studio"), "speed_level")
+
+
+def _load_speed():
+    """Nac toc do NHO qua lan nap lai backend / mo lai app (truoc 30/11 nam trong RAM -> ve 0 sau moi lan nap lai)."""
+    if os.environ.get("GOVOICE_SIM_SPEED_LEVEL"):
+        return int(os.environ["GOVOICE_SIM_SPEED_LEVEL"])
+    try:
+        v = int(open(_SPEED_FILE).read().strip())
+        return v if v in SL.LEVELS else 0
+    except Exception:                                         # noqa: BLE001
+        return 0
+
+
+def _save_speed(v):
+    try:
+        os.makedirs(os.path.dirname(_SPEED_FILE), exist_ok=True)
+        open(_SPEED_FILE, "w").write(str(int(v)))
+    except Exception:                                         # noqa: BLE001
+        pass
+
+
+SPEED = {"level": _load_speed()}
+_SIMBODY_FILE = os.path.join(os.path.dirname(_SPEED_FILE), "sim_speed_level")   # nac cua than CHAMP luc bat sim
+
+
+def _sim_body_level(sim):
+    """Nac toc do than Gazebo dang chay (giu qua lan nap lai backend, khi sim thanh 'ngoai app')."""
+    if sim.running():
+        return (sim.args or {}).get("speed_level", 0)
+    if sim.external():
+        try:
+            return int(open(_SIMBODY_FILE).read().strip())
+        except Exception:                                     # noqa: BLE001
+            return 0
+    return None
+
+
 def _sim_vy_cap():
-    """CHI demo trong sim (Studio): kep |vy| <= GOVOICE_SIM_VY_CAP (mac dinh 0.15 m/s), giong bridge chó thật
-    (REAL_PREREG sua doi #1). Va trong tien trinh Studio, KHONG sua robot_ros.py (dong bang). 0 = tat."""
+    """CHI demo trong sim (Studio): kep lenh nhu bridge cho that. Nac 0: chi kep |vy| <= GOVOICE_SIM_VY_CAP (mac dinh
+    0.15, sua doi #1). Nac >= 1: kep ca vx/vy/wz theo deploy/speed_level.py. Va trong tien trinh Studio, KHONG sua
+    robot_ros.py (dong bang). GOVOICE_SIM_VY_CAP=0 = tat kep o nac 0."""
     import robot_ros
-    cap = float(os.environ.get("GOVOICE_SIM_VY_CAP", "0.15"))
     cls = robot_ros.RosRobotTools
-    if cap <= 0 or getattr(cls, "_vy_capped", False):
+    if getattr(cls, "_vy_capped", False):
         return
     orig = cls._twist
+    vy0 = float(os.environ.get("GOVOICE_SIM_VY_CAP", "0.15"))
 
     def _twist(self, vx=0.0, vy=0.0, wz=0.0):
-        return orig(self, vx, max(-cap, min(cap, float(vy))), wz)
+        lv = SPEED["level"]
+        if lv == 0:
+            if vy0 > 0:
+                vy = max(-vy0, min(vy0, float(vy)))
+        else:
+            cx, cy, cw = SL.LEVELS[lv]
+            vx, vy, wz = max(-cx, min(cx, float(vx))), max(-cy, min(cy, float(vy))), max(-cw, min(cw, float(wz)))
+        return orig(self, vx, vy, wz)
 
     cls._twist, cls._vy_capped = _twist, True
-    print(f"[studio] sim: kep |vy| <= {cap} m/s (giong chó thật)")
+    print(f"[studio] sim: kep lenh theo nac toc do {SPEED['level']} (nac 0: |vy| <= {vy0})")
+
+
+def _apply_speed(robots, level):
+    """Dat nac toc do cho moi robot (goto_speed/goto_turn + truc y MPPI), dung lai bo dieu khien o lenh sau."""
+    for r in robots:
+        r.__dict__.pop("_make_ctrl", None)                    # bo boc cu (nac truoc)
+        SL.apply(r, level=level)
+        r._ctrl = None
+
+
+def gait_yaml(level):
+    """File gait CHAMP voi tran toc do = nac (Gazebo). Nac 0: None (gait.yaml goc 0.3/0.25/0.5)."""
+    if level == 0:
+        return None
+    import glob
+    src = None
+    for c in glob.glob(os.path.expanduser("~/ros2_ws/src/*/unitree_go2_sim/config/gait/gait.yaml")):
+        src = c
+    if src is None:
+        return None
+    vx, vy, wz = SL.LEVELS[level]
+    import re
+    t = open(src, encoding="utf-8").read()
+    for k, v in (("max_linear_velocity_x", vx), ("max_linear_velocity_y", vy), ("max_angular_velocity_z", wz)):
+        t = re.sub(r"(%s\s*:\s*)[\d.]+" % k, r"\g<1>%s" % v, t)
+    d = os.path.expanduser("~/.cache/govoice"); os.makedirs(d, exist_ok=True)
+    out = os.path.join(d, "gait_L%d.yaml" % level)
+    open(out, "w", encoding="utf-8").write(t)
+    return out
+
+
+class DogScene:
+    """Che do Cho that: dia diem + do vat danh dau di KEM ban do (maps/<ten>.places.yaml, .objects.yaml).
+    Chua luu ban do nao: tep phien maps/_cho_that.*"""
+    SESSION = "_cho_that"
+
+    def __init__(self):
+        self.name = None
+
+    def files(self, name=None):
+        base = os.path.join(MAP_DIR, name or self.name or self.SESSION)
+        return base + ".places.yaml", base + ".objects.yaml"
+
+    def ensure(self, name=None):
+        os.makedirs(MAP_DIR, exist_ok=True)
+        pl, ob = self.files(name)
+        if not os.path.exists(pl):
+            with open(pl, "w", encoding="utf-8") as f:
+                f.write("# Dia diem tren ban do cho that (GoVoice Studio). ten: [x, y, huong]\n")
+        if not os.path.exists(ob):
+            with open(ob, "w", encoding="utf-8") as f:
+                f.write("[]\n")
+        return pl, ob
+
+    def apply(self, gv):
+        """Nap dia diem + do vat cua ban do hien tai vao tro ly dang chay."""
+        import yaml
+        from objects import ObjectCatalog
+        from reflex_matcher import norm
+        pl, ob = self.ensure()
+        with open(pl, encoding="utf-8") as f:
+            wp = yaml.safe_load(f) or {}
+        gv.wp_file = pl
+        gv.places = {norm(str(k)): v for k, v in wp.items()}
+        gv.place_names = {norm(str(k)): str(k) for k in wp}
+        for r in gv.robots.values():
+            r.waypoints = dict(gv.places)
+        try:
+            gv.combo.locations = sorted(set(gv.combo.locations) | {str(k) for k in wp}, key=lambda w: -len(norm(w)))
+        except Exception:                                     # noqa: BLE001
+            pass
+        gv.catalog = ObjectCatalog.from_yaml(ob)
+
+    def save_as(self, name):
+        import shutil
+        src = self.ensure()
+        dst = self.files(name)
+        for a, b in zip(src, dst):
+            if os.path.abspath(a) != os.path.abspath(b):
+                shutil.copyfile(a, b)
+        self.name = name
+
+    def add_object(self, gv, label, color, x, y):
+        import yaml
+        _, ob = self.ensure()
+        with open(ob, encoding="utf-8") as f:
+            items = yaml.safe_load(f) or []
+        items.append({"label": label, "aliases": [label], "color": color, "x": round(float(x), 2),
+                      "y": round(float(y), 2), "sx": 0.5, "sy": 0.5})
+        with open(ob, "w", encoding="utf-8") as f:
+            yaml.safe_dump(items, f, allow_unicode=True, sort_keys=False)
+        if gv is not None:
+            self.apply(gv)
+
+
+DOGSCENE = DogScene()
 
 
 class Assistant:
-    def __init__(self, real=False):
+    def __init__(self, real=False, mode="sim", dog=None):
         self.real = real
+        self.mode = mode                       # "sim" | "dog" (laptop + cho that qua agent) | "real" (chay TREN cho)
+        self.dog = dog
         self.gv = None
         self.status = "chưa kết nối"
         self.busy = False
@@ -404,7 +555,18 @@ class Assistant:
             cfg = load_config(os.path.join(ROOT, "config.yaml"))
             if wake:
                 cfg.setdefault("stt", {})["wake_words"] = list(wake)
-            if self.real:
+            if self.mode == "dog":
+                from dog_link import DogProxyTools
+                if not self.dog.up():
+                    self.status = "chưa nối được agent trên chó"
+                    return
+                pl, ob = DOGSCENE.ensure()
+                cfg["dog"] = {"waypoints_file": pl, "objects_file": ob, "world_sdf": "/khong_co_sdf",
+                              "viz": False, "ask_who": False, "depth": False, "avoid": True, "closed_loop": True}
+                gv = GoVoiceSim(cfg, ["go2"], no_tts=not tts, section="dog", backend=DogProxyTools,
+                                backend_kw={"link": self.dog})
+                DOGSCENE.apply(gv)
+            elif self.real:
                 real = cfg.get("real", {}) or {}
                 sport = None
                 try:
@@ -432,6 +594,8 @@ class Assistant:
                 gv = GoVoiceSim(cfg, robots, no_tts=not tts)
             gv.voice_enabled = False
             gv.tts_muted = not tts
+            if self.mode == "sim":                         # cho that: nac toc do dat tren cho (agent + bridge)
+                _apply_speed(gv.robots.values(), SPEED["level"])
             self.gv = gv
             self.status = "sẵn sàng"
             FEED.add("sys", "Trợ lý sẵn sàng: " + ", ".join(gv.labels.values()))
@@ -475,16 +639,26 @@ class Assistant:
         print("🛑 E-STOP từ Studio: dừng tất cả robot")
         return True
 
+    def grids(self):
+        """(luoi LiDAR, luoi depth) dang song: robot dau tien (sim) hoac guong cua agent tren cho."""
+        if self.mode == "dog":
+            d = self.dog
+            return (d.grid, d.dgrid) if d is not None and d.grid is not None else (None, None)
+        gv = self.gv
+        if gv is None:
+            return None, None
+        r0 = next(iter(gv.robots.values()))
+        return r0.grid, r0.depth_grid
+
     def check_point(self, x, y):
         """Cho cham co di duoc khong: tuong/vat (ban do quet + ban do song), chua quet, ngoai."""
-        gv = self.gv
         st = SCAN.state_at(x, y, radius=0.22)
-        if gv is not None and st != "outside":
-            r0 = next(iter(gv.robots.values()))
+        g, dg = self.grids()
+        if g is not None and st != "outside":
             try:
-                occ = r0.grid.occupied() | r0.depth_grid.occupied()
-                rr, cc = r0.grid.cell(x, y)
-                n = int(math.ceil(0.22 / r0.grid.res))
+                occ = g.occupied() | dg.occupied()
+                rr, cc = g.cell(x, y)
+                n = int(math.ceil(0.22 / g.res))
                 if occ[max(rr - n, 0):rr + n + 1, max(cc - n, 0):cc + n + 1].any():
                     st = "wall"
             except Exception:                                 # noqa: BLE001
@@ -525,7 +699,11 @@ class Assistant:
         gv = self.gv
         ns = self._target(ns)
         if ns is None:
-            return {"ok": False, "msg": "Chọn robot trước"}
+            return {"ok": False, "msg": "Chọn robot trước" if gv is not None else "Kết nối trợ lý trước"}
+        if self.mode == "dog":
+            ok, why = self.dog.motion_check()
+            if not ok:
+                return {"ok": False, "msg": why}
         chk = self.check_point(x, y)
         if not chk["ok"]:
             return {"ok": False, "msg": chk["msg"]}
@@ -544,7 +722,11 @@ class Assistant:
         gv = self.gv
         ns = self._target(ns)
         if ns is None:
-            return {"ok": False, "msg": "Chọn robot trước"}
+            return {"ok": False, "msg": "Chọn robot trước" if gv is not None else "Kết nối trợ lý trước"}
+        if self.mode == "dog":
+            ok, why = self.dog.motion_check()
+            if not ok:
+                return {"ok": False, "msg": why}
         bad = [i + 1 for i, q in enumerate(pts) if not self.check_point(q[0], q[1])["ok"]]
         if bad:
             return {"ok": False, "msg": "Điểm " + ", ".join(map(str, bad)) + " nằm trên vật cản"}
@@ -565,8 +747,16 @@ class Assistant:
 
     def add_place(self, name, x, y, yaw):
         gv = self.gv
-        if gv is None or not name.strip():
+        if not name.strip():
             return {"ok": False, "msg": "Chưa có tên"}
+        if gv is None and self.mode == "dog":            # chua noi tro ly: ghi thang vao tep dia diem cua ban do
+            pl, _ = DOGSCENE.ensure()
+            with open(pl, "a", encoding="utf-8") as f:
+                f.write(f"{name.strip()}: {[round(float(x), 2), round(float(y), 2), round(float(yaw or 0.0), 2)]}"
+                        f"   # cham tren Studio {time.strftime('%Y-%m-%d %H:%M')}\n")
+            return {"ok": True, "msg": f"Đã lưu “{name.strip()}”"}
+        if gv is None:
+            return {"ok": False, "msg": "Kết nối trợ lý trước"}
         gv.add_place(name.strip(), x, y, yaw if yaw is not None else 0.0, how="cham tren Studio")
         print(f"📍 Đã lưu điểm “{name.strip()}” tại ({x:.2f}, {y:.2f}) — nói “đi tới {name.strip()}” để tới")
         return {"ok": True, "msg": f"Đã lưu “{name.strip()}”"}
@@ -578,8 +768,9 @@ class Assistant:
         try:
             gv.executor.stop_all()
             gv.executor.shutdown()
-            from robot_ros import RosBus
-            RosBus.get().shutdown()
+            if self.mode != "dog":                            # cho that qua agent: khong dung DDS tren laptop
+                from robot_ros import RosBus
+                RosBus.get().shutdown()
         except Exception:                                     # noqa: BLE001
             pass
 
@@ -587,7 +778,15 @@ class Assistant:
     def snapshot(self):
         gv = self.gv
         if gv is None:
-            return {"status": self.status, "ready": False, "robots": [], "people": []}
+            out = {"status": self.status, "ready": False, "robots": [], "people": [], "speed_level": SPEED["level"]}
+            st = self.dog.state if self.mode == "dog" and self.dog is not None and self.dog.up() else None
+            if st is not None:                                    # chua noi tro ly: van ve cho tu trang thai agent
+                out["robots"] = [{"ns": "go2", "key": "go2", "label": "go2", "i": 0, "pose": st.get("pose"),
+                                  "state": st.get("state", ""), "goal": st.get("goal"), "local": st.get("local") or [],
+                                  "path": st.get("path") or [], "busy": bool(st.get("busy")), "free": st.get("free")}]
+                out["people"] = st.get("people") or []
+                out["controller"] = st.get("controller")
+            return out
         robots, people = [], []
         for i, (ns, r) in enumerate(gv.robots.items()):
             p = r.map_pose()
@@ -610,8 +809,13 @@ class Assistant:
             except Exception:                                 # noqa: BLE001
                 pass
         r0 = next(iter(gv.robots.values()))
+        try:
+            ctrl = getattr(r0, "controller", "pp")
+        except Exception:                                     # noqa: BLE001
+            ctrl = None
         return {"status": self.status, "ready": True, "robots": robots, "people": people,
-                "controller": getattr(r0, "controller", "pp"),
+                "controller": ctrl,
+                "speed_level": SPEED["level"],
                 "world": (gv.world or {}).get("name") if getattr(gv, "world", None) else None,
                 "voice": bool(getattr(gv, "voice_enabled", False)),
                 "tts": not getattr(gv, "tts_muted", False),
@@ -619,6 +823,18 @@ class Assistant:
 
     def scene(self):
         gv = self.gv
+        if gv is None and self.mode == "dog":
+            import yaml
+            pl, ob = DOGSCENE.ensure()
+            with open(pl, encoding="utf-8") as f:
+                wp = yaml.safe_load(f) or {}
+            with open(ob, encoding="utf-8") as f:
+                items = yaml.safe_load(f) or []
+            return {"places": [{"name": str(k), "x": v[0], "y": v[1]} for k, v in wp.items() if v and len(v) >= 2],
+                    "objects": [{"label": it["label"], "color": it.get("color", ""),
+                                 "desc": it["label"] + (" màu " + it["color"] if it.get("color") else ""),
+                                 "x": it["x"], "y": it["y"], "sx": it.get("sx", 0.5), "sy": it.get("sy", 0.5),
+                                 "yaw": it.get("yaw", 0.0)} for it in items]}
         if gv is None:
             return {"places": [], "objects": []}
         places = []
@@ -630,7 +846,7 @@ class Assistant:
         if gv.catalog:
             for it in gv.catalog.items:
                 objects.append({"label": it["label"], "color": it["color"],
-                                "desc": gv.catalog.describe(it),
+                                "desc": gv.catalog.describe(it) if it.get("color") else it["label"],
                                 "x": it["x"], "y": it["y"], "sx": it["sx"], "sy": it["sy"],
                                 "yaw": it["yaw"]})
         return {"places": places, "objects": objects}
@@ -638,13 +854,11 @@ class Assistant:
     def map_png(self):
         """Ban do QUET (ben) lam nen + ban do SONG chong len: nghi co (cam), chi camera thay
         (xanh), vat dang thay (trang). Cap nhat ban do quet o day (1 lan/giay)."""
-        gv = self.gv
-        if gv is None:
+        g, d = self.grids()
+        if g is None:
             return None, None
         import numpy as np
         from PIL import Image
-        r0 = next(iter(gv.robots.values()))
-        g, d = r0.grid, r0.depth_grid
         SCAN.update(g, d)
         with g.lock:
             ev = g.ev.copy()
@@ -654,7 +868,7 @@ class Assistant:
             L = SCAN.L.copy()
         img = np.zeros(ev.shape + (4,), np.uint8)                 # trong suot = chua biet
         known = ~np.isnan(L)
-        img[known & (L < SCAN.WALL)] = (34, 50, 66, 170)           # da quet, trong
+        img[known & (L < SCAN.WALL)] = (40, 62, 86, 200)           # da quet, trong
         img[known & (L >= SCAN.WALL)] = (200, 210, 220, 210)       # da quet, vat/tuong
         maybe = ((ev > 0) | (evd > 0)) & ~(known & (L >= SCAN.WALL))
         occ = (ev >= g.thresh) | (evd >= d.thresh)
@@ -713,6 +927,50 @@ class SysStats:
 
 
 # --------------------------------------------------------------------------- app
+MODE_FILE = os.path.join(CONF_DIR, "mode")
+
+
+def _load_mode(args):
+    """'sim' (mac dinh) | 'dog' (laptop dieu khien cho that qua agent) | 'real' (backend chay TREN cho, --real cu)."""
+    if args.real:
+        return "real"
+    if args.mode:
+        return args.mode
+    try:
+        m = open(MODE_FILE).read().strip()
+        return m if m in ("sim", "dog") else "sim"
+    except Exception:                                         # noqa: BLE001
+        return "sim"
+
+
+def _reexec(assistant, before=None):
+    """Khoi dong lai chinh backend (tien trinh moi, trang thai sach); sim/LLM la tien trinh rieng, van chay."""
+    def later():
+        time.sleep(0.4)
+        try:
+            assistant.stop()
+        except Exception:                                     # noqa: BLE001
+            pass
+        if before:
+            try:
+                before()
+            except Exception:                                 # noqa: BLE001
+                pass
+        argv, skip = [], False                                # bo --mode: lan sau doc che do tu tep (doi duoc trong app)
+        for a in sys.argv:
+            if skip:
+                skip = False
+                continue
+            if a == "--mode":
+                skip = True
+                continue
+            if a.startswith("--mode="):
+                continue
+            argv.append(a)
+        os.execv(sys.executable, [sys.executable] + argv)
+    threading.Thread(target=later, daemon=True).start()
+
+
 def make_app(args):
     from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
     from fastapi.responses import FileResponse, JSONResponse, Response
@@ -726,7 +984,13 @@ def make_app(args):
         os.chmod(tok_file, 0o600)
     TOKEN = open(tok_file).read().strip()
 
-    assistant = Assistant(real=args.real)
+    MODE = _load_mode(args)
+    DOG = None
+    if MODE == "dog":
+        sys.path.insert(0, STUDIO)
+        from dog_link import DogLink
+        DOG = DogLink(feed=FEED)
+    assistant = Assistant(real=args.real, mode=MODE, dog=DOG)
     sim = Proc("mô phỏng", external_pattern="gz[ ]sim")
     llm = Proc("LLM", external_pattern="llama[-]server")
     movers = Proc("người & xe đẩy", external_pattern="movers[.]py")
@@ -755,7 +1019,7 @@ def make_app(args):
 
     @app.get("/api/info")
     def info():
-        return {"version": VERSION, "mode": "real" if args.real else "sim", "root": ROOT,
+        return {"version": VERSION, "mode": MODE, "root": ROOT, "fake_dog": bool(DOG and DOG.fake),
                 "models": list_models(), "llama": llama_bin(),
                 "ros": os.environ.get("ROS_DISTRO", ""), "token_needed_remote": True}
 
@@ -772,14 +1036,30 @@ def make_app(args):
                f"rviz:={'true' if b.get('rviz') else 'false'}"]
         if sim.external():
             return {"ok": False, "msg": "Mô phỏng đang chạy ngoài app — tắt nó trước"}
-        return {"ok": sim.start(cmd, {"robots": n, "gui": gui, "world": world}, env=ros_env())}
+        env = ros_env()
+        lv = SPEED["level"]
+        g = gait_yaml(lv)
+        if g:
+            env["GOVOICE_GAIT_YAML"] = g                       # than CHAMP trong Gazebo duoc di toi nac nay
+        ok = sim.start(cmd, {"robots": n, "gui": gui, "world": world, "speed_level": lv}, env=env)
+        if ok:
+            try:
+                open(_SIMBODY_FILE, "w").write(str(lv))
+            except Exception:                                 # noqa: BLE001
+                pass
+        return {"ok": ok}
 
     @app.post("/api/sim/stop")
     def sim_stop():
         assistant.estop()
         movers.stop()
         sim.stop(leftovers=SIM_LEFTOVERS)          # ke ca sim bat tu terminal (ngoai app)
-        return {"ok": True}
+        # 30/11: tro ly dang giu danh sach robot CU (vd 1 con). Bat lai sim 2 con thi no van chi thay 1 con.
+        # -> nap lai backend (giong khi doi ban do) de lan ket noi sau tim robot moi; nac toc do da luu file.
+        reload = assistant.gv is not None
+        if reload:
+            _reexec(assistant)
+        return {"ok": True, "reload": reload}
 
     @app.post("/api/movers/start")
     async def movers_start(request: Request):
@@ -808,6 +1088,14 @@ def make_app(args):
         gv = assistant.gv
         paper = ("p3+geo-haz+gcv~t3~nl:ppl=32;ppl_len=0.5", "p3+geo-haz+gcv~t3~nl~cs:ppl=32;ppl_len=0.5", "mppi~t3~nl:ppl=100;ppl_len=0.5",
                  "dra~t3~nl:w_soft=300;w_hard=0;sig_w=1.2;sig0=0.05")      # C1, B1, DRA* (bai bao)
+        if MODE == "dog":                                     # cho that: bo dieu khien chay TREN cho (agent)
+            try:
+                r = DOG.http("POST", "/controller", {"name": name}, timeout=2.0)
+            except Exception as e:                            # noqa: BLE001
+                return {"ok": False, "msg": f"Không nối được agent trên chó ({e!r})"}
+            if r.get("ok"):
+                print(f"[studio] cho that: bo dieu khien {name}")
+            return r
         if gv is None:
             return {"ok": False, "msg": "Kết nối trợ lý trước"}
         if name not in ("mppi", "dwa", "pp", "rl", "rl_safe") + paper:
@@ -819,18 +1107,48 @@ def make_app(args):
         print(f"[studio] bo dieu khien: {name.upper()}")
         return {"ok": True}
 
+    @app.get("/api/speed")
+    def speed_get():
+        return {"level": SPEED["level"], "levels": {k: list(v) for k, v in SL.LEVELS.items()},
+                "sim_level": _sim_body_level(sim)}
+
+    @app.post("/api/speed")
+    async def speed_set(request: Request):
+        b = await request.json()
+        lv = int(b.get("level", 0))
+        if lv not in SL.LEVELS:
+            return {"ok": False, "msg": "Nấc phải từ 0 tới 7"}
+        SPEED["level"] = lv
+        _save_speed(lv)
+        gv = assistant.gv
+        if gv is not None and MODE == "sim":
+            _apply_speed(gv.robots.values(), lv)
+        vx, vy, wz = SL.LEVELS[lv]
+        msg = f"Tốc độ nấc {lv}: vx {vx} m/s, vy {vy} m/s, quay {wz} rad/s"
+        if MODE == "dog":
+            st = DOG.state if DOG.up() else None
+            if st is None:
+                return {"ok": True, "msg": msg + " — dùng khi khởi động trên chó", "need_restart": False}
+            if lv > int(st.get("speed_level", 0)) or not st.get("motion"):
+                return {"ok": True, "msg": msg + f" — bridge trên chó đang kẹp nấc {st.get('speed_level', 0)}: "
+                                               "tắt rồi khởi động lại trên chó để dùng nấc này", "need_restart": True}
+            try:
+                r = DOG.http("POST", "/speed", {"level": lv}, timeout=2.0)
+            except Exception as e:                            # noqa: BLE001
+                return {"ok": False, "msg": repr(e)}
+            return {"ok": bool(r.get("ok")), "msg": msg if r.get("ok") else r.get("msg"), "need_restart": False}
+        body = _sim_body_level(sim)
+        body = lv if body is None else body
+        if body < lv and not args.real:
+            msg += f" — thân Gazebo đang chạy dáng nấc {body}: tắt rồi bật lại Mô phỏng để chó đi nhanh được tới nấc này"
+        print(f"[studio] {msg}")
+        return {"ok": True, "msg": msg, "need_restart": body < lv}
+
     @app.post("/api/restart")
     def restart():
         """Doi the gioi -> tro ly phai nap lai (danh muc do vat, diem den, kich thuoc ban do).
         Khoi dong lai CHINH backend nay; sim/LLM (tien trinh rieng) van chay."""
-        def later():
-            time.sleep(0.4)
-            try:
-                assistant.stop()
-            except Exception:                                 # noqa: BLE001
-                pass
-            os.execv(sys.executable, [sys.executable] + sys.argv)
-        threading.Thread(target=later, daemon=True).start()
+        _reexec(assistant)
         return {"ok": True}
 
     @app.post("/api/llm/start")
@@ -872,7 +1190,11 @@ def make_app(args):
 
     @app.post("/api/estop")
     def estop():
-        return {"ok": assistant.estop()}
+        d = DOG.estop() if MODE == "dog" else None         # cho that: agent (HTTP) + SSH estop.sh, truoc het
+        ok = assistant.estop()
+        if d is not None:
+            ok = ok or d["agent"]
+        return {"ok": ok, "dog": d}
 
     @app.post("/api/voice")
     async def voice(request: Request):
@@ -934,6 +1256,8 @@ def make_app(args):
         b = await request.json()
         try:
             name = SCAN.save(b.get("name") or time.strftime("ban_do_%Y%m%d_%H%M"))
+            if MODE == "dog":
+                DOGSCENE.save_as(name)                       # dia diem + do vat di kem ban do
             print(f"💾 Đã lưu bản đồ “{name}” → maps/{name}.pgm/.yaml (mở được bằng RViz/Nav2)")
             return {"ok": True, "msg": f"Đã lưu bản đồ “{name}”", "name": name}
         except Exception as e:                                # noqa: BLE001
@@ -943,20 +1267,176 @@ def make_app(args):
     async def map_load(request: Request):
         b = await request.json()
         gv = assistant.gv
-        if gv is None:
-            return {"ok": False, "msg": "Kết nối trợ lý trước"}
+        g, _ = assistant.grids()
+        if g is None:
+            if MODE != "dog":
+                return {"ok": False, "msg": "Kết nối trợ lý trước"}
+            from nav_local import OccGrid
+            g = OccGrid()                                     # luoi mac dinh cua agent (0.1 m, +-12 m)
         try:
-            SCAN.load(b["name"], next(iter(gv.robots.values())).grid)
+            SCAN.load(b["name"], g)
+            if MODE == "dog":
+                SCAN.frozen = True                            # ban do cu: khong cong them cho toi khi bam "Quét tiếp"
+                DOGSCENE.name = b["name"]
+                DOGSCENE.ensure()
+                if gv is not None:
+                    DOGSCENE.apply(gv)
             print(f"📂 Đã mở bản đồ “{b['name']}”")
-            return {"ok": True, "msg": f"Đã mở “{b['name']}”"}
+            return {"ok": True, "msg": f"Đã mở “{b['name']}”" + (" — đặt chó ở gốc ★ rồi bấm “Căn gốc”" if MODE == "dog" else "")}
         except Exception as e:                                # noqa: BLE001
             return {"ok": False, "msg": str(e)}
 
+    @app.post("/api/scan")
+    async def scan(request: Request):
+        """Phien quet: on = cong them vao ban do; off = giu nguyen (ban do song van ve chong len)."""
+        b = await request.json()
+        SCAN.frozen = not bool(b.get("on", True))
+        msg = "Đang quét: bản đồ lớn dần khi chó đi" if not SCAN.frozen else "Đã dừng quét: bản đồ giữ nguyên"
+        print(f"[studio] {msg}")
+        return {"ok": True, "msg": msg}
+
     @app.post("/api/map/clear")
     def map_clear():
+        if MODE == "dog":
+            DOGSCENE.name = None
+            try:
+                DOG.http("POST", "/map/clear", {}, timeout=1.5)
+            except Exception:                                 # noqa: BLE001
+                pass
+            if assistant.gv is not None:
+                DOGSCENE.apply(assistant.gv)
         SCAN.clear()
         print("🧹 Đã xoá bản đồ quét — quét lại từ đầu")
         return {"ok": True, "msg": "Đã xoá bản đồ, quét lại từ đầu"}
+
+    # ------------------------------------------------------------------ che do (Mo phong / Cho that)
+    @app.post("/api/mode")
+    async def set_mode(request: Request):
+        b = await request.json()
+        m = b.get("mode")
+        if m not in ("sim", "dog") or MODE == "real":
+            return {"ok": False, "msg": "Chế độ không hợp lệ"}
+        if m == MODE:
+            return {"ok": True, "reload": False}
+        os.makedirs(CONF_DIR, exist_ok=True)
+        with open(MODE_FILE, "w") as f:
+            f.write(m)
+        if m == "dog":
+            movers.stop()                                     # nguoi ao chi co trong sim
+        print(f"[studio] doi che do -> {'Chó thật' if m == 'dog' else 'Mô phỏng'} (nap lai backend)")
+        _reexec(assistant, before=(DOG.shutdown if DOG is not None and m != "dog" else None))
+        return {"ok": True, "reload": True}
+
+    # ------------------------------------------------------------------ cho that
+    def _need_dog():
+        if DOG is None:
+            raise ValueError("Chỉ dùng ở chế độ Chó thật")
+
+    def _dog_call(fn):
+        try:
+            _need_dog()
+            return fn()
+        except Exception as e:                                # noqa: BLE001
+            return {"ok": False, "msg": str(e) or repr(e)}
+
+    @app.post("/api/dog/config")
+    async def dog_config(request: Request):
+        b = await request.json()
+
+        def fn():
+            if DOG.job["running"]:
+                return {"ok": False, "msg": "Đang chạy lệnh trên chó, đợi xong"}
+            DOG.cfg.set_ip(b.get("ip", ""))
+            return {"ok": True, "msg": f"Sẽ nối tới {DOG.cfg['ip']}"}
+        return _dog_call(fn)
+
+    @app.post("/api/dog/probe")
+    def dog_probe():
+        def fn():
+            r = DOG.probe()
+            return dict(r, ok=bool(r["ssh"]))
+        return _dog_call(fn)
+
+    @app.post("/api/dog/ack")
+    async def dog_ack(request: Request):
+        b = await request.json()
+
+        def fn():
+            DOG.ack = bool(b.get("ok"))
+            if DOG.ack:
+                print("🦺 Đã xác nhận an toàn: người vận hành cầm remote, L2+B là phanh")
+            return {"ok": True}
+        return _dog_call(fn)
+
+    @app.post("/api/dog/start")
+    async def dog_start(request: Request):
+        b = await request.json()
+
+        def fn():
+            motion = b.get("mode") == "motion"
+            lv = int(b.get("level", SPEED["level"]))
+            if lv not in SL.LEVELS:
+                return {"ok": False, "msg": "Nấc phải từ 0 tới 7"}
+            if motion:
+                SPEED["level"] = lv
+                _save_speed(lv)
+            assistant.stop()                                  # tro ly cu giu proxy cu; noi lai sau khi agent len
+            assistant.gv, assistant.status = None, "chờ chó khởi động…"
+            ok, msg = DOG.start(motion, lv)
+            if ok:
+                expect_boot[0] = True
+            return {"ok": ok, "msg": msg}
+        return _dog_call(fn)
+
+    @app.post("/api/dog/stop")
+    def dog_stop():
+        def fn():
+            assistant.estop()
+            ok, msg = DOG.stop()
+            return {"ok": ok, "msg": msg}
+        return _dog_call(fn)
+
+    @app.post("/api/dog/deploy")
+    def dog_deploy():
+        def fn():
+            ok, msg = DOG.deploy()
+            return {"ok": ok, "msg": msg}
+        return _dog_call(fn)
+
+    @app.get("/api/dog/logs")
+    def dog_logs(which: str = "job"):
+        def fn():
+            if which == "job":
+                return {"ok": True, "lines": list(DOG.joblog)}
+            return {"ok": True, "lines": DOG.remote_log(which)}
+        return _dog_call(fn)
+
+    @app.post("/api/dog/origin")
+    async def dog_origin(request: Request):
+        """'Cho dang dung o day': dat goc khung ban do cua agent (sau khi mo ban do cu / agent khoi dong lai)."""
+        b = await request.json()
+
+        def fn():
+            x, y, yaw = float(b.get("x", 0.0)), float(b.get("y", 0.0)), float(b.get("yaw", 0.0))
+            r = DOG.set_origin(x, y, yaw)
+            if r.get("ok"):
+                print(f"📌 Căn gốc: chó đang đứng ở ({x:.2f}, {y:.2f}), hướng {math.degrees(yaw):.0f}°")
+                return {"ok": True, "msg": f"Đã căn gốc tại ({x:.1f}, {y:.1f})"}
+            return r
+        return _dog_call(fn)
+
+    @app.post("/api/object")
+    async def add_object(request: Request):
+        """Danh dau do vat tren ban do cho that (luu kem ban do; noi 'đi tới cái ghế đỏ' de toi)."""
+        b = await request.json()
+        label = (b.get("label") or "").strip()
+        if not label:
+            return {"ok": False, "msg": "Chưa có tên đồ vật"}
+        if MODE != "dog":
+            return {"ok": False, "msg": "Đồ vật trong mô phỏng lấy từ thế giới Gazebo"}
+        DOGSCENE.add_object(assistant.gv, label, (b.get("color") or "").strip(), float(b["x"]), float(b["y"]))
+        print(f"📦 Đã đánh dấu “{label}” tại ({float(b['x']):.2f}, {float(b['y']):.2f})")
+        return {"ok": True, "msg": f"Đã đánh dấu “{label}”"}
 
     @app.get("/api/scene")
     def scene():
@@ -974,8 +1454,24 @@ def make_app(args):
         return Response(cache["png"], media_type="image/png",
                         headers={"Cache-Control": "no-store"})
 
+    expect_boot = [False]
+
     def map_loop():
+        boot = [None]
         while True:
+            if DOG is not None and DOG.boot is not None and DOG.boot != boot[0]:
+                # agent moi = goc toa do moi (cho dang dung luc khoi dong). Cong them vao ban do cu se lech.
+                if expect_boot[0]:                            # app vua bam "Khoi dong"
+                    expect_boot[0] = False
+                    if SCAN.name is None:                     # phien quet chua luu: quet lai tu dau, tu dong
+                        SCAN.clear()
+                    else:
+                        SCAN.frozen = True
+                        FEED.add("sys", f"Đang mở “{SCAN.name}”: đặt chó đúng gốc rồi bấm Căn gốc trước khi quét tiếp.")
+                elif boot[0] is not None and SCAN.L is not None and not SCAN.frozen:
+                    SCAN.frozen = True
+                    FEED.add("sys", "Agent trên chó vừa khởi động lại: đã tạm dừng quét. Căn gốc hoặc Quét mới.")
+                boot[0] = DOG.boot
             try:
                 png, meta = assistant.map_png()
                 if png is not None:
@@ -1005,7 +1501,8 @@ def make_app(args):
     def state(seq):
         s = assistant.snapshot()
         return {
-            "t": time.time(), "mode": "real" if args.real else "sim",
+            "t": time.time(), "mode": MODE, "dog": DOG.info() if DOG is not None else None,
+            "scan": {"on": not SCAN.frozen},
             "procs": {"sim": sim.info(), "llm": dict(llm.info(), healthy=llm_healthy()),
                       "movers": movers.info(), "world": _world_cached()},
             "assistant": {k: s[k] for k in s if k not in ("robots", "people")},
@@ -1040,6 +1537,8 @@ def make_app(args):
         """App dong cua so: tat nhung gi app da bat (khong dung toi sim bat tu ngoai)."""
         assistant.estop()
         movers.stop()
+        if DOG is not None:
+            DOG.shutdown()                                    # cho that: stack tren cho van chay (tat bang nut); gia: tat agent gia
         if sim.running():
             sim.stop(leftovers=SIM_LEFTOVERS)
         if llm.running():
@@ -1053,7 +1552,7 @@ def make_app(args):
 
     app.mount("/", StaticFiles(directory=WEB), name="web")
     app.state.cleanup = lambda: (assistant.stop(), sim.running() and sim.stop(SIM_LEFTOVERS),
-                                 llm.running() and llm.stop())
+                                 llm.running() and llm.stop(), DOG is not None and DOG.shutdown())
     if args.autoconnect:
         assistant.connect(tts=not args.no_tts)
     return app
@@ -1064,7 +1563,8 @@ def main():
     ap.add_argument("--host", default="127.0.0.1",
                     help="0.0.0.0 de app/dien thoai noi tu may khac (can token)")
     ap.add_argument("--port", type=int, default=8765)
-    ap.add_argument("--real", action="store_true", help="chay tren Go2 that (Jetson)")
+    ap.add_argument("--real", action="store_true", help="chay TREN Go2 that (Jetson) - cach cu")
+    ap.add_argument("--mode", choices=("sim", "dog"), help="sim | dog (laptop dieu khien cho that); mac dinh: lan dung truoc")
     ap.add_argument("--autoconnect", action="store_true", help="noi tro ly ngay khi mo")
     ap.add_argument("--no-tts", action="store_true")
     args = ap.parse_args()

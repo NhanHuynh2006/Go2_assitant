@@ -1,15 +1,30 @@
 # GoVoice Studio
 
-App desktop cho GoVoice. Có:
-- bản đồ robot tự vẽ (LiDAR + D435i) cập nhật trực tiếp, kèm đồ vật, địa điểm, quỹ đạo và người;
-- thẻ trạng thái cho từng robot;
-- ô ra lệnh **vừa gõ vừa nói**;
-- nút E‑STOP;
-- nút bật/tắt mô phỏng và LLM ngay trong app.
+App desktop cho GoVoice, có **hai chế độ** (công tắc **Mô phỏng / Chó thật** trên thanh trên cùng):
+- **Mô phỏng**: bật Gazebo, LLM, trợ lý; chấm lên bản đồ để chó ảo đi.
+- **Chó thật** (thêm 30/11): nối Go2 qua SSH, khởi động phần mềm trên chó, quét bản đồ, đánh dấu
+  địa điểm/đồ vật, chấm để chó tự đi. Hướng dẫn riêng: [`HUONG_DAN_CHO_THAT.md`](HUONG_DAN_CHO_THAT.md).
+
+Cả hai chế độ đều có: bản đồ robot tự vẽ (LiDAR + D435i) cập nhật trực tiếp, kèm đồ vật, địa điểm,
+quỹ đạo và người; thẻ trạng thái robot; ô ra lệnh **vừa gõ vừa nói**; nút **E‑STOP** luôn hiện ở góc phải.
+
+### Bố cục (v0.4, 30/11/2026)
+
+| Vùng | Có gì |
+|---|---|
+| Thanh trên | Công tắc chế độ · trạng thái (Mô phỏng/Chó, LLM, Trợ lý, Liên kết) · **E‑STOP** (phím Esc) |
+| Cột trái | Các **bước** (Mô phỏng: 1–3; Chó thật: Kết nối → Khởi động → Quét → Đánh dấu → Đi tới) · thẻ Robot (né vật cản, nấc tốc độ, pin/nhiệt khi là chó thật) · Địa điểm / Đồ vật |
+| Giữa | Bản đồ (thanh công cụ: Lớp, Chấm nhanh, Bám, Vừa khung, Bản đồ ▾) · CPU/RAM/GPU · Nhật ký |
+| Cột phải | Ra lệnh: hội thoại, nút lệnh nhanh, ô nhập + mic, đọc trả lời, từ gọi |
+
+Cửa sổ hẹp hơn 1200 px: ô Ra lệnh chuyển xuống dưới bản đồ. Đã kiểm ở 1024, 1280, 1440, 1920 px:
+không chữ nào tràn hay đè lên chữ khác (nhãn trên bản đồ tự bỏ nếu sẽ đè nhãn khác).
 
 ```
 studio/
   govoice_studio.py   cửa sổ app (GTK + WebKitGTK của hệ thống, không phải Electron)
+  dog_link.py         chế độ Chó thật phía laptop: SSH, hỏi agent trên chó, "robot" proxy cho trợ lý
+  HUONG_DAN_CHO_THAT.md  hướng dẫn chế độ Chó thật (từng bước, an toàn)
   server.py           backend: FastAPI + WebSocket, chạy CHÍNH pipeline GoVoice bên trong
   web/                giao diện (HTML/CSS/JS thuần, không cần mạng, không cần build)
   packaging/build_deb.sh   đóng gói thành file .deb
@@ -44,10 +59,13 @@ chỗ khác thì sửa đường dẫn trong `~/.config/govoice-studio/settings.
    khi đóng app cũng không tắt chúng.
 2. Ra lệnh bằng một trong các cách:
    - gõ vào ô lệnh;
-   - bấm 🎙 để nói;
+   - bấm nút mic để nói;
    - bấm một địa điểm hoặc đồ vật ở cột trái;
-   - bấm **⌖ Chọn đích** rồi bấm lên bản đồ.
+   - bấm lên bản đồ rồi **Đi tới đây**, hoặc **Chấm nhanh** (phím G).
 3. **E‑STOP** (hoặc phím **Esc**) dừng tất cả robot ngay.
+
+Nút đi (Đi tới đây, Lộ trình, Chấm nhanh, lệnh di chuyển nhanh) **bị khoá** khi trợ lý chưa sẵn sàng;
+di chuột lên nút để xem lý do. Hộp thoại xác nhận thay cho cửa sổ `prompt()/confirm()` của trình duyệt.
 
 ## Chấm trên bản đồ để đi
 
@@ -67,21 +85,18 @@ chỗ khác thì sửa đường dẫn trong `~/.config/govoice-studio/settings.
 - **Bản đồ quét** không phai: tường và đồ đạc robot đã thấy được giữ lại. Vết người đi qua
   tự xoá khi robot thấy chỗ đó trống trở lại.
 - Bản đồ dùng để tránh vật khi đi vẫn là bản đồ "sống" (quên dần sau vài giây) để né người.
-- **💾 Lưu** ghi ra `maps/<tên>.pgm` + `.yaml` theo định dạng ROS map_server, mở được bằng
-  RViz/Nav2, kèm `.npz` để app mở lại đúng.
-- **📂 Mở** nạp lại bản đồ đã lưu. **🧹 Quét lại** xoá bản đồ để quét từ đầu.
+- Menu **Bản đồ ▾** trên thanh công cụ: **Lưu bản đồ…** ghi ra `maps/<tên>.pgm` + `.yaml` theo định
+  dạng ROS map_server, mở được bằng RViz/Nav2, kèm `.npz` để app mở lại đúng.
+- **Mở bản đồ…** nạp lại bản đồ đã lưu. **Quét lại từ đầu…** xoá bản đồ để quét từ đầu.
 
 ### Ngoài đời (Go2 thật)
-1. Cho robot đi một vòng để quét bằng LiDAR L1 và D435i. Có thể ra lệnh bằng giọng nói,
-   hoặc chấm vào chỗ "chưa quét" để nó tự dò tới.
-2. Bấm 💾 Lưu.
-3. Chấm để đi.
+Dùng chế độ **Chó thật** (bước 3 Quét bản đồ → Lưu; bước 4 Đánh dấu; bước 5 Đi tới). Xem
+[`HUONG_DAN_CHO_THAT.md`](HUONG_DAN_CHO_THAT.md).
 
-⚠️ **Lưu ý khi tắt/bật lại chó.** Toạ độ robot (odometry) bắt đầu lại từ 0 tại chỗ nó
-khởi động. Vì vậy bản đồ lưu từ lần trước **chỉ khớp nếu chó khởi động đúng chỗ và đúng
-hướng như lúc quét**. Muốn khớp ở bất kỳ đâu thì cần bước định vị lại trên bản đồ
-(localization). Repo ROS đã có bộ định vị bằng bản đồ 3D, nhưng chưa nối vào GoVoice.
-Trong cùng một lần bật máy thì quét rồi chấm luôn là chạy đúng.
+⚠️ **Lưu ý khi tắt/bật lại phần mềm trên chó.** Gốc toạ độ bản đồ là **chỗ chó đứng lúc agent
+khởi động** (dấu ★ “gốc” trên bản đồ). Bản đồ lưu từ lần trước chỉ khớp khi bạn **căn gốc**: đặt chó
+đúng ★ (hoặc một chỗ đã biết), bấm **Căn gốc**, bấm chỗ chó đứng rồi kéo theo hướng mũi chó.
+Chưa có định vị tự động trên bản đồ (bộ định vị 3D trong repo ROS chưa nối vào GoVoice).
 
 | Phím | Việc |
 |---|---|
@@ -94,11 +109,34 @@ Trong cùng một lần bật máy thì quét rồi chấm luôn là chạy đú
 
 **Chống nghe nhầm tiếng TV:**
 - Mic chỉ nhận câu có từ lệnh (đi, tới, xoay, tên đồ vật, …) và bỏ câu dài hơn 25 từ.
-- Muốn chắc hơn thì điền **Từ đánh thức**, ví dụ "gô ơi". Khi đó robot chỉ nghe câu có gọi
+- Muốn chắc hơn thì điền ô **Từ gọi** (từ đánh thức), ví dụ "gô ơi". Khi đó robot chỉ nghe câu có gọi
   tên. Gọi riêng "gô ơi" thì robot đáp "Dạ?" và chờ lệnh 8 giây.
 - "Dừng lại" luôn được nhận.
 
 ## Robot thật
+
+### Cách mới (khuyên dùng): chế độ Chó thật, ngay trong app trên laptop
+
+Bấm **Chó thật** trên thanh trên cùng (backend nạp lại ~3 s; lần mở sau nhớ chế độ đã chọn,
+hoặc ép bằng `python3 studio/server.py --mode dog`). Làm theo 5 bước ở cột trái. Chi tiết và an toàn:
+[`HUONG_DAN_CHO_THAT.md`](HUONG_DAN_CHO_THAT.md).
+
+```
+laptop (Studio)                                     chó (Orin, Foxy)
+ giao diện + hiểu lệnh (Combo/Reflex/LLM)  ── SSH ──> deploy/start_stack.sh  (bridge kẹp tốc độ, READONLY hoặc LEVEL=n)
+ DogProxyTools (robot "đại diện")          ── HTTP ─> deploy/dog_agent.py    (RealRobotTools: nhận thức + C1, chạy TẠI CHÓ)
+   cổng 8790, token mỗi phiên, 5 lần/giây <─ JSON ──   trạng thái + bản đồ (zlib, ~5–15 kB)
+                                                       /go2/cmd_vel -> go2_hardware_bridge -> SportClient.Move
+```
+
+- Vòng điều khiển chạy trên chó (Wi‑Fi chỉ mang lệnh và trạng thái). Laptop **không** vào DDS domain 1
+  của chó, nên không gặp lỗi Fast DDS ↔ Cyclone làm bridge chết.
+- Thử không cần chó: `GOVOICE_STUDIO_FAKE_DOG=1 python3 studio/server.py --mode dog`. SSH được giả lập,
+  agent chạy `deploy/dog_agent.py --fake` trên 127.0.0.1 (căn hộ 10×8 m, 1 người đi lại). App hiện nhãn **CHÓ GIẢ**.
+- Trước lần đầu: bấm **Chép phần mềm lên chó** ở bước 1 (chạy `deploy/make_bundle.sh`, scp, giải nén
+  vào `~/govoice_real`), hoặc làm tay theo `deploy/DEPLOY.md` §1–2.
+
+### Cách cũ: backend chạy trên chó
 
 Backend chạy **trên chó** (Jetson, Python 3.8), còn app trên laptop nối tới qua Wi‑Fi:
 
