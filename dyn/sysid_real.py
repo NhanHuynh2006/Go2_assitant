@@ -179,7 +179,9 @@ class RealIO:
             self.log.cl_t.append([t, w]); self.log.cl_n.append(len(p)); self.log.cl_p.append(p.astype(np.float32))
         b = p[:, :3].astype(float) @ R_L1.T + T_L1
         m_ = (np.abs(b[:, 0]) < .45) & (np.abs(b[:, 1]) < .28) & (b[:, 2] < .15)          # than robot
-        b = b[~m_ & (b[:, 2] > -.22) & (b[:, 2] < .5)]
+        # 29/11: mat dat thay o z = -0.32 +- 0.1 (L1 nhieu/than nghieng) -> -0.22 cat trung dat, bo oan moi doan vx.
+        # Day vat can tu -0.17 (15 cm tren dat): ban ghi check.npz con ~0.7 diem dat/lan quet trong hanh lang.
+        b = b[~m_ & (b[:, 2] > -.17) & (b[:, 2] < .5)]
         self.recent = (getattr(self, "recent", []) + [b[:, :2]])[-4:]           # ~0.25 s: mot vong L1 rat thua
         self.st.update(near=np.concatenate(self.recent), cloud_t=t)
 
