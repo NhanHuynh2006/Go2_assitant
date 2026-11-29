@@ -63,9 +63,9 @@ if [ "$MERGED" == "1" ]; then
 fi
 if [ "$DEPTH" == "1" ]; then
     if ros2 pkg prefix realsense2_camera >/dev/null 2>&1; then
-        echo "[3] realsense2_camera depth 424x240@15 -> /camera/camera/depth/image_rect_raw (+camera_info)"
+        echo "[3] realsense2_camera depth 640x480@15 -> /camera/camera/depth/image_rect_raw (+camera_info)  (29/11: cam cam qua USB 2.0, 424x240 khong co)"
         start realsense ros2 launch realsense2_camera rs_launch.py camera_namespace:=camera camera_name:=camera \
-            depth_module.profile:=424x240x15 enable_color:=false enable_gyro:=false enable_accel:=false
+            depth_module.profile:=640x480x15 enable_color:=false enable_gyro:=false enable_accel:=false
     else
         echo "[3] khong co realsense2_camera -> go2_perception realsense_node + caminfo_relay"
         echo "    (real_trial.py --depth-topic /go2/camera/aligned_depth/image_raw)"
