@@ -1,4 +1,4 @@
-# 🐕🎙️ GoVoice DEMO — Nghe & Nói trên con chó (Jetson)
+# 🐕🎙️ GoVoice DEMO — Nghe & Nói trên robot (Jetson)
 
 > **HÀNH ĐỘNG ĐÃ KHÓA CỨNG.** Robot chỉ nghe tiếng Việt → suy nghĩ → trả lời ra loa.
 > KHÔNG di chuyển, KHÔNG chạy SportClient. An toàn tuyệt đối để test giọng nói.
@@ -76,7 +76,7 @@ python3 go2_audio_bridge.py
 cd ~/go2_jetson_demo
 python3 demo_voice_only.py --mic-robot
 ```
-> Loa robot: hiện demo phát ra loa Jetson. Muốn ra LOA ROBOT thì cần nối Piper → WebRTC speaker — để sau khi bản mic robot chạy ổn, mình ghép cho.
+> Loa robot: hiện demo phát ra loa Jetson. Muốn ra LOA ROBOT thì cần nối Piper → WebRTC speaker — thực hiện sau khi phiên bản micro trên robot hoạt động ổn định.
 
 ---
 

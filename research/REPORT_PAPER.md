@@ -29,7 +29,7 @@
   - ngưỡng đích 0.35 m, giới hạn 300 s
 - **Chỗ trống ⟦…⟧:**
   - Gazebo TEST §6.10 và Isaac TEST §6.11 (đã ghi sẵn quy tắc đăng ký trước)
-  - Chó thật §6.12
+  - Robot thực §6.12
   - Tác giả (SV tác giả đầu, Lê Mỹ Hà liên hệ)
   - Email, repo/DOI dữ liệu
   - Mã ⟦SV2027-xx⟧
@@ -60,6 +60,6 @@ Người dùng cho phép tải bài. Bản PDF của tác giả (Bopardikar, Bul
 - **Đã sửa bản thảo:**
   - Thêm 1 đoạn vào Related Work kèm số liệu: l/R vượt ngưỡng 3,0–6,4 lần, với v_e = 0,3; v_p = 0,9–1,3; ω = 0,35; l = 0,43–0,64.
   - Thêm mục bib `bopardikar2007cooperative`.
-  - Đánh dấu mục này trong NOVELTY.md §5 là VERIFIED.
+  - Gán nhãn mục này trong NOVELTY.md §5 là VERIFIED.
 - **Cách viết:** câu trong bài viết theo dạng điều kiện đủ để thoát, đúng như cách bài gốc phát biểu.
 - **Còn lại:** chưa đọc trực tiếp Isaacs và Pachter–Coates.

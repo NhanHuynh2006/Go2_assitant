@@ -1,21 +1,21 @@
-# HAI CON CHÓ — nhảy đồng bộ + phỏng vấn từng con
+# HAI CON ROBOT — nhảy đồng bộ + phỏng vấn từng con
 
-> 2026-07-30. Kịch bản hội nghị: 2 con Go2 nhảy chung 1 bài → xong thì MC phỏng vấn từng con.
+> 2026-07-30. Kịch bản hội nghị: 2 robot Go2 nhảy chung 1 bài → xong thì MC phỏng vấn từng con.
 > File mới: `go2_troupe.py`, `config_cho_A.yaml`, `config_cho_B.yaml`
 > File sửa: `assistant_realtime.py` (cổng gọi tên)
 
 ---
 
-## 1. Nút thắt phải hiểu trước: **KHÔNG được nối chung 2 mạng LAN của 2 con**
+## 1. Nút thắt phải hiểu trước: **KHÔNG được nối chung 2 mạng LAN của 2 robot**
 
 Mỗi con Go2 có mạng nội bộ riêng, và **cả hai đánh số giống hệt nhau**:
 
-| | Chó A | Chó B |
+| | Robot A | Robot B |
 |---|---|---|
 | Main board | 192.168.123.**161** | 192.168.123.**161** ← trùng |
 | Jetson | 192.168.123.**18** | 192.168.123.**18** ← trùng |
 
-Cắm dây cho 2 con vào chung 1 switch = **đụng IP**, hỏng cả hai. Đây là lý do
+Cắm dây cho 2 robot vào chung 1 switch = **đụng IP**, hỏng cả hai. Đây là lý do
 USB WiFi là lời giải đúng: mỗi Jetson có thêm **một địa chỉ thứ hai** trên wifi
 chung, còn mạng `192.168.123.x` của từng con vẫn nằm riêng, không đụng nhau.
 
@@ -24,7 +24,7 @@ chung, còn mạng `192.168.123.x` của từng con vẫn nằm riêng, không �
                 │             │                  │
          wlan0  │      wlan0  │            wifi  │
       ┌─────────┴──┐   ┌──────┴─────┐   ┌────────┴────────┐
-      │  CHÓ A     │   │  CHÓ B     │   │     LAPTOP      │
+      │  ROBOT A     │   │  ROBOT B     │   │     LAPTOP      │
       │ 10.42.0.11 │   │ 10.42.0.12 │   │   10.42.0.10    │
       │  agent     │   │  agent     │   │ conduct+pc_spk  │──► loa hội trường
       └──────┬─────┘   └──────┬─────┘   └─────────────────┘
@@ -38,16 +38,16 @@ IP ngay lúc sắp diễn.
 
 ## 2. Tiết mục 1 — NHẢY ĐỒNG BỘ (`go2_troupe.py`)
 
-### Nhạc phát từ LAPTOP, không phải từ loa chó
+### Nhạc phát từ LAPTOP, không phải từ loa robot
 
 Đây là quyết định thiết kế quan trọng nhất:
 
-- Loa chó **nhỏ**, hội trường không nghe rõ.
+- Loa robot **nhỏ**, hội trường không nghe rõ.
 - Hai con cùng phát một bài thì lệch nhau vài trăm ms → nghe **dội như vọng âm**.
 
 → **Một nguồn nhạc duy nhất** (laptop → loa hội trường). Hai con chỉ NHẢY, theo
 cùng một bản đồ beat mà nhạc trưởng tính sẵn bằng `librosa` rồi gửi cho cả hai.
-Nhờ vậy hai con dùng **y hệt** một danh sách beat, không con nào tự phân tích lệch.
+Nhờ vậy hai robot dùng **y hệt** một danh sách beat, không con nào tự phân tích lệch.
 
 ### Đồng bộ đồng hồ — không cần internet/NTP
 
@@ -56,7 +56,7 @@ Nhạc trưởng bắt tay kiểu SNTP với từng con (T1→T4, lấy mẫu **
 *"khởi động lúc `<giờ RIÊNG của mày>`"*.
 
 **Đã kiểm chứng:** cố tình cho 2 máy lệch đồng hồ **+2.5s** và **−1.2s**
-(cách nhau 3.7 giây) → hệ đo ra `+2500.01ms` / `−1200.02ms` và hai con
+(cách nhau 3.7 giây) → hệ đo ra `+2500.01ms` / `−1200.02ms` và hai robot
 bắt đầu nhảy cách nhau **0.10 ms**.
 
 ### Chạy
@@ -92,9 +92,9 @@ Nếu báo `HOI CAO — wifi yeu?` thì **đổi chỗ router lại gần**, đ�
 | `--lead 3` | đếm ngược trước khi khởi diễn |
 
 Con thứ hai tự động nhảy **lệch pha** (lắc ngược chiều, động tác nhấn so le) —
-nhìn đẹp hơn là hai con làm y hệt nhau.
+nhìn đẹp hơn là hai robot làm y hệt nhau.
 
-### Diễn tập không cần chó
+### Diễn tập không cần robot
 ```bash
 python3 go2_troupe.py agent --name A --port 18800 --dry &
 python3 go2_troupe.py agent --name B --port 18801 --dry &
@@ -109,7 +109,7 @@ python3 go2_troupe.py conduct --robots 127.0.0.1:18800,127.0.0.1:18801 \
 Hai con đứng cạnh nhau đều nghe cùng một câu hỏi. Không có cổng này thì **cả hai
 cùng trả lời, chồng tiếng lên nhau**. Giải pháp: mỗi con chỉ đáp khi **được gọi tên**.
 
-| MC nói | Chó A (Gô) | Chó B (Mun) |
+| MC nói | Robot A (Gô) | Robot B (Mun) |
 |---|---|---|
 | "**Gô ơi**, bạn tên là gì" | trả lời | im |
 | "Bạn học ở trường nào" | trả lời *(đang giữ lượt)* | im |
@@ -123,20 +123,20 @@ cùng trả lời, chồng tiếng lên nhau**. Giải pháp: mỗi con chỉ đ
 - **Giữ lượt 12s** (`floor_hold_s`): MC hỏi nối tiếp *"thế còn bạn thì sao?"* mà
   không phải gọi tên lại — nghe tự nhiên như nói chuyện với người.
 - **Gọi tên con kia → nhường lượt ngay**, không cần lệnh riêng.
-- **`dừng lại` đặt TRƯỚC cổng gọi tên** → phanh khẩn ăn với **cả hai con**, khỏi gọi tên.
+- **`dừng lại` đặt TRƯỚC cổng gọi tên** → phanh khẩn ăn với **cả hai robot**, khỏi gọi tên.
 
 ### Chạy (mỗi con một Jetson)
 ```bash
-# Chó A
+# Robot A
 python3 assistant_realtime.py --mode voice --config config_cho_A.yaml --real
-# Chó B
+# Robot B
 python3 assistant_realtime.py --mode voice --config config_cho_B.yaml --real
 ```
 
 ### ⚠️ Đặt tên: tránh từ tiếng Việt thông dụng
-Tên chó khớp theo **ranh giới từ**, nhưng vẫn phải tránh từ hay gặp. Trong lúc làm
+Tên robot khớp theo **ranh giới từ**, nhưng vẫn phải tránh từ hay gặp. Trong lúc làm
 đã dính đúng lỗi này: đặt bí danh `"cô"` thì câu *"hai bạn **có** mỏi chân không"*
-làm chó tưởng bị gọi (bỏ dấu thì `có` = `cô` = `co`).
+làm robot tưởng bị gọi (bỏ dấu thì `có` = `cô` = `co`).
 
 Hệ thống **tự cảnh báo** lúc khởi động nếu tên trùng danh sách từ phổ biến:
 ```
@@ -171,10 +171,10 @@ với config riêng. (Không chạy đồng thời với `agent` — cả hai đ
 
 ## 5. Còn thiếu / chưa test được
 
-- **Chưa test với 2 con thật** (ở đây chỉ có 1 con). Phần đã kiểm chứng: giao thức
+- **Chưa test với 2 robot thật** (ở đây chỉ có 1 robot). Phần đã kiểm chứng: giao thức
   đồng bộ, bù lệch đồng hồ (0.10ms với đồng hồ lệch 3.7s), cổng gọi tên (0 lần
   chồng tiếng trên 7 câu kịch bản). Phần **chưa** chắc: trễ thực tế của
-  `SportClient` trên từng con có bằng nhau không → **phải chạy thử với 2 con thật
+  `SportClient` trên từng con có bằng nhau không → **phải chạy thử với 2 robot thật
   và soi bằng mắt**, nếu một con trễ hơn thì chỉnh `--latency` riêng cho nó
   (hiện `--latency` áp chung cho cả hai — cần tách nếu lệch rõ).
 - **Chưa test USB WiFi** (dongle chưa cắm). Cắm xong kiểm: `ip -brief addr | grep wlan`.

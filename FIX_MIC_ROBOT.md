@@ -1,4 +1,4 @@
-# 🔊 Trị mic con chó bị RÈ/MÉO/Ù — hướng dẫn từng bước
+# 🔊 Trị mic robot bị RÈ/MÉO/Ù — hướng dẫn từng bước
 
 > Mic robot ở xa, có tiếng quạt/động cơ, đi qua WebRTC resample 48k→16k.
 > Bản `go2_audio_bridge.py` v2 đã sửa tận gốc 4 nguyên nhân. Làm theo thứ tự dưới.
@@ -71,4 +71,4 @@ audio:
 3. Còn nhỏ → `--gain 2.5` | còn ồn → `--denoise`
 4. Còn ngắt → cắm LAN cho Jetson
 
-Gửi mình file `robot_mic_test.wav` nghe thế nào (rõ chưa / nhỏ / ù / ngắt) — mình chỉnh tiếp tham số chính xác cho bạn.
+Đánh giá tệp `robot_mic_test.wav` (độ rõ, mức âm lượng, nhiễu nền, gián đoạn) để hiệu chỉnh tham số tiếp theo.

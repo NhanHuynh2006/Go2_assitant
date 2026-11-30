@@ -81,7 +81,7 @@ Tự suy lại: rào chắn rời vòng chạm ở góc cos φ = γ = v_e/v_p; t
 | **CVM** (Schöller, RA-L 20) [MÃ] | MIT (dữ liệu lấy từ SGAN: quyền dữ liệu chưa kiểm); 7/2020 | `constant_velocity_pedestrian_motion/evaluate.py:19, 34–49` | **OUR-S: quay vận tốc theo N(0, 25°)** | chỉ numpy/torch vài dòng, chạy CPU |
 | DR-SPAAM, Frozone | GPL-3.0 (12/2020), không giấy phép (3/2020) [TT] | – | phát hiện người / chống đông cứng | – |
 
-### 1.3 Chó 4 chân
+### 1.3 Robot 4 chân
 | Dự án | Giấy phép; cập nhật | Nội dung | Hạn chế |
 |---|---|---|---|
 | **ABS** (RSS 24) [MÃ một phần][TV] | **CC BY-NC 4.0** (chỉ ghi README); 7/2024* | `ABS/training/legged_gym/legged_gym/scripts/testbed.py:55–68` (tối ưu twist phục hồi: vx ±1.5, vy ±0.3, wz ±3), `:205` (mạng RA 19-64-64-1) | 0.3. Học cả tầng gait, không áp lên sport mode |

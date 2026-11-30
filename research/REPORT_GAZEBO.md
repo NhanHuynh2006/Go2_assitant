@@ -205,7 +205,7 @@ Script: `research/coord_gz_ghost_analysis.py`. Dữ liệu: episodes.jsonl, gồ
 
 **Lỗi hạ tầng riêng lẻ.** Ở DRA\* g9, lần chạy đầu bị `TypeError` trong `reset()` vì odom chưa có. Runner đã tự chạy lại theo PREREG §5.
 
-**Mã nguồn.** Không sửa vì là mã đóng băng. Trên chó thật, `deploy/real_trial.py` đã né lỗi này.
+**Mã nguồn.** Không sửa vì là mã đóng băng. Trên robot thực, `deploy/real_trial.py` đã né lỗi này.
 
 ## 9. DRA* trong Gazebo (cổng mở, THĂM DÒ): coordinator, 25/11 18:25
 

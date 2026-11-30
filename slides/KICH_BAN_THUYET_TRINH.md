@@ -9,7 +9,7 @@
 ## Slide 1 — Bìa  ·  ⏱ ~30s
 
 Em xin chào thầy cô và các bạn. Em là Nhân, trình bày đề tài GoVoice — trợ lý giọng nói tiếng Việt
-cho robot chó Unitree Go2. Điểm đặc biệt là toàn hệ thống chạy 100% ngay trên robot, không cần internet.
+cho robot robot Unitree Go2. Điểm đặc biệt là toàn hệ thống chạy 100% ngay trên robot, không cần internet.
 Hôm nay em tập trung vào ba thứ: dùng những MODEL nào, ghép chúng thành KIẾN TRÚC ra sao, và làm cách
 nào để robot phản hồi gần như tức thì — kèm SỐ LIỆU độ trễ cụ thể.
 [Nhấn: model · kiến trúc · realtime + số liệu]

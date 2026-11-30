@@ -15,17 +15,17 @@ const SPEEDS = { 0: [0.3, 0.15, 0.5], 1: [0.6, 0.3, 1.0], 2: [0.8, 0.4, 1.2], 3:
                  4: [1.5, 0.6, 2.0], 5: [2.0, 0.8, 2.5], 6: [2.5, 1.0, 3.0], 7: [3.7, 1.0, 4.0] };
 const CTRL_SIM = [
   ["Trong bài báo", [["p3+geo-haz+gcv~t3~nl:ppl=32;ppl_len=0.5", "C1 · MPPI nhận biết rủi ro"],
-                     ["p3+geo-haz+gcv~t3~nl~cs:ppl=32;ppl_len=0.5", "C1 + êm (cấu hình chó thật)"],
+                     ["p3+geo-haz+gcv~t3~nl~cs:ppl=32;ppl_len=0.5", "C1 + bộ nắn lệnh (cấu hình robot thực)"],
                      ["mppi~t3~nl:ppl=100;ppl_len=0.5", "B1 · MPPI chuẩn"],
                      ["dra~t3~nl:w_soft=300;w_hard=0;sig_w=1.2;sig0=0.05", "DRA* · DRA-MPPI"]]],
   ["Khác", [["mppi", "MPPI (như Nav2)"], ["dwa", "DWA"], ["rl", "RL (PPO)"], ["rl_safe", "RL + kiểm an toàn"], ["pp", "Bản cũ: dừng-quay-đi"]]],
 ];
-const CTRL_DOG = [["Chạy trên chó", [["C1~cs", "C1 + êm (khuyên dùng)"], ["C1", "C1"], ["B1~cs", "B1 + êm"], ["B1", "B1"]]]];
+const CTRL_DOG = [["Chạy trên robot", [["C1~cs", "C1 + nắn lệnh (đề xuất)"], ["C1", "C1"], ["B1~cs", "B1 + bộ nắn lệnh"], ["B1", "B1"]]]];
 const QUICK_SIM = [["Tiến 1 m", "đi thẳng 1 mét", 1], ["Lùi 0,5 m", "lùi 0.5 mét", 1], ["Xoay trái", "xoay trái 90 độ", 1],
-  ["Xoay phải", "xoay phải 90 độ", 1], ["Đứng lên", "đứng lên", 1], ["Nằm xuống", "nằm xuống", 1], ["Chào", "chào đi", 1],
-  ["Dừng", "dừng lại", 0], ["Ở đâu?", "đang ở đâu", 0]];
+  ["Xoay phải", "xoay phải 90 độ", 1], ["Đứng dậy", "đứng lên", 1], ["Nằm xuống", "nằm xuống", 1], ["Chào", "chào đi", 1],
+  ["Dừng", "dừng lại", 0], ["Vị trí hiện tại", "đang ở đâu", 0]];
 const QUICK_DOG = [["Tiến 1 m", "đi thẳng 1 mét", 1], ["Lùi 0,5 m", "lùi 0.5 mét", 1], ["Xoay trái", "xoay trái 90 độ", 1],
-  ["Xoay phải", "xoay phải 90 độ", 1], ["Dừng", "dừng lại", 0], ["Ở đâu?", "đang ở đâu", 0]];
+  ["Xoay phải", "xoay phải 90 độ", 1], ["Dừng", "dừng lại", 0], ["Vị trí hiện tại", "đang ở đâu", 0]];
 
 /* ------------------------------------------------------------------ tien ich */
 function esc(s) { return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
@@ -49,7 +49,7 @@ function setStep(sel, cls, info) {
   const s = $(sel); s.classList.remove("ok", "wait", "bad"); if (cls) s.classList.add(cls);
   if (info !== undefined) { const sm = s.querySelector(".step-t small"); if (sm && sm.textContent !== info) { sm.textContent = info; sm.title = info; } }
 }
-function speedLabel(lv) { const v = SPEEDS[lv]; return `Nấc ${lv} · ${String(v[0]).replace(".", ",")} m/s` + (lv == 7 ? " (tối đa)" : ""); }
+function speedLabel(lv) { const v = SPEEDS[lv]; return `Mức ${lv} · ${String(v[0]).replace(".", ",")} m/s` + (lv == 7 ? " (tối đa)" : ""); }
 
 /* hop thoai thay cho prompt()/confirm(): tra ve Promise */
 function modal({ title, html = "", kind = "", input = null, select = null, ack = null, ok = "Đồng ý", okClass = "primary", cancel = "Huỷ" }) {
@@ -113,19 +113,19 @@ function applyMode(mode) {
   const slot = mode === "dog" ? $("#brainSlotDog") : $("#brainSlotSim");
   slot.appendChild($("#brainBlock"));
   $("#nLlm").textContent = mode === "dog" ? "·" : "2"; $("#nAsst").textContent = mode === "dog" ? "·" : "3";
-  $("#chipBody").title = dog ? "Chó thật (agent trên chó)" : "Mô phỏng Gazebo";
+  $("#chipBody").title = dog ? "Robot thực (agent trên robot)" : "Mô phỏng Gazebo";
   $$("#logTabs .dogonly").forEach((t) => t.classList.toggle("hidden", mode !== "dog"));
   $("#popObj").classList.toggle("hidden", mode !== "dog");
   fillCtrl(dog ? CTRL_DOG : CTRL_SIM);
   fillQuick(dog ? QUICK_DOG : QUICK_SIM);
   if (mode === "dog") {
-    $("#splashTitle").textContent = "Chưa nối chó";
-    $("#splashText").textContent = "Làm theo các bước ở cột trái: nhập IP, Kiểm tra, rồi Khởi động trên chó. Bản đồ và vị trí chó sẽ hiện ở đây.";
+    $("#splashTitle").textContent = "Chưa kết nối robot";
+    $("#splashText").textContent = "Làm theo các bước ở cột trái: nhập IP, Kiểm tra, rồi Khởi động trên robot. Bản đồ và vị trí robot sẽ hiện ở đây.";
     $("#splashBtnTxt").textContent = "Kiểm tra kết nối";
-    $("#splashNote").textContent = "Mỗi buổi: cầm remote, L2+B là phanh cứng.";
+    $("#splashNote").textContent = "Mỗi phiên: người vận hành cầm remote; tổ hợp L2+B là phanh khẩn cấp.";
     $("#legend").querySelector(".lgd.cam").parentElement.classList.add("hidden");
   } else if (mode === "real") {
-    $("#splashNote").textContent = "Bộ não LLM → trợ lý trên robot thật.";
+    $("#splashNote").textContent = "Mô hình ngôn ngữ (LLM) → trợ lý trên robot thật.";
   }
   S.sceneLoaded = false; S.fitted = false; S.mapImg = null; S.mapVer = -1;
 }
@@ -146,7 +146,7 @@ function onState(st) {
   const aCls = ready ? "ok" : (/đang|chưa thấy|chờ/.test(a.status) ? "wait" : (/lỗi|không/.test(a.status) ? "bad" : ""));
   setStep("#stAsst", aCls, a.status);
   $("#asstBtn").disabled = ready || /đang/.test(a.status);
-  $("#asstBtn").textContent = ready ? "Đã nối" : "Kết nối";
+  $("#asstBtn").textContent = ready ? "Đã kết nối" : "Kết nối";
   setChip("#chipAsst", ready ? "ok" : /đang|chờ/.test(a.status) ? "wait" : "");
   $("#cmd").disabled = !ready; $("#send").disabled = !ready; $("#mic").disabled = !ready;
   $("#cmd").placeholder = ready ? "Nhập lệnh, Enter để gửi" : "Kết nối trợ lý trước…";
@@ -209,7 +209,7 @@ function renderSim(st) {
   const sim = st.procs.sim, a = st.assistant, ready = a.ready;
   const simOn = sim.running || sim.external;
   setStep("#stSim", sim.running ? (ready ? "ok" : "wait") : sim.external ? "ok" : "",
-    sim.running ? `${sim.args.robots} con · ${sim.args.world === "voice_house" ? "Nhà nhỏ" : "Văn phòng"} · ${fmtUp(sim.uptime)}` : sim.external ? "đang chạy ngoài app" : "đang tắt");
+    sim.running ? `${sim.args.robots} robot · ${sim.args.world === "voice_house" ? "Nhà nhỏ" : "Văn phòng"} · ${fmtUp(sim.uptime)}` : sim.external ? "đang chạy ngoài ứng dụng" : "đang tắt");
   $("#simBtn").textContent = simOn ? "Tắt" : "Bật";
   $("#simBtn").classList.toggle("danger", simOn);
   $("#simBtn").classList.toggle("primary", !simOn);
@@ -223,7 +223,7 @@ function renderSim(st) {
 
   const mv = st.procs.movers || {};
   setStep("#stMovers", mv.running || mv.external ? "ok" : "",
-    mv.running ? `${mv.args.n} người${mv.args.carts ? " + 3 xe" : ""} đang đi` : mv.external ? "đang chạy ngoài app" : "đứng yên");
+    mv.running ? `${mv.args.n} người${mv.args.carts ? " + 3 xe" : ""} đang đi` : mv.external ? "đang chạy ngoài ứng dụng" : "không hoạt động");
   $("#moversBtn").textContent = mv.running || mv.external ? "Tắt" : "Bật";
   $("#moversBtn").classList.toggle("danger", !!(mv.running || mv.external));
   $("#moversBtn").disabled = !simOn;
@@ -233,7 +233,7 @@ function renderSim(st) {
   const nBad = ready && sim.running && sim.args.robots && (st.robots || []).length && (st.robots || []).length !== +sim.args.robots;
   $("#banner").classList.toggle("hidden", !(wBad || nBad));
   if (wBad) $("#bannerTxt").textContent = `Sim đang chạy “${wNow}”, trợ lý còn nạp “${wA}”.`;
-  else if (nBad) $("#bannerTxt").textContent = `Sim đang có ${sim.args.robots} con, trợ lý mới thấy ${(st.robots || []).length} con.`;
+  else if (nBad) $("#bannerTxt").textContent = `Sim đang có ${sim.args.robots} robot, trợ lý mới thấy ${(st.robots || []).length} robot.`;
   if (a.world && S.world !== a.world) { S.world = a.world; S.sceneLoaded = false; S.fitted = false; S.mapImg = null; }
   $("#splash").classList.toggle("hidden", ready || S.busyAll || simOn);
   $("#vitals").classList.add("hidden");
@@ -264,7 +264,7 @@ function renderDog(st) {
   const up = !!link.up;
   let s2 = "", c2 = "";
   if (job.running) { s2 = job.name + "…"; c2 = "wait"; }
-  else if (up && ag) { s2 = `${ag.motion ? "chuyển động" : "chỉ đọc"} · nấc ${ag.speed_level} · ${ag.controller}`; c2 = "ok"; }
+  else if (up && ag) { s2 = `${ag.motion ? "chuyển động" : "chỉ đọc"} · mức ${ag.speed_level} · ${ag.controller}`; c2 = "ok"; }
   else if (job.code != null && job.code !== 0) { s2 = `${job.name}: lỗi (mã ${job.code})`; c2 = "bad"; }
   else if (link.has_token && !up) { s2 = "agent không trả lời"; c2 = pr && pr.agent ? "bad" : ""; }
   else s2 = "chưa chạy";
@@ -274,7 +274,7 @@ function renderDog(st) {
     const want = ag.motion ? "motion" : "view";
     $$("#stackMode .radio").forEach((x) => x.classList.toggle("on", x.dataset.v === want));
   }
-  $("#dogStart").title = up ? "Đang chạy: bấm “Tắt trên chó” trước nếu muốn đổi chế độ hoặc nấc" : "";
+  $("#dogStart").title = up ? "Đang chạy: nhấn “Dừng phần mềm trên robot” trước nếu muốn đổi chế độ hoặc mức" : "";
   $("#dogStop").disabled = !!job.running || !(up || (pr && (pr.bridge || pr.agent)) || link.has_token);
   const wantJob = job.running || performance.now() < S.jobPollUntil;
   if (job.running) S.jobPollUntil = performance.now() + 4000;
@@ -292,15 +292,15 @@ function renderDog(st) {
   // buoc 3: quet
   const scanning = !!(st.scan && st.scan.on);
   setStep("#dStep3", up ? (scanning ? "wait" : (st.map && st.map.name ? "ok" : "")) : "",
-    !up ? "cần khởi động trước" : scanning ? "đang quét" : (st.map && st.map.name ? `đã mở “${st.map.name}”` : "đã dừng"));
-  $("#scanToggle").innerHTML = `<svg class="i sm"><use href="#i-scan"/></svg>${scanning ? "Dừng quét" : "Bắt đầu quét"}`;
+    !up ? "cần khởi động trước" : scanning ? "đang xây dựng bản đồ" : (st.map && st.map.name ? `đã mở “${st.map.name}”` : "đã dừng"));
+  $("#scanToggle").innerHTML = `<svg class="i sm"><use href="#i-scan"/></svg>${scanning ? "Dừng xây dựng" : "Bắt đầu xây dựng"}`;
   $("#scanToggle").classList.toggle("primary", !scanning);
   // buoc 4: danh dau
   const np = S.scene.places.length, no = S.scene.objects.length;
-  setStep("#dStep4", np + no ? "ok" : "", np + no ? `${np} địa điểm · ${no} đồ vật` : "bấm lên bản đồ để đặt tên");
+  setStep("#dStep4", np + no ? "ok" : "", np + no ? `${np} địa điểm · ${no} đối tượng` : "chọn vị trí trên bản đồ để đặt tên");
   $("#originBtn").disabled = !up;
   // buoc 5: di toi
-  setStep("#dStep5", d.motion_ok && a.ready ? "ok" : "", d.motion_ok && a.ready ? "sẵn sàng: chấm để đi" : ((d.why_not || [])[0] || (a.ready ? "" : "trợ lý chưa kết nối")));
+  setStep("#dStep5", d.motion_ok && a.ready ? "ok" : "", d.motion_ok && a.ready ? "sẵn sàng: chọn điểm đích để điều hướng" : ((d.why_not || [])[0] || (a.ready ? "" : "trợ lý chưa kết nối")));
   const why = $("#motionWhy");
   why.classList.toggle("hidden", !!(d.motion_ok && a.ready));
   why.className = "note " + (d.motion_ok && a.ready ? "ok" : "warn") + (d.motion_ok && a.ready ? " hidden" : "");
@@ -308,7 +308,7 @@ function renderDog(st) {
 
   // chip tren cung
   setChip("#chipBody", up ? (ag.motion ? "ok" : "wait") : (job.running ? "wait" : ""));
-  $("#chipBodyTxt").textContent = up ? (ag.motion ? "Chó: chuyển động" : "Chó: chỉ đọc") : "Chó: tắt";
+  $("#chipBodyTxt").textContent = up ? (ag.motion ? "Robot: chuyển động" : "Robot: chỉ đọc") : "Robot: tắt";
   const q = link.quality;
   setChip("#chipLink", q === "good" ? "ok" : q === "fair" ? "wait" : q === "bad" ? "bad" : (S.connected ? "" : "bad"));
   if (up) S.everUp = true;
@@ -316,8 +316,8 @@ function renderDog(st) {
   $("#chipLinkTxt").innerHTML = up ? `Liên kết <b>${link.rtt_ms} ms</b>` : lost ? "Mất liên kết" : "Liên kết: chưa có";
   if (lost) setChip("#chipLink", "bad");
   $("#lostChip").classList.toggle("hidden", !lost);
-  if (lost) $("#lostTxt").textContent = `Mất liên kết ${link.age_s != null ? Math.round(link.age_s) + " s" : ""} · chó tự dừng sau 3 s`;
-  $("#chipLink").title = up ? `Agent trên chó trả lời sau ${link.rtt_ms} ms; trạng thái mới cách đây ${link.age_s} s` : (link.err || "Chưa nối agent trên chó");
+  if (lost) $("#lostTxt").textContent = `Mất liên kết ${link.age_s != null ? Math.round(link.age_s) + " s" : ""} · robot tự dừng sau 3 s`;
+  $("#chipLink").title = up ? `Agent trên robot trả lời sau ${link.rtt_ms} ms; trạng thái mới cách đây ${link.age_s} s` : (link.err || "Chưa kết nối agent trên robot");
 
   // so do suc khoe trong the Robot
   const vit = $("#vitals"); vit.classList.remove("hidden");
@@ -348,9 +348,9 @@ function renderProbe(pr, d) {
   pl.innerHTML = pr.procs.map((p) => `<li title="${esc(p)}">${esc(p)}</li>`).join("");
   const n = [];
   if (!pr.ssh) n.push(`<div class="note bad">${esc(pr.msg || "Không SSH được")}. Kiểm tra: cùng Wi-Fi “NhanHuynh” hoặc cắm dây LAN; khoá ~/.ssh/go2_key.</div>`);
-  if (pr.dup_bridge) n.push('<div class="note bad">Có 2 bridge cùng chạy: bấm “Tắt trên chó” rồi khởi động lại.</div>');
-  if (pr.ssh && (!pr.bundle || !pr.agentfile)) n.push('<div class="note warn">Trên chó chưa có bản mới (thiếu dog_agent.py).</div><button class="btn sm" id="deployBtn"><svg class="i sm"><use href="#i-upload"/></svg>Chép phần mềm lên chó</button>');
-  if (d.wifi_powersave) n.push(`<div class="note warn">Wi-Fi laptop (${esc(d.wifi_powersave)}) đang tiết kiệm điện: chó sẽ giật. Tắt bằng: sudo iw dev ${esc(d.wifi_powersave)} set power_save off</div>`);
+  if (pr.dup_bridge) n.push('<div class="note bad">Có 2 bridge cùng chạy: nhấn “Dừng phần mềm trên robot” rồi khởi động lại.</div>');
+  if (pr.ssh && (!pr.bundle || !pr.agentfile)) n.push('<div class="note warn">Trên robot chưa có bản mới (thiếu dog_agent.py).</div><button class="btn sm" id="deployBtn"><svg class="i sm"><use href="#i-upload"/></svg>Triển khai phần mềm lên robot</button>');
+  if (d.wifi_powersave) n.push(`<div class="note warn">Wi-Fi laptop (${esc(d.wifi_powersave)}) đang tiết kiệm điện: chuyển động của robot sẽ không liên tục. Tắt bằng: sudo iw dev ${esc(d.wifi_powersave)} set power_save off</div>`);
   if (pr.ssh && pr.bundle && pr.agentfile && !pr.dup_bridge) n.push('<div class="note ok">Sẵn sàng. Sang bước 2 để khởi động.</div>');
   notes.innerHTML = n.join("");
   $("#deployBtn")?.addEventListener("click", deploy);
@@ -359,7 +359,7 @@ function renderProbe(pr, d) {
 
 async function probe() {
   const ip = $("#dogIp").value.trim();
-  if (!ip) { toast("Nhập IP của chó trước", true); $("#dogIp").focus(); return; }
+  if (!ip) { toast("Nhập IP của robot trước", true); $("#dogIp").focus(); return; }
   $("#dogProbe").disabled = true; $("#dogProbe").textContent = "Đang kiểm…";
   try {
     if (ip !== (S.dog || {}).ip) { const c = await api("/api/dog/config", { ip }); if (!c.ok) { toast(c.msg, true); return; } }
@@ -370,7 +370,7 @@ async function probe() {
   finally { $("#dogProbe").disabled = false; $("#dogProbe").textContent = "Kiểm tra"; }
 }
 async function deploy() {
-  const ok = await modal({ title: "Chép phần mềm lên chó?", html: "<p>Đóng gói (kiểm hash mã đóng băng) bằng <code>deploy/make_bundle.sh</code>, chép lên chó và giải nén vào <code>~/govoice_real</code>. Không chạy gì trên chó.</p>", ok: "Chép" });
+  const ok = await modal({ title: "Triển khai phần mềm lên robot?", html: "<p>Đóng gói (kiểm hash mã đóng băng) bằng <code>deploy/make_bundle.sh</code>, chép lên robot và giải nén vào <code>~/govoice_real</code>. Không chạy gì trên robot.</p>", ok: "Chép" });
   if (!ok) return;
   const r = await api("/api/dog/deploy", {}); toast(r.msg, !r.ok); S.jobPollUntil = performance.now() + 60000;
 }
@@ -378,8 +378,8 @@ async function ensureAck() {
   if (S.dog && S.dog.ack) return true;
   const ok = await modal({
     title: "Xác nhận an toàn", kind: "warn",
-    html: `<ul><li>Chó đứng ở chỗ thoáng, không có trẻ em hay vật dễ vỡ gần.</li><li>Bridge kẹp tốc độ theo nấc, dừng sau 0,5 s không có lệnh.</li>
-      <li>Mất liên kết 3 s thì agent trên chó tự dừng.</li><li>Gạt cần remote: chó nghe remote ngay.</li></ul>`,
+    html: `<ul><li>Robot được đặt tại khu vực thông thoáng, không có trẻ em hoặc vật dễ vỡ ở gần.</li><li>Bridge kẹp tốc độ theo mức, dừng sau 0,5 s không có lệnh.</li>
+      <li>Mất liên kết 3 s thì agent trên robot tự dừng.</li><li>Khi cần gạt trên remote được tác động, robot ưu tiên lệnh từ remote.</li></ul>`,
     ack: "Tôi đang cầm remote, L2+B là phanh", ok: "Xác nhận", okClass: "primary",
   });
   if (!ok) return false;
@@ -396,7 +396,7 @@ async function dogStart() {
   S.jobPollUntil = performance.now() + 60000; S.autoConnBoot = null;
 }
 async function dogStop() {
-  const ok = await modal({ title: "Tắt trên chó?", kind: "danger", html: "<p>Chạy <code>bash deploy/start_stack.sh stop</code>: dừng bridge, agent và mọi tiến trình script đã bật (theo PID). Chó đứng yên, remote vẫn dùng được.</p>", ok: "Tắt", okClass: "danger" });
+  const ok = await modal({ title: "Dừng phần mềm trên robot?", kind: "danger", html: "<p>Chạy <code>bash deploy/start_stack.sh stop</code>: dừng bridge, agent và mọi tiến trình script đã bật (theo PID). Robot không hoạt động, remote vẫn dùng được.</p>", ok: "Tắt", okClass: "danger" });
   if (!ok) return;
   const r = await api("/api/dog/stop", {}); toast(r.msg, !r.ok); S.jobPollUntil = performance.now() + 30000;
 }
@@ -420,9 +420,9 @@ function stateBadge(state, busy) {
 }
 function renderFleet() {
   const el = $("#fleet");
-  $("#fleetCount").textContent = S.robots.length ? `${S.robots.length} con` : "chưa có";
+  $("#fleetCount").textContent = S.robots.length ? `${S.robots.length} robot` : "chưa có";
   if (!S.robots.length) {
-    if (!el.querySelector(".empty")) el.innerHTML = `<div class="empty">${S.mode === "dog" ? "Khởi động trên chó để thấy vị trí." : "Chưa có robot: bấm “Chạy tất cả”."}</div>`;
+    if (!el.querySelector(".empty")) el.innerHTML = `<div class="empty">${S.mode === "dog" ? "Khởi động trên robot để thấy vị trí." : "Chưa có robot: nhấn “Khởi động toàn bộ”."}</div>`;
     el.dataset.keys = "";
     return;
   }
@@ -495,12 +495,12 @@ function renderLists() {
   $("#placeList").innerHTML = pl.map((p) => `
     <div class="item" data-say="đi tới ${esc(p.name)}" data-name="${esc(p.name)}" data-x="${p.x}" data-y="${p.y}">
       <span class="pin"><svg class="i sm"><use href="#i-pin"/></svg></span><span class="t">${esc(p.name)}</span><span class="go">Đi tới</span></div>`).join("")
-    || `<div class="empty">${S.mode === "dog" ? "Chưa có địa điểm: bấm lên bản đồ → Đặt tên." : "Không có địa điểm."}</div>`;
+    || `<div class="empty">${S.mode === "dog" ? "Chưa có địa điểm: chọn vị trí trên bản đồ → Đặt tên." : "Không có địa điểm."}</div>`;
   const ob = S.scene.objects.filter((o) => !q || o.desc.toLowerCase().includes(q));
   $("#objList").innerHTML = ob.map((o) => `
     <div class="item" data-say="đi tới ${esc(o.desc)}" data-name="${esc(o.desc)}" data-x="${o.x}" data-y="${o.y}">
       <span class="sw" style="background:${OBJ_RGB[o.color] || "#888"}"></span><span class="t">${esc(o.desc)}</span><span class="go">Đi tới</span></div>`).join("")
-    || `<div class="empty">${S.mode === "dog" ? "Chưa có đồ vật: bấm lên bản đồ → Đồ vật." : "Không có đồ vật."}</div>`;
+    || `<div class="empty">${S.mode === "dog" ? "Chưa có đối tượng: chọn vị trí trên bản đồ → Đối tượng." : "Không có đối tượng."}</div>`;
   $$(".list .item").forEach((it) => {
     it.addEventListener("click", () => { if (!S.motionOK) return toast(S.motionWhy || "Chưa sẵn sàng", true); sendCmd(prefix() + it.dataset.say); });
     it.addEventListener("mouseenter", () => (S.hover = [+it.dataset.x, +it.dataset.y]));
@@ -525,9 +525,9 @@ function handleLine(l) {
   const t = l.text.trim();
   if (l.src === "sys") { chatAdd(el("ev sys", t)); return; }
   let m;
-  if ((m = t.match(/^Bạn:\s*(.*)$/))) { if (m[1]) chatAdd(el("msg me", m[1])); return; }
+  if ((m = t.match(/^(?:Bạn|Người dùng):\s*(.*)$/u))) { if (m[1]) chatAdd(el("msg me", m[1])); return; }
   if ((m = t.match(/^🗣️?\s*Nghe:\s*(.*)$/u))) { chatAdd(el("msg voice", m[1])); return; }
-  if ((m = t.match(/^🐶\s*Gô:\s*(.*?)\s*(?:\[([^\]]+)\])?$/u))) {
+  if ((m = t.match(/^(?:🐶\s*Gô|🤖\s*Robot):\s*(.*?)\s*(?:\[([^\]]+)\])?$/u))) {
     const b = el("msg bot", m[1]);
     if (m[2]) { const meta = document.createElement("div"); meta.className = "meta"; const i = document.createElement("i"); i.textContent = m[2]; meta.appendChild(i); b.appendChild(meta); }
     chatAdd(b); lastBot = b; return;
@@ -536,7 +536,7 @@ function handleLine(l) {
     if (lastBot) {
       let meta = lastBot.querySelector(".meta");
       if (!meta) { meta = document.createElement("div"); meta.className = "meta"; lastBot.appendChild(meta); }
-      const i = document.createElement("i"); i.textContent = `${m[2]} ms` + (+m[1] ? ` (nghe ${m[1]} ms)` : ""); meta.appendChild(i);
+      const i = document.createElement("i"); i.textContent = `${m[2]} ms` + (+m[1] ? ` (nhận dạng ${m[1]} ms)` : ""); meta.appendChild(i);
     }
     return;
   }
@@ -812,7 +812,7 @@ function star(x, y, R, r) {
 }
 
 /* tuong tac ban do:
-   bam 1 lan -> hop "Đi tới đây / Lộ trình / Đặt tên" (khong di nham khi bam lo); bam dup -> di luon
+   bam 1 lan -> hop "Đi tới điểm này / Lộ trình / Đặt tên" (khong di nham khi bam lo); bam dup -> di luon
    Shift+bam -> them diem lo trinh; Cham nhanh (G): bam = di, bam-KEO = di + quay mat theo huong keo
    Can goc (cho that): bam cho cho dang dung, keo theo huong mui cho; keo nen = di chuyen; lan chuot = zoom */
 let drag = null;
@@ -867,24 +867,24 @@ function setPicking(on) {
   if (on && !S.motionOK) { toast(S.motionWhy || "Chưa sẵn sàng", true); on = false; }
   S.picking = on; if (on) { setOrigin.cancel(); setMark(false); }
   $("#pickGoal").classList.toggle("on", on); cv.classList.toggle("picking", on || S.originMode);
-  hint(on ? "Chấm nhanh: bấm = đi tới · bấm rồi kéo = chọn hướng quay mặt · G để tắt" : "");
+  hint(on ? "Chọn đích nhanh: nhấn = đi tới · nhấn rồi kéo = chọn hướng quay mặt · G để tắt" : "");
   if (on) hidePop();
 }
 function setMark(on) {
   S.markMode = on; $("#markMode").classList.toggle("on", on);
   if (on) { if (S.picking) setPicking(false); setOrigin.cancel(); }
-  hint(on ? "Đánh dấu: bấm một điểm rồi nhập tên · Esc để thoát" : (S.picking || S.originMode ? $("#maphint").textContent : ""));
+  hint(on ? "Gán nhãn: nhấn một điểm rồi nhập tên · Esc để thoát" : (S.picking || S.originMode ? $("#maphint").textContent : ""));
 }
 function startOrigin() {
   if (S.picking) setPicking(false); setMark(false);
   S.originMode = true; $("#originBtn").classList.add("on"); cv.classList.add("picking"); hidePop();
-  hint("Căn gốc: bấm chỗ chó đang đứng rồi kéo theo hướng mũi chó · Esc để huỷ");
+  hint("Căn gốc: nhấn vị trí hiện tại của robot rồi kéo theo hướng đầu robot · Esc để huỷ");
 }
 setOrigin.cancel = () => { if (!S.originMode) return; S.originMode = false; $("#originBtn").classList.remove("on"); cv.classList.toggle("picking", S.picking); hint(""); };
 async function setOrigin(x, y, yaw) {
   setOrigin.cancel();
   const ok = await modal({ title: "Căn gốc bản đồ", kind: "warn",
-    html: `<p>Chó đang đứng ở <b>x ${x.toFixed(2)}, y ${y.toFixed(2)}</b>, mũi hướng <b>${Math.round(yaw * 180 / Math.PI)}°</b>?</p><p>Agent trên chó đặt lại khung toạ độ cho khớp bản đồ đã lưu và xoá bản đồ sống (vẽ lại sau 1–2 s).</p>`, ok: "Căn gốc" });
+    html: `<p>Robot đang đứng ở <b>x ${x.toFixed(2)}, y ${y.toFixed(2)}</b>, hướng đầu <b>${Math.round(yaw * 180 / Math.PI)}°</b>?</p><p>Agent trên robot đặt lại khung toạ độ cho khớp bản đồ đã lưu và xoá bản đồ sống (vẽ lại sau 1–2 s).</p>`, ok: "Căn gốc" });
   if (!ok) return;
   try { const r = await api("/api/dog/origin", { x, y, yaw }); toast(r.msg, !r.ok); } catch (e) { toast("Căn gốc lỗi: " + e.message, true); }
 }
@@ -895,18 +895,18 @@ async function gotoPoint(x, y, yaw, name) {
   try {
     const r = await api("/api/goto_xy", { ns: selNs(), x, y, yaw, name });
     if (r && r.ok) toast(`Đi tới (${x.toFixed(1)}, ${y.toFixed(1)})` + (yaw != null ? `, quay ${Math.round(yaw * 180 / Math.PI)}°` : "")
-      + (r.msg && r.msg.startsWith("Chưa quét") ? " · chưa quét chỗ này, robot vừa đi vừa dò" : ""));
+      + (r.msg && r.msg.startsWith("Vùng này chưa") ? " · vùng chưa khảo sát: robot vừa di chuyển vừa xây dựng bản đồ" : ""));
     else toast(r ? r.msg : "Không gửi được", true);
   } catch (e) { toast("Không gửi được", true); }
 }
-const ST_TXT = { free: "trống", unknown: "chưa quét", wall: "vật cản", outside: "ngoài bản đồ" };
+const ST_TXT = { free: "trống", unknown: "chưa khảo sát", wall: "vật cản", outside: "ngoài bản đồ" };
 async function showPop(x, y) {
   S.pop = { x, y }; S.dirty = true;
   $("#popXY").textContent = `x ${x.toFixed(2)}, y ${y.toFixed(2)}`;
   const st = $("#popState"); st.className = "st"; st.textContent = "…";
   $("#popNameRow").classList.add("hidden");
   $("#popGo").disabled = !S.motionOK; $("#popRoute").disabled = false;
-  $("#popGo").innerHTML = '<svg class="i sm"><use href="#i-play"/></svg>Đi tới đây';
+  $("#popGo").innerHTML = '<svg class="i sm"><use href="#i-play"/></svg>Đi tới điểm này';
   $("#popWhy").classList.toggle("hidden", S.motionOK); $("#popWhy").textContent = S.motionOK ? "" : S.motionWhy;
   $("#pop").classList.remove("hidden"); placePop();
   try {
@@ -933,7 +933,7 @@ function openNameForm(kind) {
   S.nameKind = kind;
   $("#popNameRow").classList.remove("hidden");
   $("#popColor").classList.toggle("hidden", kind !== "object");
-  $("#popNameIn").placeholder = kind === "object" ? "vd: ghế, tủ lạnh" : "vd: góc đọc sách";
+  $("#popNameIn").placeholder = kind === "object" ? "ví dụ: ghế, tủ lạnh" : "ví dụ: góc đọc sách";
   $("#popNameIn").focus(); placePop();
 }
 $("#popGo").addEventListener("click", () => S.pop && gotoPoint(S.pop.x, S.pop.y, null));
@@ -972,21 +972,21 @@ $("#routeClear").addEventListener("click", () => { S.route = []; renderRoute(); 
 
 /* ban do: luu / mo / quet lai */
 async function mapSave() {
-  const name = await modal({ title: "Lưu bản đồ", html: `<p>Ghi <code>maps/&lt;tên&gt;.pgm/.yaml</code> (mở được bằng RViz/Nav2)${S.mode === "dog" ? ", kèm địa điểm và đồ vật đã đánh dấu" : ""}.</p>`,
+  const name = await modal({ title: "Lưu bản đồ", html: `<p>Ghi <code>maps/&lt;tên&gt;.pgm/.yaml</code> (mở được bằng RViz/Nav2)${S.mode === "dog" ? ", kèm địa điểm và đối tượng đã gán nhãn" : ""}.</p>`,
     input: { placeholder: "tên bản đồ", value: (S.mode === "dog" ? "nha_" : "sim_") + new Date().toISOString().slice(0, 10) }, ok: "Lưu" });
   if (!name) return;
   const r = await api("/api/map/save", { name }); toast(r.msg, !r.ok);
 }
 async function mapOpen() {
   const r = await api("/api/maps");
-  const pick = await modal({ title: "Mở bản đồ", html: S.mode === "dog" ? "<p>Sau khi mở: đặt chó ở gốc ★ (hoặc chỗ đã biết) rồi bấm <b>Căn gốc</b>.</p>" : "",
+  const pick = await modal({ title: "Mở bản đồ", html: S.mode === "dog" ? "<p>Sau khi mở: đặt robot ở gốc ★ (hoặc một vị trí đã biết) rồi nhấn <b>Căn gốc</b>.</p>" : "",
     select: r.maps.map((m) => ({ label: m.name, sub: new Date(m.t * 1000).toLocaleString("vi-VN", { hour12: false }), name: m.name })), ok: null });
   if (!pick) return;
   const rr = await api("/api/map/load", { name: pick.name }); toast(rr.msg, !rr.ok);
   S.sceneLoaded = false; loadScene();
 }
 async function mapClear() {
-  const ok = await modal({ title: "Quét lại từ đầu?", kind: "danger", html: "<p>Xoá bản đồ đã quét" + (S.mode === "dog" ? " (cả bản đồ sống trên chó). Địa điểm đã lưu kèm bản đồ cũ vẫn còn trong tệp của bản đồ đó." : ".") + "</p>", ok: "Xoá", okClass: "danger" });
+  const ok = await modal({ title: "Xây dựng lại bản đồ từ đầu?", kind: "danger", html: "<p>Xoá bản đồ đã xây dựng" + (S.mode === "dog" ? " (cả bản đồ sống trên robot). Địa điểm đã lưu kèm bản đồ cũ vẫn còn trong tệp của bản đồ đó." : ".") + "</p>", ok: "Xoá", okClass: "danger" });
   if (!ok) return;
   const r = await api("/api/map/clear", {}); toast(r.msg, !r.ok); S.sceneLoaded = false; loadScene();
 }
@@ -1017,7 +1017,7 @@ function fillCtrl(groups) {
 $("#ctrlSel").addEventListener("change", async () => {
   const sel = $("#ctrlSel"), name = sel.value, label = sel.selectedOptions[0]?.textContent || name;
   const r = await api("/api/controller", { name });
-  toast(r && r.ok ? `Né vật cản: ${label}` : (r && r.msg) || "Studio đang chạy bản cũ: tắt Studio rồi mở lại", !(r && r.ok));
+  toast(r && r.ok ? `Tránh vật cản: ${label}` : (r && r.msg) || "Studio đang chạy bản cũ: khởi động lại Studio", !(r && r.ok));
   sel.blur();
 });
 const lvOpts = Object.keys(SPEEDS).map((lv) => `<option value="${lv}">${speedLabel(lv)}</option>`).join("");
@@ -1030,8 +1030,8 @@ function speedInfo(lv, warn) {
 }
 async function setSpeed(lv) {
   const r = await api("/api/speed", { level: lv });
-  toast(r && r.ok ? r.msg : (r && r.msg) || "Studio đang chạy bản cũ: tắt Studio rồi mở lại", !(r && r.ok) || !!(r && r.need_restart));
-  speedInfo(lv, r && r.need_restart ? (S.mode === "dog" ? "khởi động lại trên chó để dùng nấc này" : "bật lại Mô phỏng để thân Gazebo đi nhanh được") : "");
+  toast(r && r.ok ? r.msg : (r && r.msg) || "Studio đang chạy bản cũ: khởi động lại Studio", !(r && r.ok) || !!(r && r.need_restart));
+  speedInfo(lv, r && r.need_restart ? (S.mode === "dog" ? "khởi động lại trên robot để dùng mức này" : "khởi động lại mô phỏng để mô hình Gazebo đạt vận tốc của mức này") : "");
   $("#speedSel").value = String(lv);
 }
 $("#speedSel").addEventListener("change", () => { setSpeed(+$("#speedSel").value); $("#speedSel").blur(); });
@@ -1049,25 +1049,25 @@ async function estop() {
   $("#estop").classList.add("hit"); setTimeout(() => $("#estop").classList.remove("hit"), 300);
   try {
     const r = await api("/api/estop", {});
-    if (r && r.dog) toast(r.dog.agent ? "Đã dừng: lệnh tới agent trên chó + estop.sh qua SSH" : "Agent không trả lời: đã gửi estop.sh qua SSH. DÙNG REMOTE L2+B nếu chó còn chạy", !r.dog.agent);
+    if (r && r.dog) toast(r.dog.agent ? "Đã dừng: lệnh tới agent trên robot + estop.sh qua SSH" : "Agent không trả lời: đã gửi estop.sh qua SSH. DÙNG REMOTE L2+B nếu robot còn chạy", !r.dog.agent);
     else toast(r && r.ok ? "Đã dừng khẩn cấp mọi robot" : "Trợ lý chưa kết nối", !(r && r.ok));
   } catch (e) { toast("E-STOP lỗi kết nối! Dùng remote L2+B", true); }
 }
 $("#mic").addEventListener("click", async () => {
   const on = !$("#mic").classList.contains("on");
   $("#mic").classList.toggle("on", on);
-  await api("/api/voice", { on }); toast(on ? "Mic đang nghe: cứ nói" : "Đã tắt mic");
+  await api("/api/voice", { on }); toast(on ? "Micro đang thu âm: có thể phát câu lệnh" : "Đã tắt mic");
 });
 $("#tts").addEventListener("change", () => api("/api/tts", { on: $("#tts").checked }));
 $("#wake").addEventListener("input", () => ($("#wake").dataset.dirty = "1"));
 $("#wake").addEventListener("change", async () => {
   delete $("#wake").dataset.dirty;
-  await api("/api/wake", { wake: $("#wake").value }); toast($("#wake").value.trim() ? `Chỉ nghe câu có “${$("#wake").value.trim()}”` : "Đã tắt từ gọi");
+  await api("/api/wake", { wake: $("#wake").value }); toast($("#wake").value.trim() ? `Chỉ xử lý câu lệnh có “${$("#wake").value.trim()}”` : "Đã tắt từ đánh thức");
 });
 
 $("#simBtn").addEventListener("click", async () => {
   if (S.st && (S.st.procs.sim.running || S.st.procs.sim.external)) {
-    if (!(await modal({ title: "Tắt mô phỏng?", kind: "danger", html: "<p>Robot sẽ dừng. Trợ lý được nạp lại để lần bật sau nhận đúng số robot và nấc tốc độ.</p>", ok: "Tắt", okClass: "danger" }))) return;
+    if (!(await modal({ title: "Tắt mô phỏng?", kind: "danger", html: "<p>Robot sẽ dừng hoạt động. Trợ lý được nạp lại để lần bật sau nhận đúng số robot và mức tốc độ.</p>", ok: "Tắt", okClass: "danger" }))) return;
     const s = await api("/api/sim/stop", {});
     if (s && s.reload) toast("Đã tắt mô phỏng. Trợ lý đang nạp lại.");
     return;
@@ -1075,7 +1075,7 @@ $("#simBtn").addEventListener("click", async () => {
   const r = await api("/api/sim/start", { robots: +$("#simRobots").value, gui: $("#simGui").checked, world: $("#simWorld").value });
   if (r && r.msg) toast(r.msg, !r.ok);
   if (r && r.ok) {      // tu noi tro ly voi robot MOI khi sim da dung day
-    toast(`Đang bật ${$("#simRobots").value} con, nấc ${$("#speedSel").value}… trợ lý tự kết nối sau khoảng 30 giây`);
+    toast(`Đang bật ${$("#simRobots").value} robot, mức ${$("#speedSel").value}… trợ lý sẽ tự kết nối sau khoảng 30 giây`);
     setTimeout(() => {
       if (!(S.st && S.st.assistant && S.st.assistant.ready))
         api("/api/assistant/connect", { tts: $("#tts").checked, wake: $("#wake").value }).catch(() => {});
@@ -1121,9 +1121,9 @@ $$("#modeSeg button").forEach((b) => b.addEventListener("click", async () => {
   const m = b.dataset.m;
   if (!S.mode || m === S.mode) return;
   const toDog = m === "dog";
-  const ok = await modal({ title: toDog ? "Chuyển sang Chó thật?" : "Chuyển sang Mô phỏng?",
-    html: toDog ? "<p>Backend nạp lại (khoảng 3 giây). Mô phỏng đang chạy (nếu có) vẫn giữ nguyên nhưng trợ lý sẽ điều khiển chó thật qua agent trên chó.</p>"
-                : "<p>Backend nạp lại (khoảng 3 giây). Phần mềm đang chạy trên chó <b>vẫn chạy</b>: tắt nó ở bước 2 trước nếu không dùng nữa.</p>", ok: "Chuyển" });
+  const ok = await modal({ title: toDog ? "Chuyển sang chế độ robot thực?" : "Chuyển sang Mô phỏng?",
+    html: toDog ? "<p>Backend nạp lại (khoảng 3 giây). Mô phỏng đang chạy (nếu có) vẫn giữ nguyên nhưng trợ lý sẽ điều khiển robot thực qua agent trên robot.</p>"
+                : "<p>Backend nạp lại (khoảng 3 giây). Phần mềm đang chạy trên robot <b>vẫn chạy</b>: tắt nó ở bước 2 trước nếu không dùng nữa.</p>", ok: "Chuyển" });
   if (!ok) return;
   const r = await api("/api/mode", { mode: m });
   if (r.ok) { toast("Đang chuyển chế độ…"); setTimeout(() => location.reload(), 3500); } else toast(r.msg, true);
@@ -1208,7 +1208,7 @@ setInterval(() => { $("#clock").textContent = new Date().toLocaleTimeString("vi-
     $("#llmModel").innerHTML = info.models.map((m) => `<option value="${esc(m.path)}">${esc(m.name.replace(/-q4_k_m\.gguf$|\.gguf$/, ""))}</option>`).join("")
       || '<option value="">(không có .gguf)</option>';
     applyMode(info.mode);
-  } catch (e) { toast("Không nối được backend", true); applyMode("sim"); }
+  } catch (e) { toast("Không kết kết nối được backend", true); applyMode("sim"); }
   connectWS();
   S.dirty = true;
   requestAnimationFrame(tick);

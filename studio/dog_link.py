@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """dog_link.py - phan LAPTOP cua che do "Cho that" trong GoVoice Studio.
 
-Kien truc (xem studio/HUONG_DAN_CHO_THAT.md, research/REPORT_STUDIO.md):
+Kien truc (xem studio/HUONG_DAN_ROBOT_THUC.md, research/REPORT_STUDIO.md):
   laptop (Studio)  = giao dien + hieu lenh (Combo/Reflex/LLM, SafetyGuard, hang doi viec)
   cho (Orin)       = start_stack.sh (bridge kep toc do) + deploy/dog_agent.py (nhan thuc + bo dieu khien C1)
   noi voi nhau     = SSH (bat/tat/E-STOP, chi doc thong tin) + HTTP/JSON toi agent (cong 8790, token)
@@ -413,7 +413,7 @@ class DogLink:
                     self.state, self.state_t, self.err, self.fails = st, _now(), "", 0
                     if st.get("boot") != self.boot:
                         if self.boot is not None:
-                            self.say("Agent trên chó vừa khởi động lại: gốc toạ độ = chỗ chó đứng lúc đó")
+                            self.say("Agent trên robot vừa khởi động lại: gốc toạ độ là vị trí của robot tại thời điểm đó")
                         self.boot = st.get("boot")
                         self.map_ver = None
                     if st.get("map_ver") != self.map_ver or _now() - self.map_t > 1.0:
@@ -454,11 +454,11 @@ class DogLink:
         status = (st or {}).get("status") or {}
         why = []
         if st is None:
-            why.append("mất liên kết với agent trên chó (%.0f s)" % age if age is not None and self.token
-                       else "chưa có liên kết tới agent trên chó")
+            why.append("mất liên kết với agent trên robot (%.0f s)" % age if age is not None and self.token
+                       else "chưa có liên kết tới agent trên robot")
         else:
             if not st.get("motion"):
-                why.append("chó đang ở chế độ chỉ đọc")
+                why.append("robot đang ở chế độ chỉ đọc")
             if not odom_ok:
                 why.append("odom cũ")
             if status.get("blocked"):
@@ -494,7 +494,7 @@ class DogLink:
             except Exception as e:                            # noqa: BLE001
                 self.log("LOI: %r" % e)
             self.job.update(running=False, code=code)
-            self.say("%s: %s" % (name, "xong" if code == 0 else "lỗi (mã %s) — xem nhật ký chó" % code))
+            self.say("%s: %s" % (name, "hoàn tất" if code == 0 else "lỗi (mã %s) — xem nhật ký robot" % code))
         threading.Thread(target=run, daemon=True).start()
         return True, name
 
@@ -551,7 +551,7 @@ class DogLink:
         script = START % {"dir": self.cfg["dir"], "token": tok, "agent_args": args,
                           "stack_env": ("LEVEL=%d" % level) if motion else "READONLY=1",
                           "label": ("chuyen dong, nac %d" % level) if motion else "chi doc"}
-        name = ("Khởi động chuyển động (nấc %d)" % level) if motion else "Khởi động chỉ đọc"
+        name = ("Khởi động chuyển động (mức %d)" % level) if motion else "Khởi động chỉ đọc"
         self.boot = None
         return self._run_job(name, lambda: self.sh.ssh_stream(script, self.log, timeout=150.0))
 
@@ -564,7 +564,7 @@ class DogLink:
             code = self.sh.ssh_stream(STOP % {"dir": self.cfg["dir"]}, self.log, timeout=40.0)
             self.state = None
             return code
-        return self._run_job("Tắt trên chó", fn)
+        return self._run_job("Dừng phần mềm trên robot", fn)
 
     def deploy(self):
         """make_bundle.sh (kiem sha dong bang) -> scp -> giai nen vao ~/<dir>. Khong chay gi khac tren cho."""
@@ -589,7 +589,7 @@ class DogLink:
                 return code
             return self.sh.ssh_stream("set -e; mkdir -p ~/%s && tar xzf ~/%s -C ~/%s && echo 'XONG: da giai nen'\n"
                                       % (c["dir"], os.path.basename(tar), c["dir"]), self.log, timeout=60.0)
-        return self._run_job("Chép phần mềm lên chó", fn)
+        return self._run_job("Triển khai phần mềm lên robot", fn)
 
     def estop(self):
         """E-STOP: (1) HTTP /estop toi agent (huy + lenh 0) NGAY; (2) song song qua SSH: USR1 agent + deploy/estop.sh."""
@@ -599,7 +599,7 @@ class DogLink:
             code, txt = self.sh.ssh(ESTOP % {"dir": self.cfg["dir"]}, timeout=15.0)
             for ln in txt.splitlines():
                 self.log("[estop] " + ln)
-            self.say("E-STOP qua SSH: " + ("xong" if code == 0 else "lỗi (mã %s) — dùng remote L2+B" % code))
+            self.say("E-STOP qua SSH: " + ("hoàn tất" if code == 0 else "lỗi (mã %s) — dùng remote L2+B" % code))
         threading.Thread(target=ssh, daemon=True).start()        # SSH truoc: khong doi HTTP (lien ket co the dut)
         try:
             out["agent"] = bool(self.http("POST", "/estop", {}, timeout=0.8).get("ok"))
@@ -772,9 +772,9 @@ class DogProxyTools:
         try:
             r = self.link.http("POST", "/exec", act, timeout=2.0)
         except Exception as e:                                # noqa: BLE001
-            return "[%s] không gửi được tới chó: %r" % (self.label, e)
+            return "[%s] không gửi được tới robot: %r" % (self.label, e)
         if not r.get("ok"):
-            return "[%s] chó từ chối: %s" % (self.label, r.get("msg", ""))
+            return "[%s] robot từ chối: %s" % (self.label, r.get("msg", ""))
         jid = r["id"]
         miss = 0
         while True:
@@ -789,7 +789,7 @@ class DogProxyTools:
             except Exception:                                 # noqa: BLE001
                 miss += 1
                 if miss * 0.25 > 4.0:                         # agent tu dung sau 3 s mat lien lac
-                    return "[%s] mất liên kết với chó: agent tự dừng" % self.label
+                    return "[%s] mất liên kết với robot: agent tự dừng" % self.label
 
     def _go_to(self, location):
         from reflex_matcher import norm

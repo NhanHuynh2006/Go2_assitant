@@ -33,6 +33,7 @@ import time
 import yaml
 
 from reflex_matcher import ReflexMatcher, norm
+from formal_vi import formalize
 from combo_matcher import ComboMatcher, DEFAULT_LOCATIONS
 from robot_tools import RobotTools
 from llm_planner import LLMPlanner
@@ -106,6 +107,7 @@ class GoVoiceRT:
         print(f"[robot] che do: {'THAT (--real)' if not dry else 'GIA (dry-run)'}")
 
     def _speak_async(self, say):
+        say = formalize(say)                                 # 30/11: van viet (formal_vi.py)
         if not say or getattr(self, "tts_muted", False):    # Studio: tat loa
             return
 
@@ -146,7 +148,7 @@ class GoVoiceRT:
         else:
             tag = f"Reflex:{r.get('intent')}"
 
-        say = r.get("say", "")
+        say = formalize(r.get("say", ""))                    # 30/11: van viet (formal_vi.py), ca cau LLM
         actions = r.get("actions", []) or []
         # 2b) KIEM CHUNG symbolic: bo action LLM "bia" (chi loc nhanh LLM)
         if from_llm and actions:
@@ -154,7 +156,7 @@ class GoVoiceRT:
             actions, dropped = verify_plan(text, actions)
             for d in dropped:
                 print(f"   \U0001F9F9 verifier b\u1ecf: {d}")
-        print(f"\U0001F436 G\u00f4: {say}   [{tag}]")
+        print(f"\U0001F916 Robot: {say}   [{tag}]")
 
         # 3) NOI song song + DAY hanh dong vao hang doi async (khong chan)
         self._speak_async(say)

@@ -137,7 +137,7 @@ bash ~/jetson-containers/install.sh
 jetson-containers run $(autotag faster-whisper)
 ```
 Dùng cách 1 thì sửa GoVoice gọi STT qua HTTP `localhost:8000/v1/audio/transcriptions`
-thay vì faster-whisper nội bộ (báo mình nếu chọn đường này, mình viết adapter ~30 dòng).
+thay vì faster-whisper nội bộ (nếu chọn hướng này, cần viết thêm một adapter khoảng 30 dòng).
 
 ---
 

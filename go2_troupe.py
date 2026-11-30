@@ -6,7 +6,7 @@ go2_troupe.py — ĐOÀN MÚA: cho NHIỀU con Go2 nhảy CÙNG MỘT BÀI, KH�
 Bài toán: 2 con chó, 2 Jetson riêng, mỗi con một mạng LAN 192.168.123.x RIÊNG
 (bridge chung là ĐỤNG IP: cả hai main board đều .161, cả hai Jetson đều .18).
 Cắm USB WiFi cho mỗi Jetson -> cả hai có thêm 1 địa chỉ trên CÙNG một wifi ->
-nói chuyện được với nhau. Xem HAI_CON_CHO.md.
+nói chuyện được với nhau. Xem HAI_ROBOT.md.
 
     ROUTER WIFI 5GHz
       │        │              │

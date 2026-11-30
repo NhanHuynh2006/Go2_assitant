@@ -1,6 +1,6 @@
 # RESEARCH_NOTES — từ GoVoice tới một bài báo
 
-Ghi chú để viết bài báo: những bài liên quan đã đọc, đóng góp nào là của mình, thí nghiệm nào
+Ghi chú để viết bài báo: những bài liên quan đã đọc, đóng góp nào thuộc về nghiên cứu này, thí nghiệm nào
 đã có số, và việc gì nên làm tiếp. Số liệu ở mục 4 đến từ `eval_sim.py` (chạy lại được) và từ
 `finetune/eval_e2e.py` (đã có từ trước).
 
@@ -10,7 +10,7 @@ Ghi chú để viết bài báo: những bài liên quan đã đọc, đóng gó
 hoàn toàn trên robot, có kiểm chứng an toàn từ câu nói tới chân robot.*
 
 So với ROSA và khoá học "điều khiển robot bằng LLM + ROS 2 + Gazebo" (Claude trên cloud, gõ
-chữ, một robot bánh xe), hệ của mình khác ở năm điểm. Mỗi điểm là một đóng góp có số đo:
+chữ, một robot bánh xe), hệ thống của nghiên cứu này khác ở năm điểm. Mỗi điểm là một đóng góp có số đo:
 
 | # | Đóng góp | Bằng chứng |
 |---|---|---|
@@ -27,10 +27,10 @@ chữ, một robot bánh xe), hệ của mình khác ở năm điểm. Mỗi đi
 ◯ = venue ghi theo trí nhớ, **kiểm DOI trước khi đưa vào bài**.
 
 ### 2.1 LLM / VLM điều khiển robot (CoRL, ICRA, RSS)
-| Bài | Venue | Liên quan tới mình |
+| Bài | Venue | Liên quan tới nghiên cứu này |
 |---|---|---|
 | SayCan, *Do As I Can, Not As I Say* (Ahn et al.) | ✔ CoRL 2022, PMLR 205 | LLM chọn kỹ năng có sẵn. GoVoice cũng chỉ cho LLM chọn trong `move/action/stop/go_to` |
-| Code as Policies (Liang et al.) | ✔ ICRA 2023, tr. 9493–9500 | LLM sinh code điều khiển. Mình chọn ngược lại: JSON bị grammar ép, vì cần an toàn |
+| Code as Policies (Liang et al.) | ✔ ICRA 2023, tr. 9493–9500 | LLM sinh code điều khiển. Nghiên cứu này chọn hướng ngược lại: JSON bị grammar ép, vì cần an toàn |
 | SayPlan (Rana et al.) | ✔ CoRL 2023 (oral) | Plan trên scene graph 3D và lập lại plan. Gợi ý cho N7 |
 | VLMaps (Huang, Mees, Zeng, Burgard) | ✔ ICRA 2023 | Đích theo quan hệ không gian. **`spatial.py` làm phiên bản tất định của ý này** |
 | LM-Nav (Shah et al.) | ◯ CoRL 2022 | Đi tới mốc, không có quan hệ không gian |
@@ -47,7 +47,7 @@ chữ, một robot bánh xe), hệ của mình khác ở năm điểm. Mỗi đi
 | RoCo (Mandi, Jain, Song) | ✔ ICRA 2024, tr. 286–299 | Các robot "đối thoại" với nhau; benchmark RoCoBench |
 | *Scalable Multi-Robot Collaboration with LLMs: Centralized or Decentralized?* (Chen et al.) | ✔ ICRA 2024 | Kiểu lai thắng. GoVoice là **tập trung, không cần LLM** cho phần gọi tên robot |
 | SMART-LLM (Kannan et al.) | ◐ arXiv 2309.10062 (đã nộp IROS 2024) | Chia và phân việc. Hướng N4 |
-| LiP-LLM, COHERENT | ◐ arXiv 2410.21040, 2409.15146 | Phê phán việc thiếu so sánh và đánh giá. Mình có `eval_sim.py` |
+| LiP-LLM, COHERENT | ◐ arXiv 2410.21040, 2409.15146 | Phê phán việc thiếu so sánh và đánh giá. Nghiên cứu này có `eval_sim.py` |
 
 ### 2.3 An toàn và bảo mật khi robot dùng LLM
 | Bài | Venue | Ghi chú |
@@ -142,7 +142,7 @@ Số trong ngoặc ở tiêu đề cột là số lượt thử mỗi cấu hìn
 | open_loop (vận tốc × thời gian, như robot thật) | — | **14 %** (0.21 m / **59°**) | — | — | — |
 
 Những điều bảng cho thấy (dùng cho phần Discussion):
-1. **Né vật cản là bắt buộc.** Không né thì 62 % lần đi tới chỗ là đâm vào đồ, và 92 %
+1. **Tránh vật cản là bắt buộc.** Không né thì 62 % lần đi tới chỗ là đâm vào đồ, và 92 %
    lần có người thì đâm người. `full` chỉ có **1 va chạm trong 72 lượt**.
 2. **D435i bù vùng mù của LiDAR.** Chỉ LiDAR thì đâm bậc thấp 12 cm 2/3 lần. Có D435i thì
    0/3 lần.
@@ -257,7 +257,7 @@ Nhận xét:
 | Lập đường | Rút gọn line-of-sight, làm mượt Chaikin | Theta\*-like | `nav_local.shortcut`, `smooth` |
 | Lập đường | **Né vòng rồi quay về đường cũ** (phạt độ lệch khỏi đường thẳng) | — | `nav_local.line_cost`, `robot_ros._detour` |
 | Điều khiển | Pure pursuit, giảm tốc theo khoảng trống, giữ hướng khi đi thẳng | Coulter (CMU TR 1992) | `robot_ros._navigate` |
-| Điều khiển | Đi vòng kín theo odom, gộp các đoạn lệnh liền nhau | — | `robot_ros._translate`, `fleet.merge_moves` |
+| Điều khiển | Đi vòng kín theo odom, gộp các đoạn lệnh ngay nhau | — | `robot_ros._translate`, `fleet.merge_moves` |
 | Điều khiển | Phanh phản xạ, trí nhớ vùng mù, lùi khi kẹt, xoá bản đồ khi bế tắc (recovery) | Nav2 recoveries | `robot_ros` |
 | Điều khiển | Fail-safe: mất cảm biến thì dừng | — | `robot_ros.free_distance` |
 | Người / vật động | **Theo dõi cụm LiDAR**: gom cụm, ghép qua các khung, vận tốc EMA | — | `nav_local.BlobTracker` |
@@ -289,18 +289,18 @@ dùng khoảng 10 % của 1 nhân CPU; các phần nặng (LLM, TTS, STT C++, Ga
 trình riêng hoặc nhả GIL. Tách tiến trình sẽ mất bản đồ chung và luật nhường đường mà không
 nhanh hơn.
 
-## 7. Thuật toán đề xuất: PRISM (né vật cản cho chó 4 chân điều khiển bằng giọng nói)
+## 7. Thuật toán đề xuất: PRISM (tránh vật cản cho robot 4 chân điều khiển bằng giọng nói)
 
 Tổng quan tài liệu đầy đủ: `SOTA_REVIEW.md`.
 
-### 7.1 Khoảng trống nghiên cứu (mỗi ý đều có số đo của mình làm bằng chứng)
+### 7.1 Khoảng trống nghiên cứu (mỗi ý đều có số đo của nghiên cứu này làm bằng chứng)
 | # | Khoảng trống | Bằng chứng (bản đồ văn phòng 30 × 20 m, `results/office_20261121_150759`) | Tài liệu gần nhất và chỗ còn thiếu |
 |---|---|---|---|
 | G1 | Robot **không đi đúng vận tốc lệnh**: gait chỉ đạt khoảng 41 % và có trễ, nhưng MPPI, DWA và RL đều giả định robot làm đúng lệnh | Mục 4.1: chạy theo thời gian thì xoay sai 59°. Bộ ước lượng online đo được hệ số khác nhau theo trục vx, vy, wz | MPPI (Williams 2016), Nav2: mô hình cố định. ABS (RSS 2024) học cả tầng đi bộ nên không áp dụng được cho robot dùng bộ đi bộ gốc |
 | G2 | **Vùng mù** của bộ LiDAR + D435i trên Go2: LiDAR mù dưới khoảng 0.5 m, D435i chỉ nhìn phía trước | MPPI va pallet ở lối hẹp (hở −0.06 m) dù phanh an toàn kích hoạt 182 lần, vì đi ngang hoặc xoay vào vùng không nhìn thấy | Perception-aware MPC (Falanga et al., IROS 2018) giữ *mục tiêu* trong khung nhìn, không xét vùng mù sát thân khi né vật |
 | G3 | **Nhận ra người muộn và dự đoán quá tự tin** | Cả MPPI lẫn DWA va người ở 2/3 bài đông người (hở −0.02 đến −0.17 m). PPO trong môi trường 2D: 5.1 % va người so với 1.7 % va vật | DRL-VO (T-RO 2023) và SARL (ICRA 2019) giả định biết vị trí người. Schöller (RA-L 2020) chỉ ra vận tốc không đổi là đủ ở tầm 1–2 s, nhưng **bất định tăng theo thời gian** chưa được đưa vào cost của MPPI cho robot chân |
 | G4 | MPPI **rung lệnh và đi lòng vòng** | MPPI lắc hướng 28–43 lần mỗi bài, DWA 9–12. Quãng đường dài hơn 55 % ở bài khối so le | Nav2 dùng lọc Savitzky–Golay. SMPPI (Kim et al., ICRA 2022) làm mượt trong không gian đạo hàm |
-| G5 | RL phản xạ tốt với người nhưng **không có bảo đảm**. MPPI lập kế hoạch tốt nhưng **kẹt ở cực tiểu địa phương** | PPO đạt 93 % ở môi trường 2D. MPPI/DWA kẹt ở lối pallet | CoRL-MPPI (2025, nhiều robot) và RAY-TOLD (2026) trộn mẫu từ policy vào MPPI, **chưa có cho chó 4 chân + giọng nói + vùng mù** |
+| G5 | RL phản xạ tốt với người nhưng **không có bảo đảm**. MPPI lập kế hoạch tốt nhưng **kẹt ở cực tiểu địa phương** | PPO đạt 93 % ở môi trường 2D. MPPI/DWA kẹt ở lối pallet | CoRL-MPPI (2025, nhiều robot) và RAY-TOLD (2026) trộn mẫu từ policy vào MPPI, **chưa có cho robot 4 chân + giọng nói + vùng mù** |
 | G6 | **Lệnh giọng nói không chỉnh được cách né**: "đi chậm", "tránh xa người", "đi thẳng 3 m rồi về đường cũ" | Hệ thống cũ chỉ hiểu đích đến | Language to Rewards (Yu et al., CoRL 2023): LLM lớn viết hàm thưởng cho MPC của tay máy, chạy trên cloud. Chưa có cho điều hướng, tiếng Việt, mô hình nhỏ chạy trên robot |
 
 ### 7.2 PRISM (`nav_local.PRISM`)
@@ -350,10 +350,10 @@ Mỗi chu kỳ 0.1 s, PRISM chạy MPPI với 600 mẫu, cộng 6 thành phần.
 - **Lệnh giọng nói chỉnh cách né (G6):** so cùng một bài với và không có "tránh xa người": đo
   khoảng cách người nhỏ nhất và thời gian.
 
-### 7.4 Đối chứng với bộ né có sẵn của Unitree (chỉ làm được trên chó thật)
+### 7.4 Đối chứng với bộ né có sẵn của Unitree (chỉ làm được trên robot thực)
 - **Bộ né của Unitree** là dịch vụ `obstacles_avoid` chạy trong firmware của Go2. **Mã nguồn
   không công bố.** SDK chỉ có client: `unitree_sdk2py/go2/obstacles_avoid/` với các lệnh
-  `SwitchSet`, `UseRemoteCommandFromApi` và `Move(vx, vy, wz)`. Sách hướng dẫn chỉ nói chó né theo
+  `SwitchSet`, `UseRemoteCommandFromApi` và `Move(vx, vy, wz)`. Sách hướng dẫn chỉ nói robot né theo
   dữ liệu radar và **chỉ né phía trước**.
 - Vì không có mã nguồn nên **không mô phỏng được**. Phải so trên robot thật bằng `eval_real.py`
   và `course_real.yaml`:
@@ -445,10 +445,10 @@ vùng cấm 0.32 m của A\*.
 **RL (`results/RL_ANALYSIS.md`, 4096 tình huống ghép cặp, cảm biến thực tế):**
 - PPO 3 seed: 93.5–93.8 % (rất đều); TD3 3 seed: 91.6–92.3 %; SAC 3 seed: 91.2–92.1 %. PPO hơn TD3/SAC có ý nghĩa (McNemar p ≈ 0.001–0.003); TD3 ≈ SAC (p = 0.53). **Bảng so sánh thuật toán trong bài dùng đúng 3×3 lượt cùng ngân sách 20 phút này.**
 - Kiểm tra thêm (không có trong script): `td3_v2` (cũng 20 phút, train cảm biến *lý tưởng*) dưới cảm biến thực tế được **94.1 %** — hơn rõ cả 3 TD3 train-thực-tế (CI không chồng), ngang PPO (p = 0.60) và **lỗi khác kiểu PPO**: PPO ít va vật (1.3 %) nhiều va người (4.8 %), td3_v2 ngược lại (2.9 % / 2.9 %). Oracle ppo+td3_v2 = 96.2 % — cặp bù nhau tốt nhất; thêm SAC chỉ +0.6 (lợi giảm dần, tốn thêm tính toán trên Jetson).
-- Trung bình hành động PPO+TD3 (ensemble) = 93.6 % < PPO một mình -> **ghép phải ở mức lấy mẫu (PRISM), không phải trung bình hành động** — câu chuyện cho bài.
+- Trung bình hành động PPO+TD3 (ensemble) = 93.6 % < PPO đơn lẻ -> **ghép phải ở mức lấy mẫu (PRISM), không phải trung bình hành động** — câu chuyện cho bài.
 
 **Quyết định:**
-- Cài: ppo = `ppo_r_s0` (ngang ppo_v2 nhưng train với cảm biến thực tế -> lập luận chuyển sang chó thật tốt hơn), td3 = `td3_v2` (TD3 tốt nhất đo được; chọn trên bộ kiểm tra 2D tách biệt, đánh giá cuối ở Gazebo -> không phải chọn trên tập test; ghi rõ trong bài), sac = `sac_r_s0` (seed SAC tốt nhất, cho baseline `rl@sac` và thử 3 gợi ý). Critic: `ppo_r_s0` (V(s) cùng chuẩn hoá quan sát với gợi ý PPO đứng đầu).
+- Cài: ppo = `ppo_r_s0` (ngang ppo_v2 nhưng train với cảm biến thực tế -> lập luận chuyển sang robot thực tốt hơn), td3 = `td3_v2` (TD3 tốt nhất đo được; chọn trên bộ kiểm tra 2D tách biệt, đánh giá cuối ở Gazebo -> không phải chọn trên tập test; ghi rõ trong bài), sac = `sac_r_s0` (seed SAC tốt nhất, cho baseline `rl@sac` và thử 3 gợi ý). Critic: `ppo_r_s0` (V(s) cùng chuẩn hoá quan sát với gợi ý PPO đứng đầu).
 - Thử ở select (2 lần × 8 bài, 2 sim): `prism` (= ppo+td3), `prism@ppo`, `prism@ppo+td3+sac`, `prism@ppo+sac`, `prism~t0` (ngưỡng 'người nghi' cũ, xem dưới), `prism_noprior` (đối chứng gợi ý) và `mppi` (đối chứng cho bản sửa gần-đích).
 
 **Chẩn đoán bằng phát lại (không đoán):** thêm `GOVOICE_DEBUG_DIR` -> mỗi lần "kẹt" lưu đủ trạng thái (field, đường, người, gains, chính đối tượng `ctrl`) để gọi lại `ctrl.step` ngoại tuyến 20 bước vòng kín, tắt từng thành phần (`pipeline/replay_stuck.py`). Kết quả:
@@ -502,10 +502,10 @@ Bảng: `python3 pipeline/analyze_office.py`. prism@ppo+sac 28/40 (70 %, CI 55�
 - DEV: seed 0–149 (fastsim). TEST giữ kín: seed ≥ 100000 và các bản đồ Gazebo mới.
 
 ### 7.11 (23/11) Kết quả vòng agent (chưa xác nhận đủ lớn)
-- Mức trần (DEV 0-149 đông người, n=101): CHAMP mppi:ppl=32 63 % -> cảm nhận hoàn hảo 74 % -> biết trước 89 %; chó thật 69 -> 89 -> 97. Chế độ chó thật: cảm nhận là nút thắt.
+- Mức trần (DEV 0-149 đông người, n=101): CHAMP mppi:ppl=32 63 % -> cảm nhận hoàn hảo 74 % -> biết trước 89 %; robot thực 69 -> 89 -> 97. Chế độ robot thực: cảm nhận là nút thắt.
 - AUDIT: p2+turn 57 = mppi:ppl=32 57 (100 thế giới mới); họ MPPI ở Gazebo có người không phân biệt được (p=0.875); at_fault không tin được; BlobTracker đo sai vận tốc khi mất dấu.
 - SEV: bác bỏ. DYN: bản ghi thật không có lệnh; odom thiếu ~18 %. OSS: CN-CBF (2603.06921) đã làm người-rẽ trong HJ.
-- ALGO (104 thế giới mới, seed 150-299): mppi~t3~nl:ppl=100 74/80 %; p3+geo-haz 81/80 %; p3+geo+gcv 76/86 % (CHAMP/chó thật); McNemar p 0.23-0.31; gợi ý RL không hơn có ý nghĩa. Chờ xác nhận 500 thế giới.
+- ALGO (104 thế giới mới, seed 150-299): mppi~t3~nl:ppl=100 74/80 %; p3+geo-haz 81/80 %; p3+geo+gcv 76/86 % (CHAMP/robot thực); McNemar p 0.23-0.31; gợi ý RL không hơn có ý nghĩa. Chờ xác nhận 500 thế giới.
 
 ### 7.12 (23/11) Sửa mô hình động học CHAMP: cắt lệnh + trôi lùi (regime `champ2`)
 - Kiểm lại REPORT_ISAAC thì thấy mô hình `champ` ("vx bão hoà 0.29, lùi ×1.26, wz 0.85") **hiểu nhầm hai thứ đơn giản**:
@@ -532,7 +532,7 @@ Bảng: `python3 pipeline/analyze_office.py`. prism@ppo+sac 28/40 (70 %, CI 55�
 ### 7.15 (24/11 01:50) Kiểm chéo Isaac (pilot, 100 thế giới DEV 302–439, thân Isaac rough + nhiễu, 8 robot lockstep)
 - Tới đích không va (ngã = hỏng): isaac mppi 64, ppl32 72, dwa 63, baseline chỉnh 75, **C1 83**; cùng thế giới ở fastsim go2 74/79/64/87/93, champ 47/62/42/80/83, champ2 48/58/43/74/73.
 - Thứ hạng: Kendall τ isaac–go2 = isaac–champ = 1.00, isaac–champ2 = 0.80 → Isaac xác nhận thứ hạng fastsim. C1 vs baseline trên isaac +20/−12 (p 0.22, n=100 — chưa đủ lực; pilot).
-- **Cảnh báo an toàn:** ngã 13/500, trong đó 11/200 ở hai cấu hình `~t3~nl` (2/300 ở cấu hình khác). Nghi `~nl` thổi lệnh lên do vùng chết của policy Isaac → ISAAC đang điều tra (§11). Phải có kết luận trước khi đưa `~nl` lên chó thật.
+- **Cảnh báo an toàn:** ngã 13/500, trong đó 11/200 ở hai cấu hình `~t3~nl` (2/300 ở cấu hình khác). Nghi `~nl` thổi lệnh lên do vùng chết của policy Isaac → ISAAC đang điều tra (§11). Phải có kết luận trước khi đưa `~nl` lên robot thực.
 - Khung 2D bao gần hết va chân (7/25 lượt chạm chân không bị khung bắt).
 
 ### 7.16 (24/11 07:00) Vòng 2 ALGO (seed 1000–1499, 348 × 5 ô) — coordinator kiểm lại khớp
@@ -543,8 +543,8 @@ Bảng: `python3 pipeline/analyze_office.py`. prism@ppo+sac 28/40 (70 %, CI 55�
 
 ### 7.17 (24/11 07:15) Điều tra ngã Isaac (REPORT_ISAAC §11) — coordinator kiểm số khớp
 - Ngã KHÔNG do `~nl` (bỏ nl: 4–5/100, như có nl), không do tia nghiêng, không do lệnh giật (dwa giật nhất mà gần như không ngã). RespModel học gain ≈ 1 trên Isaac.
-- Nguyên nhân có bằng chứng: thời gian ở chế độ chậm/lùi/xoay (policy rough Isaac yếu ở đó; bản đồ ngã lệnh cố định ~1.4e-3/s). Không nói gì về chó thật (SportClient khác).
-- Tag opt-in `~cs` (giới hạn wz khi đi ngang/lùi, giới hạn tốc độ đổi vy/wz): Isaac ngã 0/200 vs 6/200 (p 0.015); giá ở fastsim go2 −5…−8 điểm (n.s.). → lớp an toàn khi triển khai, KHÔNG thuộc thuật toán chính. Trên chó thật phải thử riêng lùi + xoay chậm, người cầm remote.
+- Nguyên nhân có bằng chứng: thời gian ở chế độ chậm/lùi/xoay (policy rough Isaac yếu ở đó; bản đồ ngã lệnh cố định ~1.4e-3/s). Không nói gì về robot thực (SportClient khác).
+- Tag opt-in `~cs` (giới hạn wz khi đi ngang/lùi, giới hạn tốc độ đổi vy/wz): Isaac ngã 0/200 vs 6/200 (p 0.015); giá ở fastsim go2 −5…−8 điểm (n.s.). → lớp an toàn khi triển khai, KHÔNG thuộc thuật toán chính. Trên robot thực phải thử riêng lùi + xoay chậm, người cầm remote.
 - Pilot §10 không phát lại được từng lượt (server bước trước khi đủ client) → đã sửa v3; tỉ lệ §10 vẫn dùng được, từng lượt thì không.
 - Tôi rút lại lập luận "bỏ ~nl vì an toàn" đã gửi ALGO lúc 07:00.
 
@@ -560,7 +560,7 @@ Bảng: `python3 pipeline/analyze_office.py`. prism@ppo+sac 28/40 (70 %, CI 55�
 - Bước tiếp: kiểm khói Gazebo (agent GAZEBO) → TEST fastsim (1000 thế giới, chạy từ bản chụp chỉ-đọc) → TEST Gazebo (680 cặp) → Isaac (tuỳ chọn).
 
 ### 7.20 (24/11 14:40) Kiểm khói Gazebo + S4
-- S1/S2/S3/S5/S6 đạt (C1 step p95 15 ms, RTF ≥ 0.999). S4 trượt: "người ma" ở bài tĩnh do thân CHAMP lắc (nghiêng p95 8°; chó thật đo 0.5°) làm LiDAR 16 tia cắt vật ở độ cao khác → tâm cụm nhảy. Không phải lệch thời gian. Ảnh hưởng cả C1 lẫn B1. → chạy Gazebo TEST như đăng ký (Lệch #1 trong PREREG_TEST §9), ghi hạn chế. Gợi ý bài sau: bộ lọc vật tĩnh của tracker bền với nghiêng thân.
+- S1/S2/S3/S5/S6 đạt (C1 step p95 15 ms, RTF ≥ 0.999). S4 trượt: "người ma" ở bài tĩnh do thân CHAMP lắc (nghiêng p95 8°; robot thực đo 0.5°) làm LiDAR 16 tia cắt vật ở độ cao khác → tâm cụm nhảy. Không phải lệch thời gian. Ảnh hưởng cả C1 lẫn B1. → chạy Gazebo TEST như đăng ký (Lệch #1 trong PREREG_TEST §9), ghi hạn chế. Gợi ý bài sau: bộ lọc vật tĩnh của tracker bền với nghiêng thân.
 
 ### 7.21 (24/11 19:05) TEST fastsim (họ chính, đăng ký trước; 1000 thế giới × 5 ô; 0 EXC; bản chụp sha khớp)
 - Gộp: C1 85.3 · DRA* 82.6 · PGIF* 80.3 · dwa 79.1 · B1 78.3 · log_mppi 77.9 · B0 68.9.
@@ -574,5 +574,5 @@ Bảng: `python3 pipeline/analyze_office.py`. prism@ppo+sac 28/40 (70 %, CI 55�
 
 ### 7.23 (24/11) Đính chính + gói bài báo
 - **Đính chính 7.12:** chênh Spearman champ − champ2 là ước lượng điểm **+0.31** (0.90 − 0.59), KTC bootstrap theo bài [−0.13; +0.42]; con số "0.14" tôi ghi trước là trung vị bootstrap, không phải ước lượng điểm. Kết luận không đổi (không có ý nghĩa).
-- results/paper_package/ (agent PAPER): make_all.py tái lập 97 điểm số = 0 lệch; T1–T10, F1–F5, DRAFT_results/limitations, NOVELTY, REPRODUCE; T11 (Gazebo) và T12 (chó thật) để trống.
+- results/paper_package/ (agent PAPER): make_all.py tái lập 97 điểm số = 0 lệch; T1–T10, F1–F5, DRAFT_results/limitations, NOVELTY, REPRODUCE; T11 (Gazebo) và T12 (robot thực) để trống.
 - Thăm dò (không đăng ký trước): Isaac v3 tất định, 100 thế giới DEV: C1 87 vs B1 73 (+20/−6, p 0.009).

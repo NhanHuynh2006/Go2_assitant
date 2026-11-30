@@ -42,7 +42,7 @@ Nghẽn ở vòng Python (~23 ms/bước 20 ms), không phải VRAM: muốn nhan
 ~1134 đoạn). CI95 bootstrap theo đoạn (không gom theo robot nên hơi hẹp). Bảng đủ: isaac_val/tables_steps.md, tables_random.md; số: isaac_val/sysid_isaac.npz.
 CHAMP: results/sysid.npz tính bằng CÙNG mã (150 đoạn). DYN: dyn/go2_params.yaml.
 
-| gain | Isaac flat | Isaac rough | CHAMP | DYN (chó thật) |
+| gain | Isaac flat | Isaac rough | CHAMP | DYN (robot thực) |
 |---|---|---|---|---|
 | vx .05–.2 | 0.38 [.31,.44] | 0.58 [.50,.66] | 0.61 [.41,.76] | 0.95 (.75–1.20, gián tiếp) |
 | vx .2–.4 | 0.76 [.72,.79] | 0.83 [.78,.87] | 0.80 [.76,.85] | nt |
@@ -68,7 +68,7 @@ CHAMP: results/sysid.npz tính bằng CÙNG mã (150 đoạn). DYN: dyn/go2_para
 - **Vùng chết:** cả hai policy gần như đứng yên khi |vx| ≲ 0.2, |vy| ≲ 0.15–0.3 (không đối xứng trái/phải), flat KHÔNG quay tại chỗ (|wz| tới 1.0). Đây
   là tính chất policy của Isaac Lab (thưởng feet_air_time chỉ bật khi lệnh > 0.1 — **suy đoán** về nguyên nhân), KHÔNG phải bằng chứng về Go2 thật.
 - Ở lệnh nhỏ, tau trong bảng (≈0.02–0.05) là thân nghiêng rồi dừng, không phải bước đi: bỏ qua. tau wz tại chỗ không có nghĩa vì lý do này.
-- Trễ ≈ 0 vì policy thấy trạng thái hoàn hảo, không DDS: cận dưới. Lắc Isaac nhỏ hơn chó thật (~3–5 lần ở x) và CHAMP (10 lần) -> không dùng để hiệu chỉnh lắc.
+- Trễ ≈ 0 vì policy thấy trạng thái hoàn hảo, không DDS: cận dưới. Lắc Isaac nhỏ hơn robot thực (~3–5 lần ở x) và CHAMP (10 lần) -> không dùng để hiệu chỉnh lắc.
 - Ngã: flat 0/744 đoạn; rough 8/744 (1.1 %; 3 ở quay tại chỗ, 5 ở |vx| ≤ 0.2) + 1 lần trong 32 phút random.
 
 Sai số dự đoán vòng hở (tb m sau 2 s; 400 cửa sổ, không CI): Isaac flat: lý tưởng .111, champ .140, go2 .123; rough: .116/.153/.109; CHAMP: .176/.097/.159
@@ -84,8 +84,8 @@ mô hình của CHAMP, không phải của thân Go2. Bảng đủ: isaac_val/ta
 khi kiểm chéo nên bật `--noise`. Bảng: isaac_val/tables_steps.md (mục *_noise_steps).
 
 ## 5. Ý nghĩa cho chương trình
-1. Isaac xác nhận độc lập là **bão hoà 0.29 m/s là của CHAMP**, không phải của thân Go2 (hai policy khác đi tới 1.0 m/s, gain ~1). Không xác nhận gain chó thật.
-2. Đừng đưa vùng chết Isaac vào regime go2 như số đo; dùng làm **regime nhiễu thứ ba** ("deadband") nếu muốn thử độ bền: deadband vx ~0.2, gain ~1 sau đó. Cần chó thật đo lệnh 0.05–0.3 (dyn/HUONG_DAN_DO.md) — điều bộ điều khiển dùng thường xuyên khi nhường/áp sát.
+1. Isaac xác nhận độc lập là **bão hoà 0.29 m/s là của CHAMP**, không phải của thân Go2 (hai policy khác đi tới 1.0 m/s, gain ~1). Không xác nhận gain robot thực.
+2. Đừng đưa vùng chết Isaac vào regime go2 như số đo; dùng làm **regime nhiễu thứ ba** ("deadband") nếu muốn thử độ bền: deadband vx ~0.2, gain ~1 sau đó. Cần robot thực đo lệnh 0.05–0.3 (dyn/HUONG_DAN_DO.md) — điều bộ điều khiển dùng thường xuyên khi nhường/áp sát.
 3. Dùng policy **rough**, không dùng flat (flat không quay tại chỗ -> bộ điều khiển sẽ kẹt vì lý do giả tạo). Rough vẫn kém ở vy/wz nhỏ nên mọi số thành công trên Isaac phải đọc cùng bảng trên.
 
 ## 6. Thiết kế cắm bộ điều khiển (đã viết, chạy thử chức năng 3 seed)
@@ -191,7 +191,7 @@ Trên Isaac không cấu hình nào khác baseline có ý nghĩa sau Holm (dwa �
 
 **Kết luận pilot (n = 100, một trial, một mô hình người):** Isaac xác nhận **thứ hạng** của fastsim và cho ứng viên cùng chiều dương với baseline chỉnh như go2
 (+8 điểm, không có ý nghĩa). Không xác nhận được lợi thế có ý nghĩa ở bất kỳ thân nào. Rủi ro mới cho triển khai: **ngã ở cấu hình `~t3`** dưới policy học
-(là policy Isaac, không phải SportClient: chỉ là cảnh báo, không phải bằng chứng về chó thật).
+(là policy Isaac, không phải SportClient: chỉ là cảnh báo, không phải bằng chứng về robot thực).
 
 **Đề xuất tiếp:** (1) ghi lệnh 2 s trước khi ngã và chạy lại 13 lượt ngã (cùng N/chia, tất định) để biết nguyên nhân; (2) `--notilt` trên cùng 100 thế giới
 cho baseline + ứng viên, để tách ảnh hưởng của tia nghiêng; (3) nếu ALGO chốt ứng viên khác thì thêm đúng cấu hình đó, cùng thế giới, N = 8 (~25 phút/cấu hình
@@ -238,7 +238,7 @@ chênh 10 điểm của baseline giữa các dòng là tác dụng của tia.
 - Bản đồ ngã khi giữ lệnh (`sysid_isaac.py --test combo`, PhysX CPU, 60 tổ hợp × 8 lần × 4 s): chỉ 1 lần ngã khi đang giữ lệnh (vx −0.2, wz +1.0: 1/8), 4 lần khi
   vừa thả lệnh về 0. Nguy cơ ~1.4e-3/s, ngang mức của `~t3` trong điều hướng (11 ngã / 200 × 51 s ≈ 1.1e-3/s), cao hơn mppi/ppl/dwa (2 / 300 × 39 s ≈ 1.7e-4/s).
   => **Kết luận (có bằng chứng, chưa chắc chắn):** ngã là điểm yếu của policy rough Isaac ở lệnh chậm/lùi/xoay, và `~t3` gặp loại lệnh này nhiều hơn.
-  KHÔNG có bằng chứng gì về chó thật (SportClient là bộ điều khiển khác).
+  KHÔNG có bằng chứng gì về robot thực (SportClient là bộ điều khiển khác).
 
 ### 11.5 Đề xuất sửa: tag opt-in `~cs` (bộ nắn lệnh), KHÔNG phải `~nlc` vì `~nl` không phải nguyên nhân
 `isaac_val/cmd_shaper.py` (`CmdShaper`): (1) khi |vy| > 0.15 hoặc vx < −0.05 thì |wz| ≤ 0.6; (2) |Δvy| ≤ 1.5/s, |Δwz| ≤ 2.5/s; lệnh dừng (0, 0, 0) đi qua
@@ -249,7 +249,7 @@ nguyên vẹn (phanh không bị chậm). Trong thí nghiệm này nó tác đ�
   `if "~cs" in self.controller: u = self._shaper(u, now)` với `self._shaper = CmdShaper()` tạo lúc `_make_ctrl`, và thêm `"cs"` vào danh sách tag hợp lệ (dòng ~1024).
   Tôi KHÔNG sửa nav_local/robot_ros; trong isaac_val chỉ bọc `_twist` (`--shaper`) để thử.
 - Nên làm tiếp trước khi nhận: quét (WZ_CAP 0.6/0.8, chỉ khi lùi, có/không giới hạn tốc độ) trên DEV để giảm giá ở go2; rồi kiểm cả champ/champ2; VAL do điều phối viên.
-  Trên chó thật: thử riêng lùi + xoay chậm có dây an toàn trước (dyn/HUONG_DAN_DO.md), vì đây là chỗ policy học dễ ngã nhất.
+  Trên robot thực: thử riêng lùi + xoay chậm có dây an toàn trước (dyn/HUONG_DAN_DO.md), vì đây là chỗ policy học dễ ngã nhất.
 
 Tệp: `isaac_val/res_{nl,nlrep,nlfall,t3,nlnotilt,nlcs}.csv` (+ `*_?of8.jsonl`: lệnh/2 s trước ngã/RespModel), `res_fslog{,2,3}_go2.csv`, `res_fscs_go2.csv`,
 `raw_rough_combo.npz`, `fall_stats.py`, `cmd_shaper.py`, `run_fall.sh`, `run_replay.sh`, `run_shaper.sh`.
@@ -309,12 +309,12 @@ Thứ tự C1 > DRA* > {B1, PGIF*} giống nhau ở mọi thân; τ = 0.67 chỉ
 ### 12.3 Mô tả thêm (KHÔNG phải phép đăng ký; không dùng để kết luận)
 - **Ngã đóng góp lớn vào chênh với B1:** trong 88 cặp C1 thắng B1, B1 ngã ở 24; trong 34 cặp C1 thua, C1 ngã ở 6. Bỏ mọi cặp có ngã ở một bên: C1 vs B1 +64/−28 (n 563),
   vs PGIF* +77/−23 (n 573), vs DRA* +37/−33 (n 578). Như vậy C1 vẫn hơn B1/PGIF* khi bỏ ngã, nhưng một phần lợi thế Isaac của C1 là **ngã ít hơn** (1.3 % vs 5.0 %).
-- Ngã là điểm yếu của policy rough Isaac khi lùi/xoay chậm (§11), không phải đặc tính đã đo của SportClient; tỉ lệ ngã KHÔNG chuyển sang chó thật.
+- Ngã là điểm yếu của policy rough Isaac khi lùi/xoay chậm (§11), không phải đặc tính đã đo của SportClient; tỉ lệ ngã KHÔNG chuyển sang robot thực.
 
 ### 12.4 Kết luận nhánh Isaac (thăm dò, họ riêng theo PREREG §3)
 Trên thân Isaac độc lập, C1 hơn B1 (+9.0 điểm) và PGIF* (+10.2 điểm) có ý nghĩa sau Holm; **không hơn DRA*** (+1.3, p = 0.46). Khớp chiều và thứ tự với
 mọi ô fastsim TEST. Giới hạn: tia, người và tracker là mã chung với fastsim (chỉ động học thân là độc lập); policy đi bộ là của Isaac Lab, không phải của Unitree;
-chỉ một trial, một N (4); tỉ lệ ngã là của policy học, không phải của chó thật.
+chỉ một trial, một N (4); tỉ lệ ngã là của policy học, không phải của robot thực.
 
 > **Coordinator kiểm độc lập (25/11 12:25):** tính lại trực tiếp từ results/ISAAC_TEST/res.csv (2400 dòng, 600 thế giới × 4, không trùng) bằng script riêng, cho kết quả khớp §12:
 > - thành công: C1 531/600, B1 477, PGIF* 470, DRA* 523;

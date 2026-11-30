@@ -1,7 +1,7 @@
 # 🐕🎙️ GoVoice — Trợ lý giọng nói TIẾNG VIỆT chạy 100% LOCAL trên Go2
 
 > Nói tiếng Việt → robot **hiểu, trả lời, hành động** (đi, xoay, chào, nhảy, đi tới điểm trên map SLAM).
-> **Không API, không cloud, không mạng** — mọi model chạy local. Test trên **laptop** trước, rồi deploy xuống **Jetson trên con chó**.
+> **Không API, không cloud, không mạng** — mọi model chạy local. Test trên **laptop** trước, rồi deploy xuống **Jetson trên robot**.
 
 ---
 
@@ -136,7 +136,7 @@ File `latency_log.csv` cũng tự ghi mọi câu khi chạy thật — 2 file n�
 
 ---
 
-# PHẦN B — DEPLOY XUỐNG CON CHÓ (Jetson Orin Nano)
+# PHẦN B — DEPLOY XUỐNG CON ROBOT (Jetson Orin Nano)
 
 > Jetson: Ubuntu 20.04, CUDA 11.4, RAM 8GB dùng chung. Mục tiêu: cả pipeline trên robot, dùng **mic + loa CỦA ROBOT**.
 
@@ -241,4 +241,4 @@ python3 assistant_main.py --mode voice --real
 # Terminal 1: ~/llama.cpp/build/bin/llama-server -m ~/models/qwen2.5-1.5b-instruct-q4_k_m.gguf -ngl 99 -c 2048 --port 8080
 # Terminal 2: cd ~/go2_assistant && source venv/bin/activate && python3 assistant_main.py --mode voice
 ```
-Chạy ngon Phần A thì hú mình — qua Phần B đưa xuống con chó! 🐕🚀
+Khi Phần A hoạt động ổn định, chuyển sang Phần B để triển khai trên robot.

@@ -180,7 +180,7 @@ Về `~nl` ở champ2 (điểm "inverse crime" điều phối viên nêu):
 1. VAL do điều phối viên chạy: C1 so với `mppi~t3~nl:ppl=100;ppl_len=0.5` và `mppi:ppl=32`.
 2. Cài lại PGIF-MPPI và DRA-MPPI từ công thức, cùng tracker v3 và cùng `~nl`.
 3. Thêm vết "có thể có người" ở mép vùng khuất cho go2.
-4. Đo `~nl` trong Gazebo và trên chó thật bằng `dyn/HUONG_DAN_DO.md`.
+4. Đo `~nl` trong Gazebo và trên robot thực bằng `dyn/HUONG_DAN_DO.md`.
 5. Ghi rõ trong bài rằng phần lợi chia thành phần tracker/mô hình dùng chung và phần riêng của p3 (+5,7 điểm so với baseline đã nhận cả hai).
 
 ---
@@ -333,7 +333,7 @@ Bảng: `research/algo_noninf3.txt`, `research/algo_confirm3.txt`, `research/alg
 **Lặp lại qua 3 bộ seed xác nhận độc lập:** C1 − B1 = +5,7 (300–799), +6,6 (1000–1499), +7,2 (1500–1999); C1 − DRA\* = +3,2 rồi +2,8; C1 − PGIF\* = +5,2 rồi +6,1.
 
 **Diễn giải trung thực:**
-- Trong C1, phần "MPPI + prim" một mình (C4) **không đủ**: thiếu rủi ro geo thì mất ~5,7 điểm. Điều này khác với ablation vòng 2, nơi bỏ geo chỉ −2,2 (n.s.). Lý do: ở vòng 2, bỏ geo vẫn giữ lại grad; còn C4 bỏ cả grad.
+- Trong C1, phần "MPPI + prim" đơn lẻ (C4) **không đủ**: thiếu rủi ro geo thì mất ~5,7 điểm. Điều này khác với ablation vòng 2, nơi bỏ geo chỉ −2,2 (n.s.). Lý do: ở vòng 2, bỏ geo vẫn giữ lại grad; còn C4 bỏ cả grad.
   Vậy geo và grad thay thế được cho nhau một phần. Đây là suy đoán: chưa chạy bản C4 + grad trên seed xác nhận.
 - C5 (geo, không grad, không chiết khấu, không nl) gần bằng C1 (−0,8) nhưng không chứng minh được là không kém → theo luật, giữ C1.
 - `~nl` không đổi gì cho C4 (79,8 = 79,8). Không có bằng chứng `~nl` có ích hay có hại trong thiết kế p3. ISAAC xác nhận nó không gây ngã.

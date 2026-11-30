@@ -10,11 +10,11 @@ Bài năm 2026 phần lớn là arXiv chưa phản biện — ghi "preprint".
 ---
 ## 0. Kết luận ngắn
 
-1. **`turn_cost` chưa đủ mới để đứng một mình làm đóng góp chính.** Không tìm thấy bài nào có *đúng* tổ hợp của nó,
+1. **`turn_cost` chưa đủ mới để đứng độc lập làm đóng góp chính.** Không tìm thấy bài nào có *đúng* tổ hợp của nó,
    nhưng từng mảnh đều đã có: hình nón nguy hiểm có trọng số góc, closed-form, trong MPPI (PGIF 2026); "TTC so với thời
    gian cần để đánh lái" (BTN/STN, ô tô, 2010); "người mất chú ý + vật tĩnh chặn đường lách" (CDC 2022); elip vận tốc
-   dị hướng của chó (2024); thư viện chính sách lách có xét phòng trú (PL-CBF 2026).
-2. **Số của chính mình cũng ủng hộ điều đó.** Phần "khả năng từng trục" gần như vô tác dụng trên Go2/CHAMP: 2 trục đều
+   dị hướng của robot (2024); thư viện chính sách lách có xét phòng trú (PL-CBF 2026).
+2. **Số liệu của chính nghiên cứu này cũng ủng hộ điều đó.** Phần "khả năng từng trục" gần như vô tác dụng trên Go2/CHAMP: 2 trục đều
    ~0.29 m/s nên elip là **hình tròn**. Bản rút gọn (TTC + trọng số góc, thời gian lách là **hằng số**) xếp hạng mẫu
    giống bản đầy đủ: Spearman trung vị 0.85 (chỗ trống, không tường). **Ablation bắt buộc: `turn` so với `turn_const`.**
 3. **Khoảng trống thật, có lý do vật lý:** các bài có bảo đảm đều cần robot nhanh ít nhất bằng người hoặc dừng được là
@@ -38,13 +38,13 @@ Bài năm 2026 phần lớn là arXiv chưa phản biện — ghi "preprint".
 | **SCRAMPPI**, Srirangam et al., [2603.26995](https://arxiv.org/abs/2603.26995) (v2 9/2026, preprint) | TV | Thay tìm lồng bằng tra hàm giá trị HJ reach-avoid; resampling trong nhóm; 15–20 Hz GPU | Tra giá trị "còn thoát được không" cho mọi trạng thái rollout | Mục tiêu hồi phục do nhiệm vụ đặt, môi trường tĩnh đang lộ dần, **không có người**. Docstring `nav_prism2.py` mô tả đúng nhưng nên ghi thêm điểm này |
 | **DualGuard-MPPI** [2502.01924](https://arxiv.org/abs/2502.01924); ReSQ-MPPI [2610.04406](https://arxiv.org/abs/2610.04406) (preprint) | MP | HJ lọc rollout + lọc đầu ra | Giá trị an toàn offline trong MPPI | Bảo đảm cho vật có mô hình; không xét đối thủ nhanh hơn |
 | **PL-CBF**, Kim et al., [2605.16588](https://arxiv.org/abs/2605.16588) (v2 11/2026, preprint) | MP | Lọc an toàn bằng **thư viện chính sách lách** (dừng, lùi, 12 hướng, **vào phòng trú**) rollout song song tầm hữu hạn | Lách nhiều phía, có tường, tầm hữu hạn, CPU vài ms, có thử người đi bộ | Lọc lệnh hiện tại (QP), không chấm mọi trạng thái rollout; người dự đoán xác định |
-| **CoCoNav** [2608.07751](https://arxiv.org/abs/2608.07751) (8/2026, preprint) | MP | Conformal PI theo tầm + MPC mềm rồi **kiểm tra nominal và thư viện dự phòng** (giữ, chậm, phanh thẳng/rẽ). Chó 4 chân thật | Dự phòng + bất định người, chó 4 chân | Không lách ngang chủ động, không xét tường trong đường lách, bán kính đẳng hướng |
+| **CoCoNav** [2608.07751](https://arxiv.org/abs/2608.07751) (8/2026, preprint) | MP | Conformal PI theo tầm + MPC mềm rồi **kiểm tra nominal và thư viện dự phòng** (giữ, chậm, phanh thẳng/rẽ). Robot 4 chân thật | Dự phòng + bất định người, robot 4 chân | Không lách ngang chủ động, không xét tường trong đường lách, bán kính đẳng hướng |
 | **DRA-MPPI**, Trevisan, Mustafa et al., [2506.21205](https://arxiv.org/abs/2506.21205) | TV | Xác suất va đồng thời, phân bố không Gauss, MC dùng chung; **đã có người rẽ ngẫu nhiên** (Markov thẳng → chéo, p=0.025 mỗi bước, MoG 4 mode) | Đã xử lý "người có thể rẽ" trong MPPI; báo cáo 98–100 % so với 43–86 % của vanilla | Vòng hở: không tính robot sẽ **thấy người rẽ rồi phản ứng**. Robot 2 m/s nhanh hơn người; hành lang rộng 6 m; bán kính tròn |
 | **C2U-MPPI**, Mohamed, Ali, Liu, RA-L 2025 [2501.08520](https://arxiv.org/abs/2501.08520) | MP | Chance-constraint dạng tất định: `Pr≈A_r/sqrt(det 2πΣ)·exp(−½ dᵀΣ⁻¹d)`; có chế độ **không hợp tác (NCM)** | NCM là giao thức tham chiếu tốt | CV + Gauss, đẳng hướng, robot ≥ 1 m/s, 10 lượt mỗi ô |
 | **Risk-aware MPPI hệ lai ngẫu nhiên**, Parwana et al., [2411.09198](https://arxiv.org/abs/2411.09198) | TV (đến hết mô phỏng) | Người đổi mode theo vùng chú ý; UT truyền bất định | Nêu đúng "sudden changes in direction" và mode chú ý/không | Đổi mode phụ thuộc robot, không phải rẽ ngẫu nhiên; vòng hở; không tường chặn lách |
 | **DS-MPEPC** [2303.10133](https://arxiv.org/abs/2303.10133) | TV (cost) | Xác suất va giảm theo TTC; chi phí cuối gồm time-to-goal và TTC | TTC trong cost | **Không phải MPPI** (là MPEPC) và TTC chỉ để *giảm* bảo thủ. Giả thiết vận tốc không đổi. Nhãn "MPPI terminal cost TTC/ICS" trong đề bài là chưa đúng |
-| **FutureRay** [2609.32158](https://arxiv.org/abs/2609.32158) (9/2026, preprint) | TV | Học dự đoán tầm nhìn tương lai 0.5 s + giới hạn phản ứng–phanh; chó 4 chân; 93.3/75/80 % trên 60 cảnh | Có footprint, phản ứng, chó | Cần huấn luyện; robot 1.9 m/s; phanh chứ không lách khỏi người nhanh hơn |
-| **Dị hướng của chó**, Zhang et al., [2403.10101](https://arxiv.org/abs/2403.10101) | MP | Elip vận tốc tối đa theo hướng thân | Đúng elip `1/sqrt(cd²/ax²+sd²/ay²)` | Không có người. → không được nhận elip là mới |
+| **FutureRay** [2609.32158](https://arxiv.org/abs/2609.32158) (9/2026, preprint) | TV | Học dự đoán tầm nhìn tương lai 0.5 s + giới hạn phản ứng–phanh; robot 4 chân; 93.3/75/80 % trên 60 cảnh | Có footprint, phản ứng, robot | Cần huấn luyện; robot 1.9 m/s; phanh chứ không lách khỏi người nhanh hơn |
+| **Dị hướng của robot**, Zhang et al., [2403.10101](https://arxiv.org/abs/2403.10101) | MP | Elip vận tốc tối đa theo hướng thân | Đúng elip `1/sqrt(cd²/ax²+sd²/ay²)` | Không có người. → không được nhận elip là mới |
 | **Stochastic reachable set + APF**, Chiang, Malone, Lesser, Oishi, Tapia, [T-RO 2017](https://archive.cps-vo.org/node/50417) | TT | SR set tính trước cho vật động ngẫu nhiên/lai, tra khi chạy để tạo lực đẩy | **Gần nhất với Ý tưởng A** | Trường thế; theo tóm tắt không có thân dài, tường, MPPI. **Phải đọc toàn văn trước khi viết** (tải PDF bị lỗi) |
 | **MPPIPS-HWP**, Long, Bardaro, Matteucci, [ROBIO 2025](https://re.public.polimi.it/handle/11311/1309792) | TT (trang trả 403, chỉ thấy qua kết quả tìm kiếm) | MPPI + STGN-S dự đoán + chính sách cảnh báo bằng âm thanh | MPPI + người | Hướng khác (dự đoán học + cảnh báo). **Không xác nhận được chi tiết cost** |
 | **T-MPC++** [2401.06021](https://arxiv.org/abs/2401.06021) (T-RO) | MP | Nhiều lớp đồng luân song song, chọn nhất quán | Giống cờ `mode` | `mode` đã đo: không lợi (58–65/101) |
@@ -52,13 +52,13 @@ Bài năm 2026 phần lớn là arXiv chưa phản biện — ghi "preprint".
 | **Maximin ở trạng thái tới hạn**, Lo et al., [ICRA 2021](https://utw10730.utweb.utexas.edu/static/papers/ICRA21a_shihyun.pdf) | MP | Chỉ dùng xấu nhất gần lúc va | Giống "chỉ lo khi TTC < thời gian lách" | Robot 0.8, người 1.0 m/s: chậm hơn một ít, không phải 3 lần |
 | Passive safety / Braking-ICS, Bouraine, Fraichard, Salhi, [AURO 2012](https://www.doi.org/10.1007/S10514-011-9258-8) | TT | Nếu có va thì robot phải đang đứng yên | Cơ sở cho metric at-fault | Không chống được người tự va |
 | RA-CBF, Cosner et al., [ICRA 2023, 2303.03504](https://arxiv.org/abs/2303.03504) | TT | Chia trách nhiệm né học từ dữ liệu | Khái niệm trách nhiệm | Ô tô |
-| **VOP-Nav** [2607.15036](https://arxiv.org/abs/2607.15036) (7/2026, preprint, **Go2 thật**) | MP (phần baseline) | Học vùng vận tốc an toàn VO từ LiDAR; so ORCA (trách nhiệm = 1), NavRL, HEIGHT, REASAN, ABS | Chó + người không hợp tác | End-to-end khớp, 2–3 m/s |
+| **VOP-Nav** [2607.15036](https://arxiv.org/abs/2607.15036) (7/2026, preprint, **Go2 thật**) | MP (phần baseline) | Học vùng vận tốc an toàn VO từ LiDAR; so ORCA (trách nhiệm = 1), NavRL, HEIGHT, REASAN, ABS | Robot + người không hợp tác | End-to-end khớp, 2–3 m/s |
 | **Go2 + video policy** [2609.37476](https://arxiv.org/abs/2609.37476) (2026, preprint, Go2 thật) | MP | Nav2-MPPI 8/20, policy 19/20; "MPPI giữ hướng tới khi người vào costmap → né muộn" | Bằng chứng độc lập, cùng robot, cùng hiện tượng né muộn | Học |
 
 ORCA/VO, HJ, FRS theo nghĩa chung: là trường hợp "vận tốc không đổi" (VO) hoặc "xấu nhất" (HJ/FRS); `turn_cost` nằm giữa.
 
 ### 1.2 Phán quyết
-- **Không được viết:** "biên né đầu tiên", "closed-form đầu tiên trong MPPI", "dị hướng của chó là mới", "xét tường chặn lối lách là mới".
+- **Không được viết:** "biên né đầu tiên", "closed-form đầu tiên trong MPPI", "dị hướng của robot là mới", "xét tường chặn lối lách là mới".
 - **Có thể viết (hẹp, đúng):** trong các bài đã khảo sát, chưa thấy bài nào chấm **mọi trạng thái rollout** của MPPI bằng
   biên [TTC tới khi người rẽ thẳng vào] − [thời gian lách theo thân dài + phía bị chặn], có trọng số hợp lý góc rẽ, **khi robot chậm hơn người 3 lần**.
   Đây là tổ hợp, reviewer sẽ gọi là incremental nếu thiếu (i) ablation từng mảnh và (ii) thắng PGIF + baseline chỉnh.
@@ -118,7 +118,7 @@ nên "robot vẫn đi hết tốc độ" **không** tự nó là nguyên nhân; 
 - **Rủi ro:** trong sim người bị lực tường đẩy (B = 0.12) và A* lethal 0.30 → nép tường có thể lợi **giả tạo**; robot thật không chắc. Dễ đông cứng.
 
 ### C. Chuẩn bị hướng thân để lách (aspect control) — rẻ nhất
-- **Nguồn:** VO cho robot dạng capsule (EPFL [RA-L 2021](https://infoscience.epfl.ch/record/284026/files/09385856.pdf) [TT]), dị hướng chó 2403.10101.
+- **Nguồn:** VO cho robot dạng capsule (EPFL [RA-L 2021](https://infoscience.epfl.ch/record/284026/files/09385856.pdf) [TT]), dị hướng robot 2403.10101.
 - **Ý:** thêm 2–3 họ mẫu MPPI (không chỉnh cost): (i) quay để trục thân trùng hướng mối đe doạ có xác suất rẽ cao nhất, (ii) bước ngang trái/phải
   0.29 m/s, (iii) lùi (đo được 1.26 × lệnh). `vmin[0] = −0.2`, phạt `fwd`/`lat` đang phạt đúng các thao tác né: cần **tắt có điều kiện khi có mối đe doạ** (kiểu near-goal Nav2), áp cho cả baseline.
 - **Mới:** thấp–trung bình; đáng là thành phần của A (V phụ thuộc yaw).

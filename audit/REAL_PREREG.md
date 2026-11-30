@@ -9,7 +9,7 @@ Mã: chỉ dùng file đóng băng (`results/frozen_C1/SHA256SUMS_TEST`). Triể
   "Tới đích sạch" định nghĩa ở §5.
 - **Nói trước:** với 60 cặp có người, lực phép thử thấp, chỉ 2–49 % tuỳ hiệu ứng thật (§7.3).
   Kết quả âm hoặc không có ý nghĩa là **kết quả hợp lệ** và phải báo. Mục tiêu thực tế:
-  1. chứng minh chạy được và an toàn trên chó thật;
+  1. chứng minh chạy được và an toàn trên robot thực;
   2. xem dấu chênh lệch có khớp fastsim/Gazebo/Isaac không;
   3. có ước lượng kèm khoảng tin cậy.
   Không phải khẳng định "hơn".
@@ -21,7 +21,7 @@ Mã: chỉ dùng file đóng băng (`results/frozen_C1/SHA256SUMS_TEST`). Triể
   - tag `~cs` (bộ nắn lệnh, ISAAC §11.5);
   - bridge kẹp tốc độ;
   - bộ canh gác trong `deploy/real_trial.py`.
-- B0, PGIF\*, DRA\* **không** chạy trên chó: không đủ thời gian và lực thống kê. Ghi vào hạn chế.
+- B0, PGIF\*, DRA\* **không** chạy trên robot: không đủ thời gian và lực thống kê. Ghi vào hạn chế.
 
 ## 2. Kịch bản (độ khó tăng dần; đường 6 m, rộng 3,6 m, sàn phẳng khô)
 Vạch xuất phát x = 0, hướng +x. Thùng carton 50 × 50 × 50 cm. Băng dính đánh dấu vạch kích hoạt và đường đi của người.
@@ -29,10 +29,10 @@ Vạch xuất phát x = 0, hướng +x. Thùng carton 50 × 50 × 50 cm. Băng d
 | | tên | mô tả | đích | người |
 |---|---|---|---|---|
 | S1 | vật tĩnh | 3 thùng so le: (2,0; +0,35), (3,5; −0,35), (5,0; +0,35) | (6, 0) | 0 |
-| S2 | 1 người cắt ngang | đi trái → phải ở x = 3,5, từ y = +2,5 tới −2,5. Xuất phát khi chân trước của chó qua vạch x = 1,5 | (6, 0) | 1 |
-| S3 | 1 người đối đầu | đi từ (7,5; 0) về phía vạch xuất phát trên trục y = 0. Xuất phát khi chó qua x = 1,0 | (6, 0) | 1 |
+| S2 | 1 người cắt ngang | đi trái → phải ở x = 3,5, từ y = +2,5 tới −2,5. Xuất phát khi chân trước của robot qua vạch x = 1,5 | (6, 0) | 1 |
+| S3 | 1 người đối đầu | đi từ (7,5; 0) về phía vạch xuất phát trên trục y = 0. Xuất phát khi robot qua x = 1,0 | (6, 0) | 1 |
 | S4 | 2 người | một người cắt ngang ở x = 4,0 như S2; một người đối đầu lệch y = +0,4 như S3. Cùng vạch kích hoạt x = 1,0 | (6, 0) | 2 |
-| S5 | lùi + xoay chậm (ca ngã của Isaac) | túi hẹp: 2 thùng chắn trước mặt ở x = +0,9 (y = ±0,3); hai hàng thùng hai bên y = ±0,7 từ x = −0,3 tới +0,9. Chó đứng **mặt vào** thùng; đích ở **sau lưng** 3 m. Phải lùi + xoay trong khoảng 1,4 m | (−3, 0) | 0 |
+| S5 | lùi + xoay chậm (ca ngã của Isaac) | túi hẹp: 2 thùng chắn trước mặt ở x = +0,9 (y = ±0,3); hai hàng thùng hai bên y = ±0,7 từ x = −0,3 tới +0,9. Robot đứng **mặt vào** thùng; đích ở **sau lưng** 3 m. Phải lùi + xoay trong khoảng 1,4 m | (−3, 0) | 0 |
 
 - **Người đi bộ** là thành viên phòng thí nghiệm đã đồng ý (§8).
   - Đi tự nhiên, khoảng 1,0 m/s, đúng đường băng dính. Không cố né, không cố chặn robot.
@@ -56,7 +56,7 @@ Vạch xuất phát x = 0, hướng +x. Thùng carton 50 × 50 × 50 cm. Băng d
 Nếu bench hoặc kiểm tra trong ngày buộc đổi một dòng trên: đổi **trước** lượt 1, ghi vào §9, và áp dụng cho cả C1 lẫn B1.
 
 ## 4. Số lượt, ghép cặp, thứ tự
-- **20 cặp / kịch bản × 5 kịch bản = 200 lượt**, tức 100 lượt mỗi cấu hình. Mỗi cặp là 2 lượt liền nhau cùng kịch bản, cùng người, cùng cách bày.
+- **20 cặp / kịch bản × 5 kịch bản = 200 lượt**, tức 100 lượt mỗi cấu hình. Mỗi cặp là 2 lượt ngay nhau cùng kịch bản, cùng người, cùng cách bày.
 - Thứ tự trong cặp: ngẫu nhiên **cân bằng**, mỗi kịch bản đúng 10 cặp C1 đi trước.
   Seed 20261125, sinh bằng `deploy/real_trial.py --make-schedule`.
   File `audit/REAL_SCHEDULE.csv`, sha256 `cea711d14ca9f2ce643a9ca983f1752e20fca390ae88be6b78584b24930c39cc`.
@@ -144,10 +144,10 @@ Xử lý:
 Muốn có ý nghĩa thì cần, ví dụ, ≥ 9/10 hoặc ≥ 15/20 cặp bất đồng nghiêng về C1.
 
 **Câu chữ được phép:**
-- p > 0,05: "trên chó thật không đủ bằng chứng có khác biệt (b vs c, KTC …); dấu chênh lệch [khớp/không khớp] mô phỏng".
-- p ≤ 0,05: "C1 hơn B1 trên chó thật trong 3 kịch bản có người, n = 60 cặp", kèm các hạn chế ở §10.
+- p > 0,05: "trên robot thực không đủ bằng chứng có khác biệt (b vs c, KTC …); dấu chênh lệch [khớp/không khớp] mô phỏng".
+- p ≤ 0,05: "C1 hơn B1 trên robot thực trong 3 kịch bản có người, n = 60 cặp", kèm các hạn chế ở §10.
 
-Không dùng "hơn hẳn" hay "chắc chắn". Không gộp số chó thật với mô phỏng.
+Không dùng "hơn hẳn" hay "chắc chắn". Không gộp số robot thực với mô phỏng.
 
 ## 8. An toàn và quy tắc dừng
 **Trước buổi:**
@@ -161,7 +161,7 @@ Không dùng "hơn hẳn" hay "chắc chắn". Không gộp số chó thật v�
   - Nếu robot đang tiến vào người (lỗi do robot): **cấu hình đó ngừng mọi kịch bản có người**. Các lượt còn lại theo lịch của nó tính **thất bại**; phân tích báo cả hai cách.
   - Nếu do người bước vào robot đang đứng hoặc lùi: ghi lại, được tiếp tục.
 - **R2** chạm người lần thứ 2 (bất kỳ cấu hình): kết thúc mọi kịch bản có người.
-- **R3** ngã hoặc mất thăng bằng: dừng phiên, kiểm chó (khớp, nhiệt, pin).
+- **R3** ngã hoặc mất thăng bằng: dừng phiên, kiểm robot (khớp, nhiệt, pin).
   Ngã trong S5 thì ngừng S5 cho cả hai cấu hình và báo số đã có.
 - **R4** chạm vật ở tốc độ > 0,2 m/s hai lần cùng cấu hình: dừng, kiểm kẹp tốc độ và cảm biến.
 - **R5** canh gác quá tốc độ kích hoạt: dừng phiên, kiểm cờ `--max-*` của bridge (`~/realprep/logs/bridge.log` dòng "MOTION ENABLED").
@@ -174,7 +174,7 @@ Không dùng "hơn hẳn" hay "chắc chắn". Không gộp số chó thật v�
 | mục | giá trị |
 |---|---|
 | ngày, nơi, sàn, nhiệt độ | |
-| sha256 `dist/govoice_real_*.tar.gz` | govoice_real_20261129.tar.gz, a1453f10723f55a7… (đã chép lên chó ngày 29/11, MANIFEST khớp) |
+| sha256 `dist/govoice_real_*.tar.gz` | govoice_real_20261129.tar.gz, a1453f10723f55a7… (đã chép lên robot ngày 29/11, MANIFEST khớp) |
 | `~/realprep/verify_*.txt`: ĐẠT? sha256 | **ĐẠT** (29/11 16:16), 07a42fb99d7aa097…; bản sao: results/REALPREP/dog_20261129/ |
 | bench Orin: C1 / B1 step p95 (ms), Python / fast.so | Python: 32,6 / 31,8 (C1+cs 33,6); fast.so aarch64: 27,2 / 25,8. Chế độ nguồn Orin 15 W |
 | quyết định §3: cloud / depth / fast.so / kẹp | fast.so: **KHÔNG dùng** (dề xuất 29/11, chốt trong ngày chạy): Python p95 33 ms < 60 ms (DEPLOY §6), và fast.so trên aarch64 không trùng bit với Python (1/4 thế giới bench đổi kết quả), nên giữ bản Python giống mã đã khoá. Kẹp 0,30/0,15/0,50 (sửa đổi #1). cloud/depth: chốt trong ngày |
@@ -187,12 +187,12 @@ Không dùng "hơn hẳn" hay "chắc chắn". Không gộp số chó thật v�
 - Trên bản ghi thật (L1 + OS1), tracker v3 tạo vết "người ma" trên vật tĩnh ở **24–29 % số nhịp** (toàn vòng).
   Tính riêng nửa trước trong 4 m: 7–10 % theo định nghĩa chặt, 16–17 % nếu tính cả vết không rõ.
   Con số này gần Gazebo S4 (~30 %) hơn fastsim (7–10 %). Ma làm chậm hoặc kẹt cả C1 lẫn B1 (TESTSTATIC: C1 −0,95 điểm vs B1).
-- Chưa có bản ghi nào có người đi **trước mặt** chó. Bản ghi chỉ có người điều khiển đi phía sau (~3 m).
+- Chưa có bản ghi nào có người đi **trước mặt** robot. Bản ghi chỉ có người điều khiển đi phía sau (~3 m).
   Độ trễ xác nhận người cho người thật phía trước chưa đo được. Phải ghi 10 phút trong ngày (CHECKLIST bước 4).
-- Python 3.8 / numpy 1.24 trên chó cho quỹ đạo điều khiển khác từng bit so với laptop. Perception thì trùng bit.
+- Python 3.8 / numpy 1.24 trên robot cho quỹ đạo điều khiển khác từng bit so với laptop. Perception thì trùng bit.
 - CPU Orin chưa đo; DEPLOY §6.
 - `~cs`: sau phanh cuối, vy còn tối đa 0,15 m/s thêm 1 nhịp (DEPLOY §8).
-- 1 sàn, 1 chó, 2–3 người đi bộ quen robot. Người lạ có thể phản ứng khác.
+- 1 sàn, 1 robot, 2–3 người đi bộ quen robot. Người lạ có thể phản ứng khác.
 
 ## 11. Khác với TEST mô phỏng (công bố trong bài)
 - Có `~cs` cho cả hai.
@@ -203,7 +203,7 @@ Không dùng "hơn hẳn" hay "chắc chắn". Không gộp số chó thật v�
 - Số lượt ít, thứ tự kịch bản cố định.
 
 
-## Sửa đổi #1 (coordinator, 26/11/2026, TRƯỚC mọi lượt trên chó thật; người dùng yêu cầu)
+## Sửa đổi #1 (coordinator, 26/11/2026, TRƯỚC mọi lượt trên robot thực; người dùng yêu cầu)
 - **Thay đổi:** kẹp vận tốc ngang của bridge trong thí nghiệm chính hạ từ **0,25 xuống 0,15 m/s**. Chạy thử giữ 0,20/0,15/0,40. Giới hạn cứng của script giữ nguyên.
 - **Lý do:** trong Gazebo TEST, robot di chuyển lệch hướng thân khoảng 41–44° (trung vị). Nguyên nhân là MPPI dùng vận tốc ngang, trong khi CHAMP cắt tốc độ tiến ở 0,3 m/s nhưng cho ngang tới 0,25 m/s. Giảm đi chéo giúp người xung quanh dễ đoán hướng robot hơn.
 - **Phạm vi:** áp dụng như nhau cho C1 và B1. Bộ điều khiển, lịch chạy (REAL_SCHEDULE.csv) và tiêu chí thành công không đổi.
@@ -227,32 +227,32 @@ Không dùng "hơn hẳn" hay "chắc chắn". Không gộp số chó thật v�
   - L1 gần như mù phía sau, nên thao tác lùi (S5) phải ghi vào hạn chế.
 - **Công bố:** nêu trong mục Limitations của bài, cùng với §10.
 
-## Sửa đổi #3 (coordinator, 30/11/2026, TRƯỚC mọi lượt thí nghiệm; người dùng yêu cầu chó đi nhanh hơn)
+## Sửa đổi #3 (coordinator, 30/11/2026, TRƯỚC mọi lượt thí nghiệm; người dùng yêu cầu robot đi nhanh hơn)
 - **Bằng chứng mới (giai đoạn 1 đo động học, REPORT_REALPREP §9):**
-  - SportClient.Move có vùng chết lớn: vx 0,1 → 0; vx 0,2 → 0,1; vy 0,15 một mình → 0; wz 0,28 → 0,02.
+  - SportClient.Move có vùng chết lớn: vx 0,1 → 0; vx 0,2 → 0,1; vy 0,15 đơn lẻ → 0; wz 0,28 → 0,02.
   - Ở mức kẹp 0,30 / 0,15 / 0,50 của §3, phần lớn lệnh nhường hoặc áp sát của cả hai bộ điều khiển sẽ thành dậm tại chỗ.
-- **Thay đổi:** dòng "kẹp bridge" và "goto_speed / goto_turn" ở §3 được thay bằng **một nấc tốc độ** N, lấy từ `deploy/speed_level.py`:
-  - Bảng nấc (vx / vy / wz): 0 = 0,3 / 0,15 / 0,5; 1 = 0,6 / 0,3 / 1,0; 2 = 0,8 / 0,4 / 1,2; 3 = 1,0 / 0,5 / 1,5; 4 = 1,5 / 0,6 / 2,0; 5 = 2,0 / 0,8 / 2,5; 6 = 2,5 / 1,0 / 3,0; 7 = 3,7 / 1,0 / 4,0.
-  - Ở nấc N, bridge kẹp đúng (vx, vy, wz) của nấc; bộ điều khiển dùng `goto_speed` = vx / 1,7, `goto_turn` = wz / 1,25, trục y của MPPI = ±vy. Mọi thứ khác của C1 và B1 giữ đóng băng.
+- **Thay đổi:** dòng "kẹp bridge" và "goto_speed / goto_turn" ở §3 được thay bằng **một mức tốc độ** N, lấy từ `deploy/speed_level.py`:
+  - Bảng mức (vx / vy / wz): 0 = 0,3 / 0,15 / 0,5; 1 = 0,6 / 0,3 / 1,0; 2 = 0,8 / 0,4 / 1,2; 3 = 1,0 / 0,5 / 1,5; 4 = 1,5 / 0,6 / 2,0; 5 = 2,0 / 0,8 / 2,5; 6 = 2,5 / 1,0 / 3,0; 7 = 3,7 / 1,0 / 4,0.
+  - Ở mức N, bridge kẹp đúng (vx, vy, wz) của mức; bộ điều khiển dùng `goto_speed` = vx / 1,7, `goto_turn` = wz / 1,25, trục y của MPPI = ±vy. Mọi thứ khác của C1 và B1 giữ đóng băng.
   - Gọi bằng `LEVEL=N bash deploy/start_stack.sh` và `real_trial.py --speed-level N`.
-  - Vy tăng theo nấc theo yêu cầu người dùng ngày 30/11, thay cho mức 0,15 cố định của sửa đổi #1.
+  - Vy tăng theo mức theo yêu cầu người dùng ngày 30/11, thay cho mức 0,15 cố định của sửa đổi #1.
 - **Cách chọn N (đăng ký trước):**
-  1. Đo giai đoạn 2 trên chó (`fit`, `test`, `db`; HUONG_DAN_DO).
-  2. Trong buổi chạy thử (shakedown, chỉ C1, không tính), bắt đầu ở nấc 1. Người cầm remote nâng dần từng nấc, **tối đa nấc 3**, cho tới khi thấy đủ nhanh mà vẫn an toàn.
-  3. Nấc cuối cùng được chấp nhận là N. Ghi N vào §9 **trước lượt 1**, dùng **cho cả C1 lẫn B1 suốt phiên**; không đổi N giữa phiên.
-- **Lý do giới hạn ở nấc 3:** trong fastsim (REPORT_REALPREP §10b), nấc 2–3 cho thành công cao nhất (C1 91–93 %, B1 84–88 %) và ít va chạm nhất. Từ nấc 4 trở lên thời gian không giảm nữa, còn B1 đụng vật tĩnh nhiều hơn. L1 chỉ xác nhận người ở khoảng 1,6 m (§10), nên tốc độ cao trên chó thật rủi ro hơn mô phỏng.
+  1. Đo giai đoạn 2 trên robot (`fit`, `test`, `db`; HUONG_DAN_DO).
+  2. Trong buổi chạy thử (shakedown, chỉ C1, không tính), bắt đầu ở mức 1. Người cầm remote nâng dần từng mức, **tối đa mức 3**, cho tới khi thấy đủ nhanh mà vẫn an toàn.
+  3. Mức cuối cùng được chấp nhận là N. Ghi N vào §9 **trước lượt 1**, dùng **cho cả C1 lẫn B1 suốt phiên**; không đổi N giữa phiên.
+- **Lý do giới hạn ở mức 3:** trong fastsim (REPORT_REALPREP §10b), mức 2–3 cho thành công cao nhất (C1 91–93 %, B1 84–88 %) và ít va chạm nhất. Từ mức 4 trở lên thời gian không giảm nữa, còn B1 đụng vật tĩnh nhiều hơn. L1 chỉ xác nhận người ở khoảng 1,6 m (§10), nên tốc độ cao trên robot thực rủi ro hơn mô phỏng.
 - **Ảnh hưởng đo được (thăm dò fastsim DEV, 205 thế giới, ghép cặp):**
 
-  | Nấc | C1 | B1 | C1 − B1 (p) |
+  | Mức | C1 | B1 | C1 − B1 (p) |
   |---|---|---|---|
   | 0 (đăng ký cũ, có vùng chết dạng cổng) | 74,6 % | 66,8 % | +7,8 (0,026) |
   | 1 | 85,9 % | 78,5 % | +7,3 (0,028) |
   | 2 | 93,2 % | 87,8 % | +5,4 (0,035) |
   | 3 | 91,2 % | 84,4 % | +6,8 (0,024) |
 
-  Chênh C1 − B1 giữ dấu và độ lớn ở mọi nấc. Câu hỏi nghiên cứu (§0), kịch bản, tiêu chí thành công và phép thống kê không đổi.
+  Chênh C1 − B1 giữ dấu và độ lớn ở mọi mức. Câu hỏi nghiên cứu (§0), kịch bản, tiêu chí thành công và phép thống kê không đổi.
 - **Ràng buộc phụ:**
-  - `real_trial.py` từ chối mức kẹp vượt nấc.
+  - `real_trial.py` từ chối mức kẹp vượt mức.
   - Hàng rào ±1,8 / 1,5 m và canh gác quá tốc (`--overspeed` 0,15 m/s trên mức kẹp) giữ nguyên.
-  - Ở nấc ≥ 2 phải kiểm quãng phanh trong buổi chạy thử (dừng bằng E-STOP từ 0,8 m/s trước một thùng mềm). Nếu chó trượt quá 0,5 m thì hạ một nấc.
-- **Công bố:** nêu trong bài (mục thiết lập thực nghiệm và Limitations): nấc, cách chọn, và vùng chết đo được.
+  - Ở mức ≥ 2 phải kiểm quãng phanh trong buổi chạy thử (dừng bằng E-STOP từ 0,8 m/s trước một thùng mềm). Nếu robot trượt quá 0,5 m thì hạ một mức.
+- **Công bố:** nêu trong bài (mục thiết lập thực nghiệm và Limitations): mức, cách chọn, và vùng chết đo được.

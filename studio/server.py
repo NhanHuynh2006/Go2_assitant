@@ -302,7 +302,7 @@ class ScanMap:
             raise ValueError("tên bản đồ trống")
         with self.lock:
             if self.L is None:
-                raise ValueError("chưa có bản đồ (robot chưa quét)")
+                raise ValueError("chưa có bản đồ (robot chưa khảo sát khu vực)")
             L, m = self.L.copy(), dict(self.meta)
         img = np.full(L.shape, 205, np.uint8)                       # chua biet
         img[~np.isnan(L) & (L < self.WALL)] = 254                    # trong
@@ -466,8 +466,8 @@ def gait_yaml(level):
 
 class DogScene:
     """Che do Cho that: dia diem + do vat danh dau di KEM ban do (maps/<ten>.places.yaml, .objects.yaml).
-    Chua luu ban do nao: tep phien maps/_cho_that.*"""
-    SESSION = "_cho_that"
+    Chua luu ban do nao: tep phien maps/_robot_thuc.*"""
+    SESSION = "_robot_thuc"
 
     def __init__(self):
         self.name = None
@@ -558,7 +558,7 @@ class Assistant:
             if self.mode == "dog":
                 from dog_link import DogProxyTools
                 if not self.dog.up():
-                    self.status = "chưa nối được agent trên chó"
+                    self.status = "chưa kết kết nối được agent trên robot"
                     return
                 pl, ob = DOGSCENE.ensure()
                 cfg["dog"] = {"waypoints_file": pl, "objects_file": ob, "world_sdf": "/khong_co_sdf",
@@ -611,7 +611,7 @@ class Assistant:
         gv = self.gv
         if gv is None:
             return False
-        print(f"Bạn: {text}")
+        print(f"Người dùng: {text}")
         threading.Thread(target=gv._submit, args=(text,), daemon=True).start()
         return True
 
@@ -665,7 +665,7 @@ class Assistant:
                 pass
         msg = {"wall": "Chỗ đó là vật cản hoặc sát tường",
                "outside": "Ngoài vùng bản đồ",
-               "unknown": "Chưa quét chỗ này — robot sẽ vừa đi vừa dò",
+               "unknown": "Vùng này chưa được khảo sát — robot sẽ vừa di chuyển vừa xây dựng bản đồ",
                "free": "Trống, đi được"}[st]
         return {"state": st, "ok": st in ("free", "unknown"), "msg": msg}
 
@@ -712,7 +712,7 @@ class Assistant:
             yaw = math.atan2(y - p[1], x - p[0])
         name = name or f"điểm ({x:.1f}, {y:.1f})"
         self._preempt(ns)                     # cham diem moi = DOI dich, khong xep hang sau
-        print(f"Bạn: [{gv.labels[ns]}] đi tới {name} (chấm trên bản đồ)")
+        print(f"Người dùng: [{gv.labels[ns]}] đi tới {name} (chọn trên bản đồ)")
         gv.executor.enqueue([{"tool": "go_to_pose", "args": {
             "x": float(x), "y": float(y), "yaw": float(yaw), "name": name}}], only=[ns])
         return {"ok": True, "msg": chk["msg"]}
@@ -741,7 +741,7 @@ class Assistant:
                     a["yaw"] = float(yaw)
                 acts.append({"tool": "go_to_pose", "args": a})
         self._preempt(ns)
-        print(f"Bạn: [{gv.labels[ns]}] đi lộ trình {len(pts)} điểm" + (" (tuần tra 3 vòng)" if loop else ""))
+        print(f"Người dùng: [{gv.labels[ns]}] đi lộ trình {len(pts)} điểm" + (" (tuần tra 3 vòng)" if loop else ""))
         gv.executor.enqueue(acts, only=[ns])
         return {"ok": True, "msg": f"Đi {len(pts)} điểm" + (" × 3 vòng" if loop else "")}
 
@@ -1035,7 +1035,7 @@ def make_app(args):
                f"headless:={'false' if gui else 'true'}", f"world:={world}.sdf",
                f"rviz:={'true' if b.get('rviz') else 'false'}"]
         if sim.external():
-            return {"ok": False, "msg": "Mô phỏng đang chạy ngoài app — tắt nó trước"}
+            return {"ok": False, "msg": "Mô phỏng đang chạy ngoài ứng dụng — tắt nó trước"}
         env = ros_env()
         lv = SPEED["level"]
         g = gait_yaml(lv)
@@ -1054,7 +1054,7 @@ def make_app(args):
         assistant.estop()
         movers.stop()
         sim.stop(leftovers=SIM_LEFTOVERS)          # ke ca sim bat tu terminal (ngoai app)
-        # 30/11: tro ly dang giu danh sach robot CU (vd 1 con). Bat lai sim 2 con thi no van chi thay 1 con.
+        # 30/11: tro ly dang giu danh sach robot CU (ví dụ 1 robot). Bat lai sim 2 robot thi no van chi thay 1 robot.
         # -> nap lai backend (giong khi doi ban do) de lan ket noi sau tim robot moi; nac toc do da luu file.
         reload = assistant.gv is not None
         if reload:
@@ -1092,14 +1092,14 @@ def make_app(args):
             try:
                 r = DOG.http("POST", "/controller", {"name": name}, timeout=2.0)
             except Exception as e:                            # noqa: BLE001
-                return {"ok": False, "msg": f"Không nối được agent trên chó ({e!r})"}
+                return {"ok": False, "msg": f"Không kết kết nối được agent trên robot ({e!r})"}
             if r.get("ok"):
                 print(f"[studio] cho that: bo dieu khien {name}")
             return r
         if gv is None:
             return {"ok": False, "msg": "Kết nối trợ lý trước"}
         if name not in ("mppi", "dwa", "pp", "rl", "rl_safe") + paper:
-            return {"ok": False, "msg": "Bộ điều khiển này chưa có trong server — tắt Studio rồi mở lại"}
+            return {"ok": False, "msg": "Bộ điều khiển này chưa có trong server — khởi động lại Studio"}
         from nav_local import BlobTracker
         for r in gv.robots.values():
             r.controller, r._ctrl = name, None
@@ -1117,21 +1117,21 @@ def make_app(args):
         b = await request.json()
         lv = int(b.get("level", 0))
         if lv not in SL.LEVELS:
-            return {"ok": False, "msg": "Nấc phải từ 0 tới 7"}
+            return {"ok": False, "msg": "Mức phải từ 0 tới 7"}
         SPEED["level"] = lv
         _save_speed(lv)
         gv = assistant.gv
         if gv is not None and MODE == "sim":
             _apply_speed(gv.robots.values(), lv)
         vx, vy, wz = SL.LEVELS[lv]
-        msg = f"Tốc độ nấc {lv}: vx {vx} m/s, vy {vy} m/s, quay {wz} rad/s"
+        msg = f"Tốc độ mức {lv}: vx {vx} m/s, vy {vy} m/s, quay {wz} rad/s"
         if MODE == "dog":
             st = DOG.state if DOG.up() else None
             if st is None:
-                return {"ok": True, "msg": msg + " — dùng khi khởi động trên chó", "need_restart": False}
+                return {"ok": True, "msg": msg + " — dùng khi khởi động trên robot", "need_restart": False}
             if lv > int(st.get("speed_level", 0)) or not st.get("motion"):
-                return {"ok": True, "msg": msg + f" — bridge trên chó đang kẹp nấc {st.get('speed_level', 0)}: "
-                                               "tắt rồi khởi động lại trên chó để dùng nấc này", "need_restart": True}
+                return {"ok": True, "msg": msg + f" — bridge trên robot đang kẹp mức {st.get('speed_level', 0)}: "
+                                               "tắt rồi khởi động lại trên robot để dùng mức này", "need_restart": True}
             try:
                 r = DOG.http("POST", "/speed", {"level": lv}, timeout=2.0)
             except Exception as e:                            # noqa: BLE001
@@ -1140,7 +1140,7 @@ def make_app(args):
         body = _sim_body_level(sim)
         body = lv if body is None else body
         if body < lv and not args.real:
-            msg += f" — thân Gazebo đang chạy dáng nấc {body}: tắt rồi bật lại Mô phỏng để chó đi nhanh được tới nấc này"
+            msg += f" — thân Gazebo đang chạy dáng mức {body}: tắt rồi bật lại Mô phỏng để robot đạt vận tốc của mức này"
         print(f"[studio] {msg}")
         return {"ok": True, "msg": msg, "need_restart": body < lv}
 
@@ -1282,7 +1282,7 @@ def make_app(args):
                 if gv is not None:
                     DOGSCENE.apply(gv)
             print(f"📂 Đã mở bản đồ “{b['name']}”")
-            return {"ok": True, "msg": f"Đã mở “{b['name']}”" + (" — đặt chó ở gốc ★ rồi bấm “Căn gốc”" if MODE == "dog" else "")}
+            return {"ok": True, "msg": f"Đã mở “{b['name']}”" + (" — đặt robot ở gốc ★ rồi nhấn “Căn gốc”" if MODE == "dog" else "")}
         except Exception as e:                                # noqa: BLE001
             return {"ok": False, "msg": str(e)}
 
@@ -1291,7 +1291,7 @@ def make_app(args):
         """Phien quet: on = cong them vao ban do; off = giu nguyen (ban do song van ve chong len)."""
         b = await request.json()
         SCAN.frozen = not bool(b.get("on", True))
-        msg = "Đang quét: bản đồ lớn dần khi chó đi" if not SCAN.frozen else "Đã dừng quét: bản đồ giữ nguyên"
+        msg = "Đang xây dựng bản đồ: bản đồ mở rộng theo quỹ đạo của robot" if not SCAN.frozen else "Đã dừng xây dựng bản đồ: bản đồ được giữ nguyên"
         print(f"[studio] {msg}")
         return {"ok": True, "msg": msg}
 
@@ -1306,8 +1306,8 @@ def make_app(args):
             if assistant.gv is not None:
                 DOGSCENE.apply(assistant.gv)
         SCAN.clear()
-        print("🧹 Đã xoá bản đồ quét — quét lại từ đầu")
-        return {"ok": True, "msg": "Đã xoá bản đồ, quét lại từ đầu"}
+        print("🧹 Đã xoá bản đồ đã xây dựng — xây dựng lại từ đầu")
+        return {"ok": True, "msg": "Đã xoá bản đồ, xây dựng lại từ đầu"}
 
     # ------------------------------------------------------------------ che do (Mo phong / Cho that)
     @app.post("/api/mode")
@@ -1323,14 +1323,14 @@ def make_app(args):
             f.write(m)
         if m == "dog":
             movers.stop()                                     # nguoi ao chi co trong sim
-        print(f"[studio] doi che do -> {'Chó thật' if m == 'dog' else 'Mô phỏng'} (nap lai backend)")
+        print(f"[studio] doi che do -> {'Robot thực' if m == 'dog' else 'Mô phỏng'} (nap lai backend)")
         _reexec(assistant, before=(DOG.shutdown if DOG is not None and m != "dog" else None))
         return {"ok": True, "reload": True}
 
     # ------------------------------------------------------------------ cho that
     def _need_dog():
         if DOG is None:
-            raise ValueError("Chỉ dùng ở chế độ Chó thật")
+            raise ValueError("Chỉ dùng ở chế độ Robot thực")
 
     def _dog_call(fn):
         try:
@@ -1345,7 +1345,7 @@ def make_app(args):
 
         def fn():
             if DOG.job["running"]:
-                return {"ok": False, "msg": "Đang chạy lệnh trên chó, đợi xong"}
+                return {"ok": False, "msg": "Đang chạy lệnh trên robot, vui lòng chờ hoàn tất"}
             DOG.cfg.set_ip(b.get("ip", ""))
             return {"ok": True, "msg": f"Sẽ nối tới {DOG.cfg['ip']}"}
         return _dog_call(fn)
@@ -1376,12 +1376,12 @@ def make_app(args):
             motion = b.get("mode") == "motion"
             lv = int(b.get("level", SPEED["level"]))
             if lv not in SL.LEVELS:
-                return {"ok": False, "msg": "Nấc phải từ 0 tới 7"}
+                return {"ok": False, "msg": "Mức phải từ 0 tới 7"}
             if motion:
                 SPEED["level"] = lv
                 _save_speed(lv)
             assistant.stop()                                  # tro ly cu giu proxy cu; noi lai sau khi agent len
-            assistant.gv, assistant.status = None, "chờ chó khởi động…"
+            assistant.gv, assistant.status = None, "chờ robot khởi động…"
             ok, msg = DOG.start(motion, lv)
             if ok:
                 expect_boot[0] = True
@@ -1420,7 +1420,7 @@ def make_app(args):
             x, y, yaw = float(b.get("x", 0.0)), float(b.get("y", 0.0)), float(b.get("yaw", 0.0))
             r = DOG.set_origin(x, y, yaw)
             if r.get("ok"):
-                print(f"📌 Căn gốc: chó đang đứng ở ({x:.2f}, {y:.2f}), hướng {math.degrees(yaw):.0f}°")
+                print(f"📌 Căn gốc: robot đang đứng ở ({x:.2f}, {y:.2f}), hướng {math.degrees(yaw):.0f}°")
                 return {"ok": True, "msg": f"Đã căn gốc tại ({x:.1f}, {y:.1f})"}
             return r
         return _dog_call(fn)
@@ -1431,12 +1431,12 @@ def make_app(args):
         b = await request.json()
         label = (b.get("label") or "").strip()
         if not label:
-            return {"ok": False, "msg": "Chưa có tên đồ vật"}
+            return {"ok": False, "msg": "Chưa có tên đối tượng"}
         if MODE != "dog":
-            return {"ok": False, "msg": "Đồ vật trong mô phỏng lấy từ thế giới Gazebo"}
+            return {"ok": False, "msg": "Đối tượng trong mô phỏng lấy từ thế giới Gazebo"}
         DOGSCENE.add_object(assistant.gv, label, (b.get("color") or "").strip(), float(b["x"]), float(b["y"]))
-        print(f"📦 Đã đánh dấu “{label}” tại ({float(b['x']):.2f}, {float(b['y']):.2f})")
-        return {"ok": True, "msg": f"Đã đánh dấu “{label}”"}
+        print(f"📦 Đã gán nhãn “{label}” tại ({float(b['x']):.2f}, {float(b['y']):.2f})")
+        return {"ok": True, "msg": f"Đã gán nhãn “{label}”"}
 
     @app.get("/api/scene")
     def scene():
@@ -1467,10 +1467,10 @@ def make_app(args):
                         SCAN.clear()
                     else:
                         SCAN.frozen = True
-                        FEED.add("sys", f"Đang mở “{SCAN.name}”: đặt chó đúng gốc rồi bấm Căn gốc trước khi quét tiếp.")
+                        FEED.add("sys", f"Đang mở “{SCAN.name}”: đặt robot đúng gốc rồi nhấn Căn gốc trước khi tiếp tục xây dựng bản đồ.")
                 elif boot[0] is not None and SCAN.L is not None and not SCAN.frozen:
                     SCAN.frozen = True
-                    FEED.add("sys", "Agent trên chó vừa khởi động lại: đã tạm dừng quét. Căn gốc hoặc Quét mới.")
+                    FEED.add("sys", "Agent trên robot vừa khởi động lại: đã tạm dừng xây dựng bản đồ. Căn gốc hoặc Xây dựng lại.")
                 boot[0] = DOG.boot
             try:
                 png, meta = assistant.map_png()

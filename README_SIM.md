@@ -1,4 +1,4 @@
-# GoVoice trong mô phỏng: nói chuyện với Go2 trong Gazebo, 1 hoặc 2 con, có né vật cản
+# GoVoice trong mô phỏng: nói chuyện với Go2 trong Gazebo, 1 hoặc 2 robot, có tránh vật cản
 
 Pipeline hiểu lệnh giống hệt khi chạy trên robot thật (STT → Combo/Reflex/LLM → verifier →
 SafetyGuard → AsyncExecutor). Chỉ phần "tay chân" là khác:
@@ -16,19 +16,19 @@ SafetyGuard → AsyncExecutor). Chỉ phần "tay chân" là khác:
 ```bash
 # Terminal 1: mô phỏng (Go2 có gắn D435i, trong nhà có đồ đạc chắn giữa đường)
 source /opt/ros/lyrical/setup.bash && source ~/ros2_ws/install/setup.bash
-ros2 launch go2_voice voice_sim.launch.py              # 1 con
-ros2 launch go2_voice voice_sim.launch.py robots:=2    # 2 con, spawn ở (0, 0) và (0, 1.5)
+ros2 launch go2_voice voice_sim.launch.py              # 1 robot
+ros2 launch go2_voice voice_sim.launch.py robots:=2    # 2 robot, spawn ở (0, 0) và (0, 1.5)
 # chờ khoảng 40 s cho robot đứng dậy
 
 # Terminal 2: trợ lý (thư mục này)
 source /opt/ros/lyrical/setup.bash && source venv/bin/activate
 python3 run_sim.py --voice         # nói qua mic laptop
 python3 run_sim.py                 # gõ phím
-python3 run_sim.py --no-avoid      # tắt né vật cản (để so sánh)
+python3 run_sim.py --no-avoid      # tắt tránh vật cản (để so sánh)
 ```
 
 **Xem trực tiếp:** launch mặc định mở 2 cửa sổ:
-- **Gazebo:** thế giới 3D, con chó bước đi, người đi lại.
+- **Gazebo:** thế giới 3D, robot bước đi, người đi lại.
 - **RViz** (`go2_voice/rviz/voice_sim.rviz`), là "đầu óc" của robot:
   - **bản đồ robot tự vẽ** (đen = vật, xám = chưa thấy, trắng = đã thấy trống);
   - **thân robot** kèm nhãn trạng thái ("đi tới cửa", "nhường người", "đi vòng qua vật",
@@ -63,17 +63,17 @@ cao hơn thân 0.02 m, cúi xuống 20°.
 | "đi tới cái bàn màu xanh" | *"Trong nhà không có bàn màu xanh ạ. Chỉ có màu nâu, đen thôi."* |
 | "lưu chỗ này là phòng ngủ" | **dạy chỗ bằng giọng nói**: ghi vị trí hiện tại vào file điểm; sau đó nói "vào phòng ngủ" là robot tới |
 | "đi thẳng 3 mét" mà có vật chắn giữa đường | **vòng qua vật, quay về đường thẳng cũ, tới đúng điểm 3 m**. Đích nằm trong tường/vật thì dừng và báo |
-| **2 con**, ra lệnh mà chưa gọi tên con nào | robot hỏi lại *"Dạ, con 1, con 2 hay cả hai ạ?"*; trả lời "con hai" thì con 2 làm. Sau đó, trong 2 phút, lệnh không gọi tên sẽ đi tới con vừa được gọi |
+| **2 robot**, ra lệnh mà chưa chỉ định robot | robot hỏi lại *"Vui lòng chọn: robot 1, robot 2 hay cả hai?"*; trả lời "robot hai" thì robot 2 thực hiện. Sau đó, trong 2 phút, lệnh không gọi tên sẽ đi tới con vừa được gọi |
 | "mày đang ở đâu" | trả lời bằng tên chỗ gần nhất |
-| **2 con:** "con một …", "con hai …", "cả hai …", "tất cả …" | chọn con làm |
+| **2 robot:** "con một …", "con hai …", "cả hai …", "tất cả …" | chọn con làm |
 | "con một ra cửa, còn con hai vào bếp" | mỗi con một việc, chạy song song |
-| "cả hai đổi chỗ" | hai con đổi vị trí cho nhau, tự nhường đường |
+| "cả hai đổi chỗ" | hai robot đổi vị trí cho nhau, tự nhường đường |
 | "con hai đi theo con một" | con 2 bám theo con 1, cách 0.9 m, tới khi nói "dừng lại" |
 | "con hai lại chỗ con một" | con 2 đi tới đứng cạnh con 1 |
 | "con một đang ở đâu" | trả lời bằng giọng nói |
 | "dừng lại" (không gọi tên) | **dừng tất cả** |
 
-## Né vật cản hoạt động thế nào
+## Tránh vật cản hoạt động thế nào
 
 1. **Bản đồ tự vẽ từ cảm biến** (`nav_local.OccGrid`, ô 0.1 m). Robot không được cho trước bản đồ.
    Có hai lớp:
@@ -99,7 +99,7 @@ cao hơn thân 0.02 m, cúi xuống 20°.
    ở luồng riêng (vòng điều khiển không bao giờ phải chờ) và giữ đường cũ nếu đường mới không
    tốt hơn rõ rệt, nên không đổi bên trái/phải liên tục.
 
-   Chọn bộ điều khiển: `GOVOICE_CONTROLLER=mppi|dwa|pp`, hoặc nút "Né vật cản" trong Studio.
+   Chọn bộ điều khiển: `GOVOICE_CONTROLLER=mppi|dwa|pp`, hoặc nút "Tránh vật cản" trong Studio.
    - `dwa`: Dynamic Window Approach (Fox et al. 1997), dùng chung hàm chấm điểm.
    - `pp`: bản cũ (pure pursuit, dừng lại quay mặt khi lệch > 34°, phanh ở 0.22 m), giữ lại
      để so sánh.
@@ -107,7 +107,7 @@ cao hơn thân 0.02 m, cúi xuống 20°.
    theo đúng hướng lệnh. Với bản cũ (`pp`):
    - cảm biến cho thấy dưới 0.22 m trống phía trước thì dừng;
    - kẹt quá 3 s thì lùi 0.3 m rồi lập lại đường;
-   - 3 lần liền không tìm được đường thì xoá bản đồ quanh robot (giống recovery
+   - 3 lần ngay không tìm được đường thì xoá bản đồ quanh robot (giống recovery
      "clear costmap" của Nav2).
 5. **Nhiều robot**:
    - robot kia được coi là vật cản tròn bán kính 0.45 m;
@@ -187,7 +187,7 @@ bash start_real.sh                        # nói qua mic robot
 2. `realsense2_camera` cho D435i (depth 424×240, 15 Hz).
 3. `run_real_ros.py --voice --mic-robot`.
 
-Phần né vật cản dùng cùng thuật toán với sim (`robot_real.RealRobotTools` kế thừa
+Phần tránh vật cản dùng cùng thuật toán với sim (`robot_real.RealRobotTools` kế thừa
 `RosRobotTools`). Khác ở chỗ:
 - lọc thân và chân khỏi LiDAR L1 (đã đo trên robot ngày 11/9);
 - extrinsic của L1 đo sẵn;
@@ -281,7 +281,7 @@ Các cấu hình so sánh:
 Lớp hiểu lệnh, safety và hàng đợi dùng chung một mã với sim. Khi sim đã chạy đúng:
 `bash deploy_jetson.sh`, rồi trên Jetson chạy `python3 run_real_robot.py --voice --mic-robot`.
 
-Phần né vật cản (`robot_ros.py`) hiện mới chạy trong sim. Để dùng trên robot thật, cho nó đọc:
+Phần tránh vật cản (`robot_ros.py`) hiện mới chạy trong sim. Để dùng trên robot thật, cho nó đọc:
 - `/go2/cmd_vel` và `/go2/odom` qua `go2_hardware_bridge.py --allow-motion`;
 - LiDAR L1 `/go2/lidar/points`;
 - depth của D435i từ `realsense-ros` (16UC1 hoặc mm, intrinsics lấy từ `camera_info`; cả hai

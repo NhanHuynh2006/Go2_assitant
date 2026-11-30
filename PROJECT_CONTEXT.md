@@ -215,16 +215,16 @@ Quy trình tái lập: `train_lora.py --base 1.5b --epochs 4` → `merge_lora.py
 
 **B1 — ADAPTATION bằng contextual biasing (ĐÃ ĐO, CHỐT LÀ GIẢI PHÁP CHÍNH):** `finetune_stt/make_and_eval.py` sinh 57 câu lệnh → Piper synth → đo. **Hotwords (mồi 70 từ vựng lệnh, `stt_streaming_test/hotwords.txt`) đẩy intent-match ~51% → 82.5%, WER 13.5% → 7.1%**, điểm ngọt `hotwords_score=2–3`. Zero training. Default `hotwords_score=3.0` trong `stt_transducer.py`.
 
-**→ B1 LÀ GIẢI PHÁP CHÍNH THỨC cho STT — ĐÃ DEPLOY & VERIFY TRÊN JETSON THẬT (2026-07-04).** Engine: **`stt_transducer.py`** (cùng interface `transcribe()->(text,ms)` với stt_engine → cắm thẳng). Model: `sherpa-onnx-zipformer-vi-30M-int8` (hynt, 6000h, 26MB) + hotwords. **Latency đo THẬT trên Jetson Orin NX (CPU): 78-160ms/câu** (vs PhoWhisper GPU 1800ms → nhanh ~11-23×), transcribe đúng nghĩa. sherpa-onnx 1.13.3 đã có sẵn trên chó (khỏi cần cài). Bật qua config: `stt.backend: transducer` (đã wire vào `assistant_realtime.run_voice`). Deploy bundle: `govoice_stt_b1.tar.gz` (26MB, ở project root — KHÔNG để /tmp vì bị dọn).
+**→ B1 LÀ GIẢI PHÁP CHÍNH THỨC cho STT — ĐÃ DEPLOY & VERIFY TRÊN JETSON THẬT (2026-07-04).** Engine: **`stt_transducer.py`** (cùng interface `transcribe()->(text,ms)` với stt_engine → cắm thẳng). Model: `sherpa-onnx-zipformer-vi-30M-int8` (hynt, 6000h, 26MB) + hotwords. **Latency đo THẬT trên Jetson Orin NX (CPU): 78-160ms/câu** (vs PhoWhisper GPU 1800ms → nhanh ~11-23×), transcribe đúng nghĩa. sherpa-onnx 1.13.3 đã có sẵn trên robot (khỏi cần cài). Bật qua config: `stt.backend: transducer` (đã wire vào `assistant_realtime.run_voice`). Deploy bundle: `govoice_stt_b1.tar.gz` (26MB, ở project root — KHÔNG để /tmp vì bị dọn).
 
-**Mic robot setup (đã fix trên chó):** mic 3.5mm qua hub USB → ALSA card `CS202: USB Audio` (số card/device DAO ĐỘNG, re-enumerate khi rớt/cắm lại — giống bệnh mic laptop cũ, cần cắm chắc tay). Gain mặc định 100%/32dB → clip 32767. Fix: `amixer -c <card_hiện_tại> sset 'Mic' 25%` → max am ~9706 (đẹp). Ghi native rate 48000 (không hỗ trợ 16000 trực tiếp), code tự resample. **Cần chạy lại amixer set-gain mỗi lần boot/cắm lại mic** (chưa persist qua reboot).
+**Mic robot setup (đã fix trên robot):** mic 3.5mm qua hub USB → ALSA card `CS202: USB Audio` (số card/device DAO ĐỘNG, re-enumerate khi rớt/cắm lại — giống bệnh mic laptop cũ, cần cắm chắc tay). Gain mặc định 100%/32dB → clip 32767. Fix: `amixer -c <card_hiện_tại> sset 'Mic' 25%` → max am ~9706 (đẹp). Ghi native rate 48000 (không hỗ trợ 16000 trực tiếp), code tự resample. **Cần chạy lại amixer set-gain mỗi lần boot/cắm lại mic** (chưa persist qua reboot).
 
 **B2 — fine-tune neural: ĐÃ THỬ ĐỦ, KHÔNG VƯỢT B1 (2026-07-03).** Dựng xong env k2/icefall/lhotse trên venv (torch2.11+cu126 CÓ k2 wheel `dev20260625+cuda12.6.torch2.11.0`). Nghịch lý: model fine-tune-able (`zzasdf` 68M) LẠI KÉM hơn hynt-30M+hotwords trên lệnh (64.9% < 82.5%); model tốt nhất (hynt 30M) KHÔNG có checkpoint train (chỉ jit_script.pt). Fine-tune zzasdf collapse (loss tự viết bug: base loss 385 dù decode chuẩn; forward trả 5 giá trị, cần simple/pruned_loss_scale+warmup như train.py; LoRA cũng ⁇). → GIỮ B1. Env B2 sẵn cho tương lai (cần data THẬT đa giọng + recipe `zipformer_lora` + sửa loss). Chi tiết: memory `stt-zipformer-vi-transducer-test`. (Đã xóa file thử nghiệm B2 nặng — tải lại từ HF `zzasdf/viet_iter3_pseudo_label` + clone icefall nếu cần.)
 
-### C. Deploy xuống chó — ĐANG LÀM
-1. **scp code segmenter MỚI** (combo_matcher.py + reflex_matcher.py + assistant_realtime.py) xuống chó — BẮT BUỘC, nếu không chó chạy code cũ ~57% (không có Tầng 1.5).
-2. **scp GGUF mới** (govoice-qwen2.5-1.5b-q4_k_m.gguf đã retrain) xuống chó, restart llama-server.
-3. Sửa config.yaml chó: stt device cuda + model phowhisper-small-ct2-fp16 + beam_size 5 (đã làm).
+### C. Deploy xuống robot — ĐANG LÀM
+1. **scp code segmenter MỚI** (combo_matcher.py + reflex_matcher.py + assistant_realtime.py) xuống robot — BẮT BUỘC, nếu không robot chạy code cũ ~57% (không có Tầng 1.5).
+2. **scp GGUF mới** (govoice-qwen2.5-1.5b-q4_k_m.gguf đã retrain) xuống robot, restart llama-server.
+3. Sửa config.yaml robot: stt device cuda + model phowhisper-small-ct2-fp16 + beam_size 5 (đã làm).
 4. Test `run_demo_noaction.py --voice --mic-robot` (nghe-nói, chưa hành động).
 5. Khi ổn: `run_real_robot.py` (gõ phím → giọng nói, đứng sát cầm remote).
 

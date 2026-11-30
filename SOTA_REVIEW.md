@@ -7,7 +7,7 @@
    - thị giác: CVPR, ICCV, ECCV;
    - học máy và ngôn ngữ: NeurIPS, ICML, ICLR, ACL, EMNLP.
 2. Lập danh sách ứng viên mạnh nhất.
-3. **Đo trên chính bài toán của mình**, cùng bộ bài, cùng chỉ số, nhiều lần lặp, rồi mới chọn.
+3. **Đo trên chính bài toán của nghiên cứu**, cùng bộ bài, cùng chỉ số, nhiều lần lặp, rồi mới chọn.
 
 Lý do phải đo: ở hầu hết các mảng, tài liệu **không** có một thuật toán thắng mọi bài. Kết quả
 phụ thuộc vào robot, cảm biến, môi trường và cách đặt phần thưởng.
@@ -19,10 +19,10 @@ Ký hiệu cột "Quyết định":
 
 ---
 
-## 1. Né vật cản cục bộ (phần đang tối ưu)
+## 1. Tránh vật cản cục bộ (phần đang tối ưu)
 
 ### 1.1 Tài liệu nói gì
-- **Cuộc thi BARN** (benchmark chung cho né vật cản trong không gian chật):
+- **Cuộc thi BARN** (benchmark chung cho tránh vật cản trong không gian chật):
   - báo cáo ICRA 2022 (Xiao et al., IEEE RAM 2023) kết luận bài toán **chưa giải xong**;
   - đội thắng đổi mỗi năm;
   - năm 2024 đội thắng dùng **bộ lập đường học máy kiến trúc Transformer**, lần đầu tiên trong cuộc thi.
@@ -37,7 +37,7 @@ Ký hiệu cột "Quyết định":
   - Shield-MPPI (Yin et al. 2023): thêm CBF để có bảo đảm an toàn;
   - DBaS-Log-MPPI (2025);
   - C-Uniform MPPI (2025): lấy mẫu theo bản đồ, hợp với chỗ dày vật.
-- **Học máy cho chó 4 chân:**
+- **Học máy cho robot 4 chân:**
   - **ABS** (He et al., RSS 2024): Go1 chạy trên 3 m/s không va chạm, gồm policy RL nhanh cộng
     mạng giá trị reach-avoid để chuyển sang chế độ phục hồi;
   - VIPlanner (ICRA 2024);
@@ -54,7 +54,7 @@ Ký hiệu cột "Quyết định":
   - PPO là mặc định khi chạy song song hàng nghìn môi trường trên GPU (Rudin et al., CoRL 2021);
   - **FastTD3** (Seo et al. 2025) và FastSAC: off-policy chạy song song, batch lớn, nhanh hơn PPO
     theo thời gian thực và có lúc tốt hơn;
-  - các so sánh PPO/SAC/TD3 cho bài né vật cản **không thống nhất**: TD3/SAC thường đi đường
+  - các so sánh PPO/SAC/TD3 cho bài tránh vật cản **không thống nhất**: TD3/SAC thường đi đường
     ngắn hơn, PPO mượt và ít va chạm hơn;
   - nhiều bài chỉ ra **phần thưởng quyết định nhiều hơn thuật toán**.
 

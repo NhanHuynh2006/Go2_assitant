@@ -1,6 +1,6 @@
-# GIAO THỨC NGHIÊN CỨU TỰ ĐỘNG — GoVoice né vật cản (đọc HẾT trước khi làm gì)
+# GIAO THỨC NGHIÊN CỨU TỰ ĐỘNG — GoVoice tránh vật cản (đọc HẾT trước khi làm gì)
 
-Mục tiêu: một thuật toán né vật cản/người cho Go2 (lệnh vận tốc 10 Hz) có tính mới THẬT và hơn baseline
+Mục tiêu: một thuật toán tránh vật cản/người cho Go2 (lệnh vận tốc 10 Hz) có tính mới THẬT và hơn baseline
 ĐÃ CHỈNH CÔNG BẰNG, đủ để viết 1 bài tạp chí. Kết luận âm (không hơn) cũng là kết quả hợp lệ, phải báo.
 
 ## Bối cảnh bắt buộc đọc
@@ -19,7 +19,7 @@ robot_ros.py::_navigate_mpc, fastsim.py, fs_stats.py, fs_lead.py.
 - DEV crowd-only n=101 (seed 0-149): mppi 53 %, mppi:ppl=32 63 %, mppi:ppl=16;ppl_len=0.6 62 %,
   p2+turn 65 %. => so với baseline CHỈNH, chưa có lợi thế. Nhiễu ±9 điểm.
 
-## Chống tự lừa mình (vi phạm = kết quả vứt)
+## Chống tự đánh lừa (self-deception) (vi phạm = kết quả vứt)
 1. DEV: fastsim seed 0-999. VAL: seed 2000-2399 (chỉ để chọn ứng viên cuối, điều phối viên chạy).
    TEST: seed >= 100000 và mọi bản đồ Gazebo mới: CẤM CHẠY, CẤM XEM. Chỉ điều phối viên chạy, đúng 1 lần.
 2. Mọi cấu hình đã thử (kể cả hỏng) ghi 1 dòng vào research/LOG.csv:
@@ -57,14 +57,14 @@ trên cùng thuật toán nền. Nếu không tổ hợp nào hơn "không gợi
 - DYN sở hữu dyn/ và research/REPORT_DYN.md; chỉ CPU, tối đa 2 luồng. ISAAC sở hữu ~/isaac và isaac_val/ (được phép
   pip/uv vào môi trường RIÊNG trong ~/isaac; không sudo, không apt, không đổi driver). ISAAC KHÔNG dùng GPU nặng khi
   MODEL còn train (kiểm `nvidia-smi`; chờ). OSS sở hữu oss/ (git clone chỉ ĐỌC; không chạy script/cài của repo lạ).
-- Bản ghi chó thật: ~/go2_maps/*/*.db3 (chỉ đọc, đừng sửa). Không kết nối tới chó.
-- Động học: mọi con số phải ghi NGUỒN (đo từ bản ghi của mình / bài báo có link / mã nguồn có link) và độ bất định.
+- Bản ghi robot thực: ~/go2_maps/*/*.db3 (chỉ đọc, đừng sửa). Không kết nối tới robot.
+- Động học: mọi con số phải ghi NGUỒN (đo từ bản ghi của nghiên cứu / bài báo có link / mã nguồn có link) và độ bất định.
   Số của người khác chỉ là tham khảo để so, không thay số đo. Phải nói rõ phần nào CHƯA biết và cần đo thêm ngoài đời.
 
 ## Bổ sung 3 (23/11): HAI CHẾ ĐỘ ĐỘNG HỌC
 fastsim --regime champ (dáng CHAMP trong Gazebo, bão hoà 0.29 m/s) và --regime go2 (dải đo/tài liệu của DYN, dyn/go2_params.yaml,
-lấy mẫu mỗi lượt; chó thật đi gần đúng lệnh ~0.95 nên nhanh khoảng gấp đôi CHAMP). Mọi kết luận về thuật toán phải báo Ở CẢ HAI chế độ.
-Vì triển khai là chó thật: ứng viên phải KHÔNG kém baseline ở regime go2. Gain/tau/trễ của go2 là tài liệu/giả định (bản ghi thật không
+lấy mẫu mỗi lượt; robot thực đi gần đúng lệnh ~0.95 nên nhanh khoảng gấp đôi CHAMP). Mọi kết luận về thuật toán phải báo Ở CẢ HAI chế độ.
+Vì triển khai là robot thực: ứng viên phải KHÔNG kém baseline ở regime go2. Gain/tau/trễ của go2 là tài liệu/giả định (bản ghi thật không
 có lệnh) cho tới khi người dùng đo theo dyn/HUONG_DAN_DO.md. Chú thích "theo Moussaïd 2009" trong movers.py là SAI: đừng trích trong bài.
 
 ## Bổ sung 4 (23/11): mô hình người và chỉ số chính
@@ -79,8 +79,8 @@ Người thật (THÖR, CC BY 4.0) rẽ ít hơn mô phỏng ~1.7 lần: ghi và
 
 ## Bổ sung 6 (23/11): giấy phép phần mềm
 Người dùng cho phép chấp nhận mọi giấy phép/EULA của phần mềm dùng trong dự án **mà không cần hỏi trước**. Bắt buộc: ghi tên giấy phép
-+ điều khoản quan trọng (phi thương mại, GPL, cấm phân phối lại…) vào REPORT của mình, để đưa vào phần hạn chế/tái lập của bài.
-Các giới hạn khác KHÔNG đổi: không chạm chó thật, không tiêu tiền, không sudo/driver, không đẩy/công bố ra ngoài, không chạy TEST trước khi khoá thiết kế.
++ điều khoản quan trọng (phi thương mại, GPL, cấm phân phối lại…) vào REPORT tương ứng, để đưa vào phần hạn chế/tái lập của bài.
+Các giới hạn khác KHÔNG đổi: không chạm robot thực, không tiêu tiền, không sudo/driver, không đẩy/công bố ra ngoài, không chạy TEST trước khi khoá thiết kế.
 Cập nhật 23/11: người dùng cho phép sudo và đẩy/công bố. **Chỉ coordinator** làm hai việc này (agent cần thì ghi đề nghị trong REPORT/tin nhắn,
-nêu lệnh + lý do); agent không tự sudo, không push. Vẫn cấm: chạm chó thật, tiêu tiền, chạy TEST trước khi khoá thiết kế.
+nêu lệnh + lý do); agent không tự sudo, không push. Vẫn cấm: chạm robot thực, tiêu tiền, chạy TEST trước khi khoá thiết kế.
 Cập nhật 23/11 21:00: người dùng cho phép agent tự ghi/sửa file trong ~/Documents/Go2_assitant (đã thêm quyền trong .claude/settings.local.json). Agent tự ghi REPORT và LOG của mình; vẫn không sửa file của agent khác.

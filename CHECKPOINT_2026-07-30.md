@@ -39,7 +39,7 @@ LLM server (`llama-server` cổng 8080) + loa robot (`go2_tts_speaker.py`) chạ
 
 ## 4. CHUYỂN ĐỘNG MƯỢT — bỏ cap 50cm
 - config `robot`: `max_vx 0.6`, `max_vy 0.4`, `max_vyaw 1.5`, `max_duration 20`, **`max_step_m 10`** (bỏ cap 50cm — lệnh "3 mét" đi đủ 3m), giữ `require_stand_before_move`.
-- reflex_matcher: VX 0.5 / VYAW 1.2; đi **1 khúc liền mạch** (MAX_CHUNK_S 30, không StopMove giữa chừng) → hết giật. Thêm "xoay bên phải/trái".
+- reflex_matcher: VX 0.5 / VYAW 1.2; đi **1 khúc ngay mạch** (MAX_CHUNK_S 30, không StopMove giữa chừng) → hết giật. Thêm "xoay bên phải/trái".
 
 ## 5. ĐỘNG TÁC ACROBATIC (mới, đã mở khóa)
 - Thêm: **WalkUpright** ("đứng bằng hai chân" — 2 chân sau), **HandStand** ("trồng chuối" / "đứng 2 chân trước"), **FrontJump** ("nhảy/bật về phía trước", khác Dance1). robot_tools._ACRO_TOGGLE/_ACRO_ONESHOT; safety_guard cho phép (flips vẫn chặn).
@@ -86,7 +86,7 @@ ca cau gioi thieu ISLab dai ~9s, KHONG ai noi):
   2. **mute cho toi khi mic THUC SU im**                 <- muc nay, lop CHINH
   3. doi chieu noi dung voi loi Go vua noi (>=3 tu lien tiep, trong cua so loa) <- muc 16
   4. manh <3 tu ma khong tang luat nao nhan ra           <- muc 13
-  (+ cong goi ten khi dien 2 con)
+  (+ cong goi ten khi dien 2 robot)
 
 ## 16. LOP CHAN ECHO THEO NOI DUNG (2026-07-30 — sau 3 lan va phan THOI GIAN van sot)
 - Da va co che THOI GIAN 3 lan (bien mute, han chot, hang doi loa + 1 luong noi) ma Go VAN
@@ -105,7 +105,7 @@ ca cau gioi thieu ISLab dai ~9s, KHONG ai noi):
   (khi loa dang phat), va **0/5 bi chan** khi loa da im. Hai echo con sot ("LA GOM CHU CHO XOA")
   la manh bi nat qua khong con khop tu — vo hai, chi ra mot cau tra loi FAQ.
 - Ba lop chan hien co, doc lap nhau: **mute (thoi gian)** -> **echo theo noi dung** ->
-  **manh < 3 tu khong tang luat nao nhan ra**. Khi dien 2 con con them **cong goi ten**.
+  **manh < 3 tu khong tang luat nao nhan ra**. Khi dien 2 robot con them **cong goi ten**.
 
 ## 15. SUA TRIET DE ECHO + DO TRE (2026-07-30, sau khi Nolan chay thu voi giong that)
 Trieu chung Nolan bao: *"no van nhan cau no noi"*, *"luc dau dung, cang ve sau cang bay"*,
@@ -146,22 +146,22 @@ Trieu chung Nolan bao: *"no van nhan cau no noi"*, *"luc dau dung, cang ve sau c
 - Triệu chứng: mic robot ra một tràng câu cụt ("ĐẤY", "MỘT", "CẢM ƠN") và Gô trả lời liên tục dù không ai nói. **Nội dung các mảnh chính là đuôi câu Gô vừa nói** → tự nghe chính mình.
 - Đo: nghe 60s **không cho Gô nói** → chỉ 1 mảnh rác (nền ồn KHÔNG phải thủ phạm). Trễ loa robot đo bằng `test_echo_delay.py`: tiếng ra sau **1.07–1.12s**, hết ở +1.84s; mute cũ giữ ~2.97s → **đủ dài rồi**.
 - **Nguyên nhân thật**: `self.mute` là `threading.Event` **không có bộ đếm** — mỗi câu nói một thread, thread nào sleep xong trước là `clear()` mute, kể cả khi câu sau đang phát → hở → echo → trả lời tiếp → chạy lồng.
-- **Sửa 1**: mute theo **HẠN CHÓT** (`_hold_mute` chỉ đẩy `max`, một luồng `_mute_watch` duy nhất được clear) + thêm `tts.mute_lead_s` (1.3s cho loa robot/PA, 0.1s cho loa cắm thẳng).
+- **Sửa 1**: mute theo **HẠN ROBOTT** (`_hold_mute` chỉ đẩy `max`, một luồng `_mute_watch` duy nhất được clear) + thêm `tts.mute_lead_s` (1.3s cho loa robot/PA, 0.1s cho loa cắm thẳng).
 - **Sửa 2**: chặn mảnh nhiễu **sau khi mọi tầng luật đã thử, ngay trước LLM** — <3 từ và không tầng nào nhận ra → bỏ, không gọi LLM. (Cách dùng **danh sách từ lệnh ngắn** đã thử và HỎNG: bỏ dấu thì `đúng`==`dừng`==`dung`.)
 - Kết quả: **90s không ai nói, có bật loa → 1 mảnh, bị chặn, Gô nói 0 lần**. Rác thật từ log: chặn 8/11. Câu/lệnh thật: **0/10 bị chặn nhầm**.
 - ⚠️ **Thứ tự khởi động**: `go2_tts_speaker.py` TRƯỚC (đợi "san sang") rồi mới `go2_audio_bridge.py`, ngược lại loa chết `NoSdpAnswerError`.
 - Công cụ mới: **`test_echo_delay.py`** (đo trễ loa→mic, in sẵn dòng config). Chi tiết: `CHONG_ON_MIC.md` mục 6b.
 
-## 12. HAI CON CHÓ — nhảy đồng bộ + phỏng vấn từng con (mới)
-- ⚠️ **KHÔNG được nối chung 2 LAN của 2 con**: cả hai main board đều `.161`, cả hai Jetson đều `.18` → đụng IP. Mỗi Jetson cắm **USB WiFi** để có địa chỉ thứ hai trên wifi chung; LAN `.123.x` của từng con vẫn nằm riêng.
+## 12. HAI CON ROBOT — nhảy đồng bộ + phỏng vấn từng con (mới)
+- ⚠️ **KHÔNG được nối chung 2 LAN của 2 robot**: cả hai main board đều `.161`, cả hai Jetson đều `.18` → đụng IP. Mỗi Jetson cắm **USB WiFi** để có địa chỉ thứ hai trên wifi chung; LAN `.123.x` của từng con vẫn nằm riêng.
 - **`go2_troupe.py` (mới)** — `agent` chạy trên Jetson mỗi con, `conduct` chạy trên laptop. Nhạc trưởng phân tích beat (librosa) rồi gửi CÙNG bản đồ beat cho cả hai.
-- **Nhạc phát từ LAPTOP ra loa hội trường**, không phát từ loa chó: loa chó nhỏ, và 2 con cùng phát thì lệch nhau → nghe dội. Hai con chỉ nhảy.
+- **Nhạc phát từ LAPTOP ra loa hội trường**, không phát từ loa robot: loa robot nhỏ, và 2 robot cùng phát thì lệch nhau → nghe dội. Hai con chỉ nhảy.
 - **Đồng bộ không cần NTP**: bắt tay SNTP (lấy mẫu RTT nhỏ nhất) → ra lệnh "khởi động lúc giờ RIÊNG của mày". **Đã kiểm chứng: đồng hồ 2 máy lệch 3.7s → vẫn bắt đầu cách nhau 0.10ms.**
 - Con thứ hai tự nhảy **lệch pha** (lắc ngược chiều) cho đẹp mắt.
 - **Cổng gọi tên** (`assistant_realtime._name_gate`): mỗi con chỉ đáp khi được gọi tên; **giữ lượt 12s** để MC hỏi nối tiếp khỏi gọi lại; nghe tên con kia thì nhường lượt ngay. `dừng lại` đặt TRƯỚC cổng → phanh khẩn ăn với cả hai.
 - Khớp tên theo **ranh giới từ** — lỗi đã gặp: bí danh `"cô"` nuốt chữ `"có"`. Có **cảnh báo tự động** khi tên trùng từ tiếng Việt thông dụng. Tên đang dùng: **Gô** / **Mun**.
-- Configs: **`config_cho_A.yaml`**, **`config_cho_B.yaml`**. Chi tiết + trình tự buổi diễn: **`HAI_CON_CHO.md`**.
-- ⚠️ **Chưa test với 2 con thật** (chỉ có 1 con) — phần chưa chắc là trễ SportClient của từng con có bằng nhau không.
+- Configs: **`config_cho_A.yaml`**, **`config_cho_B.yaml`**. Chi tiết + trình tự buổi diễn: **`HAI_ROBOT.md`**.
+- ⚠️ **Chưa test với 2 robot thật** (chỉ có 1 robot) — phần chưa chắc là trễ SportClient của từng con có bằng nhau không.
 
 ## 11. LOA HỘI TRƯỜNG cho buổi biểu diễn (mới)
 - Jetson **không có Bluetooth, không có jack 3.5** (chỉ HDMI) → không nối thẳng loa hội trường được. Giải pháp **không tốn tiền**: cho **laptop làm loa** (laptop có sẵn BT + jack, đang nối dây LAN với robot).

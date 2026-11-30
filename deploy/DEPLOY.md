@@ -1,14 +1,14 @@
 # Triển khai C1 / B1 lên Go2 thật (REALPREP, 25/11/2026)
 
 Mã thuật toán **không đổi**: chỉ chạy các file có sha256 trong `results/frozen_C1/SHA256SUMS_TEST`. Mọi thứ mới nằm trong `deploy/`.
-Kế hoạch thí nghiệm: `audit/REAL_PREREG.md`. Danh sách việc trong ngày: `CHECKLIST_CHO_THAT.md`.
+Kế hoạch thí nghiệm: `audit/REAL_PREREG.md`. Danh sách việc trong ngày: `CHECKLIST_ROBOT_THUC.md`.
 
 ## 0. Nguyên tắc
-- Vòng điều khiển chạy **trên Orin của chó** (Wi-Fi chỉ để gõ lệnh SSH). Lý do: memory "run onboard" (một lần quét L1 128 kB, Wi-Fi tiết kiệm điện làm odom còn 4 Hz).
+- Vòng điều khiển chạy **trên Orin của robot** (Wi-Fi chỉ để gõ lệnh SSH). Lý do: memory "run onboard" (một lần quét L1 128 kB, Wi-Fi tiết kiệm điện làm odom còn 4 Hz).
 - Chuyển động **chỉ** qua `/go2/cmd_vel` → `go2_hardware_bridge --allow-motion` → `SportClient.Move`. Không LowCmd, không SDK trong tiến trình thí nghiệm.
 - Bridge **kẹp tốc độ** (`--max-vx/--max-vy/--max-wz`) và dừng sau 0,5 s không có lệnh. Người cầm remote suốt buổi.
 - **Không** dùng `start_real.sh` / `eval_real.py` / `run_real_ros.py` cho thí nghiệm. Ba file này có lỗi đã thấy offline:
-  không đặt `ROS_DOMAIN_ID` (SDK và rclpy cùng domain 0 → "Precondition Not Met"), cấu hình Cyclone ở `/tmp` (chó xoá `/tmp` khi khởi động),
+  không đặt `ROS_DOMAIN_ID` (SDK và rclpy cùng domain 0 → "Precondition Not Met"), cấu hình Cyclone ở `/tmp` (robot xoá `/tmp` khi khởi động),
   sai đường dẫn bridge, và `eval_real.py` khởi tạo SportClient trong cùng tiến trình.
 
 ## 1. Trên laptop: đóng gói
@@ -18,21 +18,21 @@ bash deploy/make_bundle.sh      # kiểm sha256 đóng băng → dist/govoice_re
 ```
 Gói gồm:
 - **11 file đóng băng**: nav_local, nav_prism2, robot_ros, isaac_val/cmd_shaper, research/algo_fast/fast.c, fastsim, movers, crowd_models, oracle_ctrl, dyn/go2_params.{py,yaml}.
-  fastsim và các file đi cùng chỉ dùng cho bench trên chó.
+  fastsim và các file đi cùng chỉ dùng cho bench trên robot.
 - **4 file chạy kèm không đóng băng**: robot_real.py (sha c59b692f…), reflex_matcher.py (324551cc…), dyn/__init__.py, dyn/bagio.py.
 - **Phiên đo động học**: dyn/sysid_real.py, dyn/HUONG_DAN_DO.md.
-- **deploy/\***, SHA256SUMS_TEST, FROZEN.md, REAL_PREREG.md, REAL_SCHEDULE.csv, CHECKLIST_CHO_THAT.md.
+- **deploy/\***, SHA256SUMS_TEST, FROZEN.md, REAL_PREREG.md, REAL_SCHEDULE.csv, CHECKLIST_ROBOT_THUC.md.
 
 Không chép: `fast.so` (bản x86-64, không chạy được trên aarch64), rl_nav/ (C1/B1 không dùng gợi ý RL), file Gazebo.
 
-## 2. Chép lên chó (chỉ khi đã ở cạnh chó, ngày thí nghiệm)
+## 2. Chép lên robot (chỉ khi đã ở cạnh robot, ngày thí nghiệm)
 ```bash
 scp -i ~/.ssh/go2_key dist/govoice_real_<ngày>.tar.gz unitree@<ip>:~/
 ssh -i ~/.ssh/go2_key unitree@<ip> 'mkdir -p ~/govoice_real && tar xzf ~/govoice_real_<ngày>.tar.gz -C ~/govoice_real'
 ```
 `<ip>`: 192.168.123.18 nếu cắm dây; nếu qua Wi-Fi thì xem IP trên router (IP đổi theo mạng).
 
-## 3. Kiểm trên chó: mã khớp hash đóng băng
+## 3. Kiểm trên robot: mã khớp hash đóng băng
 ```bash
 cd ~/govoice_real && bash deploy/verify_on_dog.sh --fast-so     # không gửi lệnh chuyển động nào; khoảng 10-15 phút
 ```
@@ -57,7 +57,7 @@ VX=0.20 VY=0.15 WZ=0.40 DEPTH=0 bash deploy/start_stack.sh    # CHẠY THỬ, t�
 bash deploy/start_stack.sh stop
 VX=0.30 VY=0.15 WZ=0.50 DEPTH=0 bash deploy/start_stack.sh    # THÍ NGHIỆM CHÍNH (vy 0,15: sửa đổi #1 REAL_PREREG, 26/11)
 ```
-- Script **từ chối** VX > 0,35, VY > 0,30, WZ > 0,80 nếu không đặt `LEVEL`. Có `LEVEL=0..7` (sửa đổi #3, 30/11) thì trần là đúng nấc đó; `real_trial.py --speed-level` phải cùng nấc.
+- Script **từ chối** VX > 0,35, VY > 0,30, WZ > 0,80 nếu không đặt `LEVEL`. Có `LEVEL=0..7` (sửa đổi #3, 30/11) thì trần là đúng mức đó; `real_trial.py --speed-level` phải cùng mức.
 - Script không chạy nếu đã có bridge, go2_auto hoặc tour_driver.
 - Script lưu PID vào `~/realprep/pids/` và chỉ dừng theo PID hoặc nhóm tiến trình.
 - **29/11: bỏ OS1, chỉ dùng L1 (`/go2/lidar/points`).** `MERGED=1` (mặc định tắt) chạy ouster_node + lidar_merge để có `/go2/lidar/merged` (L1 + OS1, base_link).
@@ -92,13 +92,13 @@ python3 deploy/real_trial.py --run --out ~/realprep/main --cloud /go2/lidar/poin
   6. Người vận hành trả lời 3 câu: chạm người? chạm vật? lỗi hạ tầng?
   7. Ghi `trials.csv`.
 - **Cấu hình không hiện trên màn hình** trong lúc chạy, để làm mù cho người cầm remote và người đi bộ.
-- Đã kiểm khói trên laptop với "chó giả" (localhost, domain riêng, không có robot): 2 lượt đến đích, 1 lượt thất bại do gạt remote được bắt đúng, bag ghi được.
+- Đã kiểm khói trên laptop với "robot giả lập" (localhost, domain riêng, không có robot): 2 lượt đến đích, 1 lượt thất bại do gạt remote được bắt đúng, bag ghi được.
   Lần kiểm này bắt được và đã sửa 2 lỗi: thiếu thư mục bags, và tracker v2→v3 gây `KeyError('x')` ở mọi lần quét.
 
 ## 6. Ngân sách CPU và các quyết định khoá trước lượt 1
 Đo trên laptop (Ryzen 7 8745H, 1 nhân, nice 19):
 
-| phần | Py 3.14 + numpy 2.5 | Py 3.8 + numpy 1.24 (như chó) |
+| phần | Py 3.14 + numpy 2.5 | Py 3.8 + numpy 1.24 (như robot) |
 |---|---|---|
 | `_on_cloud` mỗi lần quét, cloud merged (~30 k điểm) | 5,0 ms TB, p95 10,2 | 6,8 ms TB, p95 13,9 |
 | `_on_cloud`, chỉ L1 | 1,1 ms TB, p95 2,3 | (chưa đo) |
@@ -117,12 +117,12 @@ python3 deploy/real_trial.py --run --out ~/realprep/main --cloud /go2/lidar/poin
   Quỹ đạo điều khiển trong fastsim thì **không trùng bit** (số bước khác nhau). Kết quả có tương đương về thống kê hay không: xem REPORT_REALPREP §4.
 
 ## 7. Đường dừng khẩn cấp (từ mạnh tới nhẹ)
-1. **Remote L2+B**: damp ở firmware, chó nằm xuống. Luôn dùng được, kể cả khi Orin treo. Đây là phanh chính.
-2. **Gạt cần remote**: bridge ngừng chuyển `/go2/cmd_vel` ngay và trong 2 s sau đó; chó theo remote. Runner ghi lượt là "giành quyền" (thất bại).
+1. **Remote L2+B**: damp ở firmware, robot nằm xuống. Luôn dùng được, kể cả khi Orin treo. Đây là phanh chính.
+2. **Gạt cần remote**: bridge ngừng chuyển `/go2/cmd_vel` ngay và trong 2 s sau đó; robot theo remote. Runner ghi lượt là "giành quyền" (thất bại).
 3. **Enter** trong cửa sổ runner: `r.stop()` (hủy + 3 lệnh 0). **Ctrl-C** hoặc rớt SSH: runner dừng robot và thoát.
 4. Cửa sổ SSH thứ hai: `bash deploy/estop.sh`. Lệnh này gửi SIGINT tới runner theo PID file, rồi phát 5 lệnh 0. `--bridge` thì tắt cả bridge (StopMove).
 5. Tiến trình runner chết: bridge giữ Move(0) sau 0,5 s và gọi StopMove sau 2 s.
-   Nếu chính bridge treo, tài liệu thứ cấp nói Move chỉ "sống" 1 s, nhưng **điều này chưa kiểm trên con chó này**.
+   Nếu chính bridge treo, tài liệu thứ cấp nói Move chỉ "sống" 1 s, nhưng **điều này chưa kiểm trên robot này**.
    Vì vậy L2+B là phanh duy nhất đáng tin.
 
 ## 8. `~cs` (bộ nắn lệnh)
@@ -132,7 +132,7 @@ python3 deploy/real_trial.py --run --out ~/realprep/main --cloud /go2/lidar/poin
   - |Δvy| ≤ 1,5/s, |Δwz| ≤ 2,5/s.
 - Isaac: ngã 6/200 → 0/200. fastsim go2: mất 5–8 điểm, chưa có ý nghĩa.
 - **Đã thấy offline**: phanh cuối của robot_ros (free < 0,09 m) đặt vx = vy = 0 *trước* shaper, nên vy vẫn bị giới hạn tốc độ đổi.
-  Sau khi phanh, chó có thể còn nhận vy ≤ 0,15 m/s thêm 1 nhịp (0,1 s). Chú thích "lệnh dừng đi qua nguyên vẹn" trong cmd_shaper.py
+  Sau khi phanh, robot có thể còn nhận vy ≤ 0,15 m/s thêm 1 nhịp (0,1 s). Chú thích "lệnh dừng đi qua nguyên vẹn" trong cmd_shaper.py
   chỉ đúng với `install()` (bọc `_twist`), không đúng với đường gọi trong robot_ros.
   Ảnh hưởng: tối đa ~1,5 cm. Ghi vào hạn chế; không sửa vì file đã đóng băng.
 
@@ -145,7 +145,7 @@ python3 deploy/real_trial.py --run --out ~/realprep/main --cloud /go2/lidar/poin
 | Python 3.8 / numpy 1.24 / scipy 1.10 | cú pháp 3.8 OK; chạy thật perception, bench, real_trial --dry trong venv 3.8.20 + numpy 1.24.4 + scipy 1.10.1 | verify §3 |
 | Foxy: `TransformListener` không có `static_only` → nghe cả `/tf` (chiếm GIL) | không sửa được (đóng băng) | `ros2 topic hz /tf`; nếu > 30 Hz thì tắt robot_state_publisher trong lúc thí nghiệm |
 | `ros2 bag record`: Foxy nhận topic theo vị trí, bản mới dùng `--topics` | runner chọn theo `ROS_DISTRO` | verify §4 |
-| Laptop Lyrical (Fast DDS 3) vào domain 1 làm Cyclone 0.10 trên chó **abort** bridge | — | laptop KHÔNG source ROS khi SSH; nếu cần xem topic thì dùng `config/fastdds_go2.xml` |
+| Laptop Lyrical (Fast DDS 3) vào domain 1 làm Cyclone 0.10 trên robot **abort** bridge | — | laptop KHÔNG source ROS khi SSH; nếu cần xem topic thì dùng `config/fastdds_go2.xml` |
 | 2 bridge cùng chạy (start_hardware_bridge tự khởi động lại) | start_stack từ chối | `ps -o pid,args -C python3 \| grep bridge` = 1 dòng |
 | OS1 cấp nguồn từ Go2 → Orin treo | — | OS1 dùng nguồn riêng; `journalctl -k \| grep -i nvme` sau mỗi giờ |
 | D435i chỉ chạy USB 2.1; realsense_node không có camera_info cho depth | caminfo_relay.py | quyết định DEPTH trước lượt 1 |

@@ -43,6 +43,6 @@ Có **checklist xác nhận an toàn** trước khi chạy (gõ 'co' để tiế
 1. **Laptop:** `run_demo_noaction.py --voice` — test nghe-nói, xem logic đúng không
 2. **Jetson, gõ phím:** `run_real_robot.py` — gõ "đứng lên" → "đi thẳng" → "dừng lại", đứng sát cầm remote
 3. **Jetson, giọng nói:** `run_real_robot.py --voice` — khi đã tin tay
-4. **Mic robot:** thêm `--mic-robot` khi muốn dùng mic của chó
+4. **Mic robot:** thêm `--mic-robot` khi muốn dùng mic của robot
 
 ⚠️ Luôn: tắt app Unitree, cầm remote (L2+B phanh cứng), chỗ trống ≥2×2m, pin ≥50%.

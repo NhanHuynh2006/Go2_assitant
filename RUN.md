@@ -4,7 +4,7 @@
 >
 > | Tình huống | Config | Mic | Loa |
 > |---|---|---|---|
-> | **Mặc định — dùng mic con chó** | `config_robot_mic.yaml` | mic robot (WebRTC→UDP) | loa robot |
+> | **Mặc định — dùng mic robot** | `config_robot_mic.yaml` | mic robot (WebRTC→UDP) | loa robot |
 > | **Biểu diễn hội nghị** | `config_hoinghi.yaml` | mic robot | **loa hội trường qua laptop** |
 > | Mic USB type-C (cũ, không dùng nữa) | `config_typec.yaml` | mic USB | loa robot |
 >
@@ -13,7 +13,7 @@
 
 ---
 
-## Chạy với MIC CON CHÓ — 3 terminal (cách dùng thường ngày)
+## Chạy với MIC CON ROBOT — 3 terminal (cách dùng thường ngày)
 
 **T1 — LLM server** (bỏ qua nếu cổng 8080 đã có):
 ```bash
@@ -85,7 +85,7 @@ Gõ câu hỏi (bạn là ai / trường bạn tên gì / ISLab là gì / đi th
 
 ## (Cũ) Chạy với MIC USB type-C — 3 terminal
 
-**🖥️ Terminal 1 — LLM server** (bộ não). Nếu cổng 8080 đã có server thì BỎ QUA (đừng chạy trùng):
+**🖥️ Terminal 1 — LLM server** (mô hình ngôn ngữ). Nếu cổng 8080 đã có server thì BỎ QUA (đừng chạy trùng):
 ```bash
 cd ~/NhanHuynh/go2_jetson_demo
 ./llama.cpp/build/bin/llama-server -m govoice-qwen2.5-1.5b-q4_k_m.gguf -ngl 99 -c 2048 --port 8080

@@ -1,7 +1,7 @@
 # Cài USB WiFi + Bluetooth (RTL8821CU) cho Jetson trong Go2
 
 Dongle: **WB-602 / chipset Realtek RTL8821CU** (`lsusb` ra `0bda:c820`).
-Đã cài xong trên con chó #1 ngày 2026-08-02. File này để làm y hệt cho con #2.
+Đã cài xong trên robot #1 ngày 2026-08-02. File này để làm y hệt cho con #2.
 
 Kernel Jetson: `5.10.104-tegra` (JetPack R35.3.1).
 

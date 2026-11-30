@@ -19,7 +19,7 @@ export GOVOICE_FAST_SO=$PWD/research/algo_fast/fast.so
 ros2 launch go2_voice voice_sim.launch.py world:=voice_office.sdf
 ```
 
-- Chờ khoảng 30–40 s cho tới khi con chó đứng lên trong Gazebo.
+- Chờ khoảng 30–40 s cho tới khi robot đứng lên trong Gazebo.
 - Không muốn mở RViz thì thêm `rviz:=false`.
 
 ## 2. Cách A: tự chạy lần lượt 8 tình huống (C1 rồi B1, tiện quay cảnh so sánh)
@@ -41,7 +41,7 @@ venv/bin/python eval_sim.py --suite office --trials 1 --out results/demo_office 
 
 **Kết quả:** `results/demo_office/summary.md`, gồm thành công, va chạm và thời gian.
 
-Cách này chỉ hiện con chó và người trong Gazebo. RViz không vẽ người đang được theo dõi; muốn có thì dùng Cách B.
+Cách này chỉ hiện robot và người trong Gazebo. RViz không vẽ người đang được theo dõi; muốn có thì dùng Cách B.
 
 ## 3. Cách B: tự ra lệnh, RViz vẽ đầy đủ (người đang theo dõi, mũi tên vận tốc, đường đi)
 
@@ -69,7 +69,7 @@ GOVOICE_CONTROLLER='mppi~t3~nl:ppl=100;ppl_len=0.5' venv/bin/python run_sim.py -
 
 Muốn nói bằng mic thay vì gõ phím thì bỏ `--no-tts` và thêm `--voice`. Cần llama-server cho câu phức tạp; lệnh đơn vẫn chạy.
 
-## 3b. Cách C: GoVoice Studio, chấm lên bản đồ để chó đi (app có giao diện)
+## 3b. Cách C: GoVoice Studio, chấm lên bản đồ để robot đi (app có giao diện)
 
 ```bash
 cd ~/Documents/Go2_assitant
@@ -78,17 +78,17 @@ GOVOICE_CONTROLLER='p3+geo-haz+gcv~t3~nl:ppl=32;ppl_len=0.5' python3 studio/govo
 
 Muốn mở trên trình duyệt thay cho cửa sổ app thì thêm `--browser`. Muốn cài hẳn thì chạy `sudo apt install ./dist/govoice-studio_0.2.0_all.deb`, sau đó tìm **GoVoice Studio** trong menu.
 
-Giao diện mới (30/11, v0.4): thanh trên cùng có công tắc **Mô phỏng / Chó thật**, trạng thái và nút **E‑STOP**;
+Giao diện mới (30/11, v0.4): thanh trên cùng có công tắc **Mô phỏng / Robot thực**, trạng thái và nút **E‑STOP**;
 cột trái là các bước; giữa là bản đồ; cột phải là ô Ra lệnh. Mục này dùng chế độ **Mô phỏng**
-(chế độ Chó thật: xem `studio/HUONG_DAN_CHO_THAT.md`).
+(chế độ Robot thực: xem `studio/HUONG_DAN_ROBOT_THUC.md`).
 
 0. Ở bước **1 · Mô phỏng**, mặc định đã chọn **Văn phòng** (30×20 m) và tick **3D**; tick 3D thì cửa sổ Gazebo sẽ mở.
-   Ở thẻ **Robot**, ô **Né vật cản** chọn **C1 · MPPI nhận biết rủi ro** (thuật toán trong bài). Có thể chọn **B1** hoặc **DRA\*** để so sánh.
+   Ở thẻ **Robot**, ô **Tránh vật cản** chọn **C1 · MPPI nhận biết rủi ro** (thuật toán trong bài). Có thể chọn **B1** hoặc **DRA\*** để so sánh.
    Nếu sim đang chạy sẵn bản đồ cũ (Nhà nhỏ), tắt nó trước.
-1. Bấm **Chạy tất cả**. App tự bật mô phỏng, LLM và trợ lý, mất khoảng 40 s. Nếu sim đã chạy sẵn từ Terminal 1 thì app dùng luôn sim đó.
+1. Bấm **Khởi động toàn bộ**. App tự bật mô phỏng, LLM và trợ lý, mất khoảng 40 s. Nếu sim đã chạy sẵn từ Terminal 1 thì app dùng luôn sim đó.
 2. Có nhiều cách ra lệnh:
    - bấm lên bản đồ rồi bấm **Đi tới đây**, hoặc **bấm đúp** để đi luôn;
-   - **Chấm nhanh** (phím G, trên thanh công cụ bản đồ): bấm rồi kéo để chọn cả hướng quay mặt khi tới nơi;
+   - **Chọn đích nhanh** (phím G, trên thanh công cụ bản đồ): bấm rồi kéo để chọn cả hướng quay mặt khi tới nơi;
    - **Shift + bấm nhiều điểm** để tạo lộ trình, rồi bấm **Đi lộ trình** hoặc **Tuần tra**;
    - gõ hoặc nói lệnh như "đi tới bếp".
 3. Bấm **E‑STOP** hoặc phím **Esc** để dừng ngay.
@@ -98,14 +98,14 @@ không bao giờ đè lên nhau: nhãn nào sẽ đè thì tạm ẩn, phóng to
 Tắt mô phỏng hỏi lại bằng hộp thoại; tắt xong trợ lý tự nạp lại để lần bật sau nhận đúng số robot.
 
 Trong Studio, sim có thêm hai điều chỉnh chỉ dùng cho demo:
-- Vận tốc ngang bị kẹp ở 0,15 m/s, giống bridge của chó thật. Muốn đổi thì đặt `GOVOICE_SIM_VY_CAP=0.25` trước lệnh mở Studio; đặt `0` để tắt.
+- Vận tốc ngang bị kẹp ở 0,15 m/s, giống bridge của robot thực. Muốn đổi thì đặt `GOVOICE_SIM_VY_CAP=0.25` trước lệnh mở Studio; đặt `0` để tắt.
 - Đường kế hoạch MPPI trên bản đồ chỉ vẽ lại tối đa 2 lần mỗi giây.
 
-Lựa chọn **C1 + êm (cấu hình chó thật)** là C1 cộng bộ nắn lệnh `~cs`, đúng cấu hình sẽ dùng cho chó thật.
+Lựa chọn **C1 + bộ nắn lệnh (cấu hình robot thực)** là C1 cộng bộ nắn lệnh `~cs`, đúng cấu hình sẽ dùng cho robot thực.
 
-**Chọn tốc độ (thêm 30/11):** ở thẻ **Robot**, ô **Tốc độ** có 8 nấc (nhớ qua lần tắt/mở app), giống hệt nấc trên chó thật (`LEVEL=n` / `--speed-level n`):
+**Chọn tốc độ (thêm 30/11):** ở thẻ **Robot**, ô **Tốc độ** có 8 mức (nhớ qua lần tắt/mở app), giống hệt mức trên robot thực (`LEVEL=n` / `--speed-level n`):
 
-| Nấc | Tiến (m/s) | Ngang (m/s) | Quay (rad/s) |
+| Mức | Tiến (m/s) | Ngang (m/s) | Quay (rad/s) |
 |---|---|---|---|
 | 0 | 0,3 | 0,15 | 0,5 |
 | 1 | 0,6 | 0,3 | 1,0 |
@@ -116,9 +116,9 @@ Lựa chọn **C1 + êm (cấu hình chó thật)** là C1 cộng bộ nắn l�
 | 6 | 2,5 | 1,0 | 3,0 |
 | 7 | 3,7 | 1,0 | 4,0 |
 
-- Đổi nấc thì bộ điều khiển nhận ngay ở lệnh đi kế tiếp.
-- Thân chó trong Gazebo (dáng đi CHAMP) chỉ đi nhanh được tới nấc đã chọn **lúc bật Mô phỏng**. Muốn lên nấc cao hơn: chọn nấc trước, rồi tắt và bật lại Mô phỏng. App sẽ nhắc khi cần làm vậy.
-- CHAMP chỉ là dáng đi mô phỏng, không phải bộ điều khiển của Unitree. Đo ngày 30/11 trên bản đồ văn phòng: **nấc 3** chạy tối đa 1,06 m/s, tới đích lệch 0,16 m; **nấc 5** chỉ đạt khoảng 1,1 m/s, lệch hướng rồi kẹt. Vì vậy trong Gazebo nên dùng **tối đa nấc 3**. Các nấc cao hơn chỉ có ý nghĩa với chó thật và fastsim (xem `research/REPORT_REALPREP.md` §10).
+- Đổi mức thì bộ điều khiển nhận ngay ở lệnh đi kế tiếp.
+- Thân robot trong Gazebo (dáng đi CHAMP) chỉ đi nhanh được tới mức đã chọn **lúc bật Mô phỏng**. Muốn lên mức cao hơn: chọn mức trước, rồi tắt và bật lại Mô phỏng. App sẽ nhắc khi cần làm vậy.
+- CHAMP chỉ là dáng đi mô phỏng, không phải bộ điều khiển của Unitree. Đo ngày 30/11 trên bản đồ văn phòng: **mức 3** chạy tối đa 1,06 m/s, tới đích lệch 0,16 m; **mức 5** chỉ đạt khoảng 1,1 m/s, lệch hướng rồi kẹt. Vì vậy trong Gazebo nên dùng **tối đa mức 3**. Các mức cao hơn chỉ có ý nghĩa với robot thực và fastsim (xem `research/REPORT_REALPREP.md` §10).
 
 **Xem tia LiDAR và camera trước:** Studio không có hai khung này, phải mở RViz:
 
@@ -130,15 +130,15 @@ Chạy lệnh trên sau các dòng `source`/`export` ở mục 0.
 
 Muốn có người đi bộ thì chạy thêm `movers.py` (Terminal 2 ở Cách B). Hướng dẫn đầy đủ nằm trong `studio/README.md`.
 
-## 3c. Chó bị lật trong sim
+## 3c. Robot bị lật trong sim
 
-Người ảo được dịch chuyển cưỡng bức theo từng bước, và 30 % trong số họ "mải nhìn điện thoại" nên không né robot. Vì vậy khi họ đâm vào, chó có thể bị đẩy lật. Lúc đó chạy:
+Người ảo được dịch chuyển cưỡng bức theo từng bước, và 30 % trong số họ "mải nhìn điện thoại" nên không né robot. Vì vậy khi họ đâm vào, robot có thể bị đẩy lật. Lúc đó chạy:
 
 ```bash
 bash ~/Documents/Go2_assitant/dung_cho_day.sh
 ```
 
-Lệnh này dựng chó dậy tại chỗ, giữ nguyên hướng mặt. Sau đó ra lệnh đi tiếp như bình thường.
+Lệnh này dựng robot dậy tại chỗ, giữ nguyên hướng mặt. Sau đó ra lệnh đi tiếp như bình thường.
 
 ## 4. Tắt
 

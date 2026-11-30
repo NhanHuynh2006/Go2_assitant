@@ -1,6 +1,6 @@
 # CHỐNG ỒN CHO MIC ROBOT — GoVoice
 
-> 2026-07-30. Trả lời: *"lấy mic con chó mà không bị nhiễu tiếng ồn"*.
+> 2026-07-30. Trả lời: *"lấy mic robot mà không bị nhiễu tiếng ồn"*.
 > **Kết quả chính: mic robot từ 0/6 câu → 35/36 câu.** Tất cả số dưới đây đo trên
 > chính Jetson này, với tiếng ồn THẬT ghi từ mic robot — không phải ước lượng.
 >
@@ -136,11 +136,11 @@ Chỉ đo một mặt là bẫy: khử thật mạnh thì hết rác nhưng đi�
 Lần chạy thật đầu tiên bằng mic robot, log ra một tràng câu cụt và Gô trả lời liên tục
 dù không ai nói:
 ```
-🗣️ Nghe: ĐẤY      🐶 Gô: Dạ, đứng dậy liền!
+🗣️ Nghe: ĐẤY      🐶 Gô: Dạ, đứng dậy ngay!
 🗣️ Nghe: MỘT      🐶 Gô: Ok, làm ngay!
-🗣️ Nghe: CẢM ƠN   🐶 Gô: Không có chi, mình vui lắm nè!
+🗣️ Nghe: CẢM ƠN   🐶 Gô: Không có chi, mình vui lắm!  (câu phản hồi khẩu ngữ của phiên bản cũ)
 ```
-Nhìn nội dung là ra bệnh: Gô nói *"Dạ, **đứng dậy** liền"* → mic nghe **"ĐẤY"**;
+Nhìn nội dung là ra bệnh: Gô nói *"Dạ, **đứng dậy** ngay"* → mic nghe **"ĐẤY"**;
 nói *"**cảm ơn** bạn đã quan tâm"* → nghe **"CẢM ƠN"**. **Nó đang nghe chính nó.**
 
 ### Chẩn đoán (đo, không đoán)
@@ -164,7 +164,7 @@ khi câu sau vẫn đang phát**. Nên:
 
 ### Hai lớp sửa
 
-1. **Mute theo HẠN CHÓT** (`_hold_mute` + `_mute_watch`): mỗi câu chỉ **đẩy hạn chót ra
+1. **Mute theo HẠN ROBOTT** (`_hold_mute` + `_mute_watch`): mỗi câu chỉ **đẩy hạn robott ra
    xa** (`max`), không bao giờ rút ngắn; **chỉ một luồng canh** được phép `clear`.
    Thêm `tts.mute_lead_s` (mặc định **1.3s** cho loa robot/hội trường, 0.1s cho loa cắm
    thẳng) vì tiếng qua WebRTC ra trễ ~1.1s.
@@ -185,7 +185,7 @@ khi câu sau vẫn đang phát**. Nên:
 | 11 mảnh rác thật từ log | đều được trả lời | **8/11 bị chặn** (3 mảnh còn lại khớp FAQ xã giao → trả lời nhanh, không qua LLM) |
 | 10 câu/lệnh thật | — | **0/10 bị chặn nhầm** |
 
-> Khi biểu diễn có **2 con** thì `require_name: true` là lớp lọc thứ ba: mảnh nhiễu
+> Khi biểu diễn có **2 robot** thì `require_name: true` là lớp lọc thứ ba: mảnh nhiễu
 > không bao giờ chứa chữ "Gô"/"Mun" nên bị bỏ hết.
 
 ### Đo lại trên robot khác
@@ -232,7 +232,7 @@ tự cảnh báo ngay.
 **Nguyên nhân:** `go2_tts_speaker.py` có **hàng đợi phát** (`TTSTrack.q`) — các câu xếp
 hàng phát nối tiếp. Nhưng assistant tính mute **từ lúc GỬI**. Khi câu dồn lại, tiếng
 thực sự ra trễ hơn lúc gửi ngày một nhiều → mute hết hạn trước khi tiếng ra → nghe
-chính mình → trả lời → dồn thêm → **vòng xoáy tăng dần**.
+chính phản hồi của robot → trả lời → dồn thêm → **vòng xoáy tăng dần**.
 
 **Sửa:** mô hình hoá hàng đợi loa trong assistant:
 ```
@@ -277,7 +277,7 @@ mic robot → WebRTC/Opus (port 9991) → go2_audio_bridge.py → UDP 16k → au
 (quét cả dải `192.168.123.0/24` — chỉ có 3 máy: `.18` Jetson, `.99` laptop, `.161` main board).
 Sách hướng dẫn mục 1.3.3 nói Voice Module rẽ ra cổng USB, nhưng cổng đó nằm bên CPU
 chính — Jetson không với tới. **WebRTC là đường duy nhất**, nên audio đã bị Opus nén +
-AGC của robot xử lý trước khi tới tay mình.
+AGC của robot xử lý trước khi tín hiệu tới hệ thống.
 
 ---
 

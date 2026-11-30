@@ -51,6 +51,7 @@ os.environ.setdefault("FASTDDS_BUILTIN_TRANSPORTS", "LARGE_DATA")
 os.environ.setdefault("RMW_IMPLEMENTATION", "rmw_cyclonedds_cpp")
 
 from assistant_realtime import GoVoiceRT, load_config  # noqa: E402
+from formal_vi import formalize  # noqa: E402
 from async_executor import AsyncExecutor  # noqa: E402
 from fleet import FleetExecutor, FleetParser, parse_fleet_intent  # noqa: E402
 from reflex_matcher import norm  # noqa: E402
@@ -171,7 +172,7 @@ class GoVoiceSim(GoVoiceRT):
         closed_loop = s.get("closed_loop", True) if closed_loop is None else closed_loop
         self.labels, self.robots, exs = {}, {}, {}
         for i, ns in enumerate(robots):
-            label = f"con {i + 1}" if len(robots) > 1 else "go2"
+            label = f"robot {i + 1}" if len(robots) > 1 else "go2"
             # gazebo/odom (OdometryPublisher) da la TOA DO WORLD = map, ke ca con spawn o
             # (0, 1.5): goc = 0. (Ban dau cong them cho spawn -> con 2 lech 1.5 m moi
             # lan go_to.) sim.spawn chi can khi dung nguon odom bat dau tu 0 (EKF, robot that).
@@ -219,11 +220,13 @@ class GoVoiceSim(GoVoiceRT):
         self.print_inventory()
 
     def _notify(self, label, text):
+        text = formalize(text)                              # 30/11: van viet (cau robot_ros dong bang)
         print(f"   \U0001F4E2 [{label}] {text}")
         self._speak_async(text if len(self.labels) == 1 else f"{label.capitalize()}: {text}")
 
     def _say(self, text):
-        print(f"\U0001F436 Gô: {text}   [Fleet]")
+        text = formalize(text)
+        print(f"\U0001F916 Robot: {text}   [Fleet]")
         self._speak_async(text)
 
     def _place(self, ns):
@@ -568,7 +571,7 @@ def main():
     try:
         if a.cmd:
             for c in a.cmd:
-                print(f"\nBạn: {c}")
+                print(f"\nNgười dùng: {c}")
                 gv.process(c)
                 gv.wait_idle()
         elif a.both:

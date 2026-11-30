@@ -10,19 +10,19 @@
 
 ## 00. KẾ HOẠCH TỔNG TỚI KHI CÓ KẾT QUẢ VIẾT BÁO (23h30 22/11 — người dùng giao toàn quyền điều phối)
 **TRẠNG THÁI 30/11 01:10 (mới nhất):**
-- **Chó thật đã làm (29/11):** kiểm gói (ĐẠT), bước 4 ghi có người (chỉ L1, bỏ OS1 — sửa đổi #2), đo động học giai đoạn 1 (A, B, C).
-- **Phát hiện:** SportClient.Move có vùng chết lớn ở tốc độ thấp (REPORT_REALPREP §9). Thăm dò fastsim §10: nấc tốc độ 2–3 tốt nhất, C1 > B1 ở mọi nấc → **sửa đổi #3** (nấc tốc độ, tối đa nấc 3, chọn trong buổi chạy thử).
-- **Phần mềm đã thêm:** `deploy/speed_level.py` (dùng chung sim/chó), `LEVEL=n` trong `start_stack.sh`, `real_trial.py --speed-level`, `sysid_real.py --set db`, `dyn/deadband_real.py`; Studio có hàng chọn tốc độ, sửa lỗi đổi số robot. Agent đang làm lại giao diện Studio + chế độ chó thật (REPORT_STUDIO).
-- **Việc còn lại CẦN chó (theo thứ tự):**
+- **Robot thực đã làm (29/11):** kiểm gói (ĐẠT), bước 4 ghi có người (chỉ L1, bỏ OS1 — sửa đổi #2), đo động học giai đoạn 1 (A, B, C).
+- **Phát hiện:** SportClient.Move có vùng chết lớn ở tốc độ thấp (REPORT_REALPREP §9). Thăm dò fastsim §10: mức tốc độ 2–3 tốt nhất, C1 > B1 ở mọi mức → **sửa đổi #3** (mức tốc độ, tối đa mức 3, chọn trong buổi chạy thử).
+- **Phần mềm đã thêm:** `deploy/speed_level.py` (dùng chung sim/robot), `LEVEL=n` trong `start_stack.sh`, `real_trial.py --speed-level`, `sysid_real.py --set db`, `dyn/deadband_real.py`; Studio có hàng chọn tốc độ, sửa lỗi đổi số robot. Agent đang làm lại giao diện Studio + chế độ robot thực (REPORT_STUDIO).
+- **Việc còn lại CẦN robot (theo thứ tự):**
   1. Giai đoạn 2 đo động học: `--stage 2 --set fit`, `--set test`, `--set db`, rồi `--tape 0.4` ×3 (người dùng cầm remote; HUONG_DAN_DO §2).
   2. (Tuỳ) giai đoạn 3.
-  3. Chạy thử (shakedown) chỉ C1: chọn nấc N từ 1 lên tối đa 3, kiểm quãng phanh; ghi §9 REAL_PREREG.
+  3. Chạy thử (shakedown) chỉ C1: chọn mức N từ 1 lên tối đa 3, kiểm quãng phanh; ghi §9 REAL_PREREG.
   4. Thí nghiệm chính S1–S5 (C1 vs B1, lịch REAL_SCHEDULE).
 
-**TRẠNG THÁI 25/11 23:50 — mọi phần KHÔNG cần chó đã xong:**
+**TRẠNG THÁI 25/11 23:50 — mọi phần KHÔNG cần robot đã xong:**
 - **Đã xong:** fastsim TEST, Gazebo TEST (C1 hơn B1 +15,0) kèm phần DRA* thăm dò (+12,9) và kiểm trôi, Isaac TEST.
 - **Các nhánh kiểm thêm:** vết ma, lỗi KeyError lúc khởi động, HM95, Py3.8, bản đồ office.
-- **Bài và đồ đi kèm:** bản thảo v0.2, gói triển khai `deploy/`, `CHECKLIST_CHO_THAT.md`, `DEMO_MO_PHONG.md`.
+- **Bài và đồ đi kèm:** bản thảo v0.2, gói triển khai `deploy/`, `CHECKLIST_ROBOT_THUC.md`, `DEMO_MO_PHONG.md`.
 - **GitHub:** đã đẩy lên nhánh `govoice-research-2026-11` (repo Go2_assitant) và nhánh `feat/gps-fusion` (repo Go2_sim).
 - **Việc còn lại (CẦN người dùng):**
   - Buổi A: kiểm gói, ghi 10' có người, đo động học, chạy thử, S1–S2.
@@ -39,11 +39,11 @@ Luật chung: `research/PROTOCOL.md`. Nhật ký mọi phép thử: `research/LO
 | 4 | TEST chạy đúng 1 lần: fastsim seed ≥ 100000 (lớn) + Gazebo bản đồ mới (~13 h) | đêm 23 → sáng 24/11 |
 | 5 | Kiểm chứng chéo Isaac/MuJoCo nếu máy chạy nổi | 24/11 |
 | 6 | `results/paper_package/`: bảng, hình, KTC + Holm, ablation, hạn chế, lệnh tái lập | tối 24 – 25/11 |
-| 7 | Chó thật (CẦN người dùng): đo động học `dyn/HUONG_DAN_DO.md`, rồi `eval_real.py` với baseline Unitree | khi người dùng rảnh |
+| 7 | Robot thực (CẦN người dùng): đo động học `dyn/HUONG_DAN_DO.md`, rồi `eval_real.py` với baseline Unitree | khi người dùng rảnh |
 
 Quy tắc dừng: sau 3 vòng không có bản hơn baseline đã chỉnh (p < 0.05 sau Holm trên DEV xác nhận) -> khoá bản đơn giản
 nhất, viết bài theo hướng phân tích/so sánh công bằng. Không chạy lại TEST để tìm số đẹp.
-Vẫn phải HỎI người dùng: chạm chó thật, đăng/push ra ngoài, mua/trả tiền, sudo hoặc đổi driver.
+Vẫn phải HỎI người dùng: chạm robot thực, đăng/push ra ngoài, mua/trả tiền, sudo hoặc đổi driver.
 Ước tính chặng có thể trễ; chặng 2 khó đoán nhất.
 
 ## 0. Đang dở: PIPELINE TỰ CHẠY (`pipeline/`, dịch vụ `govoice-pipeline`)
@@ -81,7 +81,7 @@ Từ 22/11 mọi việc chạy bằng `pipeline/run_all.py`:
 ## 1. Bài báo: MỘT bài tạp chí (quyết định 21/11)
 Phần "trộn RL qua MPPI" (trước đây định làm bài A) là **một thành phần bên trong PRISM**: cùng bài
 toán, cùng robot, cùng benchmark. Vì vậy gộp thành **một bài tạp chí lớn**, gồm cả mô phỏng và
-thực nghiệm trên chó thật.
+thực nghiệm trên robot thực.
 
 - **Tên dự kiến:**
   - 🇬🇧 *PRISM: Policy-Prior, Gait-Adaptive and Blind-Spot-Aware Sampling-Based Navigation for
@@ -100,7 +100,7 @@ thực nghiệm trên chó thật.
 | C4 | Dự đoán người có bất định + người đi chậm | G3, G3b | `prism_nounc` |
 | C5 | Chống rung (giới hạn thay đổi lệnh, bỏ giới hạn khi nguy hiểm) | G4 | (so với MPPI: số lần lắc hướng) |
 | C6 | Lệnh giọng nói tiếng Việt chỉnh cách né, chạy trên robot | G6 | thí nghiệm có và không có "tránh xa người" |
-| C7 | Benchmark mở (văn phòng 30 × 20 m, người, xe đẩy) + **chó thật so với bộ né của Unitree** | — | — |
+| C7 | Benchmark mở (văn phòng 30 × 20 m, người, xe đẩy) + **robot thực so với bộ né của Unitree** | — | — |
 
 - **Đối chứng:** bản cũ (pure pursuit), DWA, MPPI, log-MPPI, PPO, `rl_ens` (PPO + TD3 trung bình),
   `rl_safe`, PG-MPPI, Biased-MPPI (`bmppi`), AP-MPPI (`apmppi_multi`). Ngoài đời thêm bộ né
@@ -122,7 +122,7 @@ thực nghiệm trên chó thật.
 - [ ] Thử nghiệm **lệnh giọng nói chỉnh cách né** (G6): cùng một bài, có và không có câu "tránh xa
   người", đo khoảng cách người nhỏ nhất.
 
-## 3. Thực nghiệm trên chó thật
+## 3. Thực nghiệm trên robot thực
 
 ### 3.1 Chuẩn bị (làm trước)
 - [ ] Lần đầu: `start_real.sh`, tốc độ thấp (`real.goto_speed 0.25`), remote trong tay (L2+B).
@@ -156,7 +156,7 @@ Thêm (vùng mù):
 ### 3.3 Quy trình
 - `python3 eval_real.py --course course_real.yaml --controllers <danh sách> --trials 5`
   - Chính: `unitree_path mppi dwa pgmppi rl prism`
-  - Ablation trên chó: `prism_novis prism_noadapt prism_noprior`
+  - Ablation trên robot: `prism_novis prism_noadapt prism_noprior`
 - Mỗi đường chạy lặp ≥ 5 lần. Thứ tự các bộ né xáo ngẫu nhiên mỗi vòng (script đã làm).
 - **Đo đạc:**
   - odometry + log LiDAR: thời gian, số lần khựng, tốc độ, khoảng hở nhỏ nhất;
@@ -225,6 +225,6 @@ venv/bin/python rl_nav/export_value.py rl_nav/runs/ppo_vX rl_nav/value_nav.npz
 
 ## Ràng buộc từ đề tài NCKH SV 2027 (TB 4041/TB-ĐHCNKT, 18/11/2026) — ảnh hưởng thời điểm nộp bài báo
 - Đề tài (chủ nhiệm Huỳnh Lê Thành Nhân, mức 25 tr = 1 bài Scopus/WoS) thực hiện 01/2027–12/2027; nghiệm thu đợt 1 ~6/2027, đợt 2 ~10/2027.
-- 25/11/2026: người dùng HẠ xuống mức 10 tr; sản phẩm đăng ký đổi thành 01 bài trong kỷ yếu hội thảo quốc tế có ISBN/ISSN (ưu tiên hội thảo robot IEEE, phản biện toàn văn), gửi 03–06/2027, phải được chấp nhận trong 2027 (vd. IROS 2027 hợp lịch; ICRA 2028 báo kết quả 1/2028 → KHÔNG hợp). Kiểm 25/11: IROS 2027 (Florence, cuối 9–đầu 10/2027) hạn nộp bài dự kiến 01/03/2027 (nguồn bên thứ ba, chưa có CFP chính thức; ngày báo kết quả chưa công bố, thường khoảng 6–7) → bài + chó thật phải xong trước 01/03/2027. Bài tạp chí vẫn có thể viết sau; cần tránh trùng lặp nội dung (bản tạp chí phải mở rộng rõ so với bản hội thảo và trích dẫn nó).
+- 25/11/2026: người dùng HẠ xuống mức 10 tr; sản phẩm đăng ký đổi thành 01 bài trong kỷ yếu hội thảo quốc tế có ISBN/ISSN (ưu tiên hội thảo robot IEEE, phản biện toàn văn), gửi 03–06/2027, phải được chấp nhận trong 2027 (vd. IROS 2027 hợp lịch; ICRA 2028 báo kết quả 1/2028 → KHÔNG hợp). Kiểm 25/11: IROS 2027 (Florence, cuối 9–đầu 10/2027) hạn nộp bài dự kiến 01/03/2027 (nguồn bên thứ ba, chưa có CFP chính thức; ngày báo kết quả chưa công bố, thường khoảng 6–7) → bài + robot thực phải xong trước 01/03/2027. Bài tạp chí vẫn có thể viết sau; cần tránh trùng lặp nội dung (bản tạp chí phải mở rộng rõ so với bản hội thảo và trích dẫn nó).
 - Bài báo phải: được CHẤP NHẬN trong 01–12/2027; tác giả đầu là sinh viên thành viên đề tài; chỉ ghi đơn vị HCMUTE; có lời cảm ơn kèm mã số đề tài SV2027-xx; GVHD (PGS.TS. Lê Mỹ Hà) nên là tác giả liên hệ; nội dung khớp đề tài; tạp chí không săn mồi, có DOI.
 - → Không để bài được chấp nhận trước 01/2027; nộp sau khi có mã số (hoặc thêm lời cảm ơn khi sửa bài). Hạn nộp hồ sơ đăng ký tại Khoa: 30/11/2026.

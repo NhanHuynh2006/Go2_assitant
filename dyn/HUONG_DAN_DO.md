@@ -1,6 +1,6 @@
 # Hướng dẫn đo động học vận tốc Go2 thật (người dùng tự chạy)
 
-Mục đích: biết khi gửi `Move(vx, vy, wz)` thì con chó **thật sự** đi bao nhiêu, trễ bao lâu, dừng trong bao xa.
+Mục đích: biết khi gửi `Move(vx, vy, wz)` thì robot **thật sự** đi bao nhiêu, trễ bao lâu, dừng trong bao xa.
 Hiện **chưa có bản ghi nào có lệnh**, nên các số gain/trễ/tau trong `go2_params.yaml` đang là giả định.
 
 Chỉ dùng **SportClient cấp cao** (Move, StopMove, BalanceStand). Không LowCmd, không nhào lộn, không chạy đua.
@@ -8,15 +8,15 @@ Chỉ dùng **SportClient cấp cao** (Move, StopMove, BalanceStand). Không Low
 ## 0. Cần có
 - Pin >= 35 %, động cơ < 70 °C, sàn khô bằng phẳng, giày chân sạch.
 - Sân trống **7 x 7 m** (không người, không vật, không bậc thềm, không kính). Dán băng dính điểm xuất phát + hướng.
-- **2 người**: một người cầm remote, mắt luôn nhìn chó; một người ngồi máy.
-- Phanh: **L2+B** (damp, chó mềm rồi nằm xuống) trên remote; **ENTER** hoặc Ctrl-C trên máy. Thử L2+B trước khi đo.
+- **2 người**: một người cầm remote, mắt luôn nhìn robot; một người ngồi máy.
+- Phanh: **L2+B** (damp, robot mềm rồi nằm xuống) trên remote; **ENTER** hoặc Ctrl-C trên máy. Thử L2+B trước khi đo.
 - Thước dây 5 m.
 - Tắt mọi nguồn lệnh khác: app Unitree, `go2_hardware_bridge --allow-motion`, `go2_auto`, Nav2, GoVoice.
   (Bridge CHỈ ĐỌC, không `--allow-motion`, thì được, để có OS1/`/go2/lidar/merged`.)
 - Tắt tránh vật cản của app (vì nó sửa lệnh) – ghi lại trạng thái bật/tắt và **SpeedLevel / dáng đi** đang dùng:
   số đo chỉ đúng cho dáng đi đó (mặc định, không gọi TrotRun/FreeWalk/ClassicWalk).
 
-## 1. Chạy trên Orin của chó (không qua Wi-Fi), hoặc laptop cắm dây
+## 1. Chạy trên Orin của robot (không qua Wi-Fi), hoặc laptop cắm dây
 ```bash
 scp -r dyn unitree@<ip>:~/dyn            # chỉ cần sysid_real.py
 tmux new -s sysid                        # rớt SSH không giết tiến trình giữa chừng
@@ -43,16 +43,16 @@ Muốn có mốc LiDAR OS1 (nên có): mở cửa sổ khác, bridge + ouster + 
 | F | giai đoạn 3, fit rồi test | 0.60 / 0.40, 1.00 | ~73 + 37 s |
 | G | lặp D (cả fit lẫn test) ở **nền khác** (gạch bóng / xi măng / cỏ) và **pin thấp hơn** | | |
 
-Nghỉ >= 2 phút giữa các giai đoạn (nhiệt động cơ). Trước mỗi lần chạy, đưa chó về giữa sân bằng remote.
+Nghỉ >= 2 phút giữa các giai đoạn (nhiệt động cơ). Trước mỗi lần chạy, đưa robot về giữa sân bằng remote.
 Đo thước: đặt thước ở mũi chân trước trái lúc đứng yên trước và sau; ghi vào `~/sysid/tape.txt`: `tape_04.npz 1.23`.
 Mỗi bước `--go` sẽ: kiểm tra tự động -> đòi **gạt nhẹ cần remote** (chứng minh người giành được quyền) -> đòi gõ
 `TOI CAM REMOTE` -> BalanceStand -> chạy.
 
-**Kết quả giai đoạn 1 (29/11, REPORT_REALPREP §9):** A, B, C xong. Chó **không** đi nhanh hơn lệnh; ngược lại có vùng chết lớn
-(vx 0,1 → 0; vx 0,2 → 0,1; vy 0,15 một mình → 0; wz 0,28 → 0,02). Giai đoạn 2 cần để đo phía trên ngưỡng. Phân tích:
+**Kết quả giai đoạn 1 (29/11, REPORT_REALPREP §9):** A, B, C xong. Robot **không** đi nhanh hơn lệnh; ngược lại có vùng chết lớn
+(vx 0,1 → 0; vx 0,2 → 0,1; vy 0,15 đơn lẻ → 0; wz 0,28 → 0,02). Giai đoạn 2 cần để đo phía trên ngưỡng. Phân tích:
 `../venv/bin/python dyn/deadband_real.py <các npz>` (vận tốc ổn định theo từng đoạn, mô hình vùng chết).
 
-**Cách chạy đã dùng trên chó (29/11), người dùng cầm remote:** chạy qua `~/sysid/pty_run.py` (tự gõ `TOI CAM REMOTE` khi script hỏi),
+**Cách chạy đã dùng trên robot (29/11), người dùng cầm remote:** chạy qua `~/sysid/pty_run.py` (tự gõ `TOI CAM REMOTE` khi script hỏi),
 `SYSID_REMOTE_WAIT=300`, và **phải có** `CYCLONEDDS_HOME=$HOME/cyclonedds_ws/install/cyclonedds` (thiếu là BalanceStand segfault):
 ```bash
 cd ~/govoice_real && CYCLONEDDS_HOME=$HOME/cyclonedds_ws/install/cyclonedds ROS_DOMAIN_ID=0 \
@@ -60,7 +60,7 @@ cd ~/govoice_real && CYCLONEDDS_HOME=$HOME/cyclonedds_ws/install/cyclonedds ROS_
   setsid nohup python3 ~/sysid/pty_run.py dyn/sysid_real.py --go --stage 2 --set fit --out ~/sysid/s2_fit.npz > ~/sysid/runD.log 2>&1 < /dev/null &
 ```
 Gạt nhẹ cần trái MỘT lần khi log in "Thu remote: gat nhe can trai", rồi buông tay (gạt giữa chừng = nhường = dừng đoạn).
-Sau khi chạy: chép npz về laptop **trước khi tắt chó** (file ~100 MB, Wi-Fi hotspot ~1 MB/s).
+Sau khi chạy: chép npz về laptop **trước khi tắt robot** (file ~100 MB, Wi-Fi hotspot ~1 MB/s).
 
 ## 3. Script tự dừng khi
 mất odom > 0.2 s, mất trạng thái > 0.5 s, mất LiDAR > 0.6 s, gạt remote, nghiêng > 20°, thân thấp,
@@ -69,13 +69,13 @@ Hàng rào dùng odom nhân 1.25 vì odom thô đo thiếu ~18 %.
 
 **Điều script KHÔNG bảo vệ được:** LiDAR L1 gần như mù phía sau thân, mù kính và vật thấp; không thấy bậc thềm xuống; hàng rào
 không biết tường ở đâu. Vì vậy phải có sân trống và người cầm remote. Nếu máy treo cứng, theo tài liệu thứ cấp lệnh Move chỉ
-sống 1 s, nhưng **điều này chưa được kiểm trên con chó này**: coi L2+B là phanh duy nhất.
+sống 1 s, nhưng **điều này chưa được kiểm trên robot này**: coi L2+B là phanh duy nhất.
 
-**Không còn kiểm "mất sóng remote" (29/11):** trên chó này `rt/wirelesscontroller` chỉ phát khi cần hoặc nút thay đổi. Để remote yên thì topic im lặng, nên phép kiểm đó dừng chó oan ngay giây đầu. Bằng chứng còn sóng là bước gạt cần trước khi chạy. Giữ remote trong tầm, pin đầy; phanh vẫn là L2+B, chạy thẳng trong firmware.
+**Không còn kiểm "mất sóng remote" (29/11):** trên robot này `rt/wirelesscontroller` chỉ phát khi cần hoặc nút thay đổi. Để remote yên thì topic im lặng, nên phép kiểm đó dừng robot oan ngay giây đầu. Bằng chứng còn sóng là bước gạt cần trước khi chạy. Giữ remote trong tầm, pin đầy; phanh vẫn là L2+B, chạy thẳng trong firmware.
 
 ## 4. Dừng đo ngay nếu
-chó trượt, vấp, lắc mạnh, kêu lạ, đi lệch > 30° so với lệnh; tốc độ thật nhanh hơn lệnh rõ rệt (có thể xảy ra: nếu firmware
-điều khiển theo vận tốc tự đo bị thiếu 18 % thì chó đi nhanh hơn lệnh ~1.2 lần); pin < 25 %.
+robot trượt, vấp, lắc mạnh, kêu lạ, đi lệch > 30° so với lệnh; tốc độ thật nhanh hơn lệnh rõ rệt (có thể xảy ra: nếu firmware
+điều khiển theo vận tốc tự đo bị thiếu 18 % thì robot đi nhanh hơn lệnh ~1.2 lần); pin < 25 %.
 
 ## 5. Khớp và kiểm
 ```bash
