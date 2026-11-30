@@ -4,7 +4,7 @@ from math import comb
 V = sys.argv[1:] or ["none", "gate", "axis", "axisL", "axisH", "axisHL"]
 def load(v):
     R = {}
-    for f in glob.glob(f"results/DEV_{v}/w*.csv" if v.startswith("spd") else f"results/DEV_db_{v}/w*.csv"):
+    for f in glob.glob(f"results/DEV_{v}/w*.csv" if v.startswith(("spd", "g2r")) else f"results/DEV_db_{v}/w*.csv"):   # g2r*: go2real (30/11)
         for r in csv.DictReader(open(f)):
             R[(r["world"], "C1" if r["config"].startswith("p3") else "B1")] = r
     return R

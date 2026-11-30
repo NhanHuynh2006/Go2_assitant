@@ -20,12 +20,13 @@ C1 = "p3+geo-haz+gcv~t3~nl~cs:ppl=32;ppl_len=0.5"
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cloud", default="/go2/lidar/merged", help="/go2/lidar/merged (L1+OS1) hoac /go2/lidar/points (chi L1)")
+    ap.add_argument("--odom", default="/go2/odom", help="/go2/odom hoac /go2/odom/fused (start_stack FUSED=1)")
     a = ap.parse_args()
     os.environ["GOVOICE_CONTROLLER"] = C1                      # tracker v3 ngay tu dau (khong lan vet v2)
     import numpy as np
     import robot_ros
     from robot_real import RealRobotTools
-    real = dict(ns="go2", odom_topic="/go2/odom", cloud_topic=a.cloud, imu_topic="/go2/imu/data",
+    real = dict(ns="go2", odom_topic=a.odom, cloud_topic=a.cloud, imu_topic="/go2/imu/data",
                 base_height=0.32)
     r = RealRobotTools(cfg_real=real, sport=None, goto_speed=0.35, goto_turn=0.8, use_depth=False, shared_map=True)
     if a.cloud.endswith("merged"):

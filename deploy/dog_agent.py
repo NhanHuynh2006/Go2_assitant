@@ -88,7 +88,7 @@ class RealBackend(object):
         import robot_ros
         from robot_real import RealRobotTools
         self.np, self.rr = np, robot_ros
-        real = dict(ns="go2", odom_topic="/go2/odom", cloud_topic=a.cloud, imu_topic="/go2/imu/data",
+        real = dict(ns="go2", odom_topic=a.odom, cloud_topic=a.cloud, imu_topic="/go2/imu/data",
                     depth_topic=a.depth_topic, base_height=0.32)
         self.r = RealRobotTools(cfg_real=real, sport=None, goto_speed=0.35, goto_turn=0.8,
                                 use_depth=a.depth, shared_map=True)
@@ -714,6 +714,9 @@ def main():
                     help="PHAI trung LEVEL cua start_stack.sh")
     ap.add_argument("--controller", default="C1~cs", choices=sorted(CONTROLLERS))
     ap.add_argument("--cloud", default="/go2/lidar/points")
+    ap.add_argument("--odom", default="/go2/odom", choices=("/go2/odom", "/go2/odom/fused"),
+                    help="vi tri cho bo dieu khien: /go2/odom (chan+IMU Unitree, mac dinh) hoac /go2/odom/fused "
+                         "(LiDAR L1 + chan, deploy/loc_*; start_stack FUSED=1; sua doi #4 REAL_PREREG, du thao)")
     ap.add_argument("--depth", action="store_true", help="dung D435i (start_stack DEPTH=1)")
     ap.add_argument("--depth-topic", default="/camera/camera/depth/image_rect_raw")
     ap.add_argument("--link-timeout", type=float, default=3.0, help="s khong nghe app khi dang di -> dung")

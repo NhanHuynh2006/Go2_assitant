@@ -21,7 +21,8 @@ assert sys.version_info >= (3, 8)
 assert tuple(int(x) for x in numpy.__version__.split(".")[:2]) >= (1, 17), "can numpy >= 1.17 (default_rng)"
 EOF
 python3 deploy/py38check.py nav_local.py nav_prism2.py robot_ros.py robot_real.py isaac_val/cmd_shaper.py \
-    deploy/real_trial.py deploy/replay_perception.py deploy/bench_steps.py deploy/speed_level.py dyn/sysid_real.py > /tmp/py38check.txt 2>&1 || bad "py38check loi chay"
+    deploy/real_trial.py deploy/replay_perception.py deploy/bench_steps.py deploy/speed_level.py dyn/sysid_real.py \
+    deploy/loc_core.py deploy/loc_lidar_node.py deploy/loc_fusion_node.py deploy/loc_replay.py deploy/dog_agent.py > /tmp/py38check.txt 2>&1 || bad "py38check loi chay"
 grep -v " OK$" /tmp/py38check.txt && bad "cu phap" || echo "  OK cu phap"
 python3 -m py_compile nav_local.py nav_prism2.py robot_ros.py robot_real.py isaac_val/cmd_shaper.py deploy/*.py || bad "py_compile"
 echo "== 4. ROS"
@@ -33,6 +34,15 @@ echo "  ROS_DISTRO=$ROS_DISTRO"
 python3 -c "import rclpy, tf2_ros; from sensor_msgs.msg import PointCloud2, Image, CameraInfo, Imu; from nav_msgs.msg import Odometry, Path; from std_msgs.msg import String; print('  OK rclpy/tf2_ros/msgs')" || bad "rclpy/tf2_ros"
 ros2 bag -h >/dev/null 2>&1 && echo "  OK ros2 bag" || bad "khong co ros2 bag (rosbag2)"
 python3 deploy/real_trial.py --dry --out /tmp/rt_dry >/dev/null && echo "  OK real_trial --dry" || bad "real_trial --dry"
+echo "== 4b. ket hop dinh vi (sua doi #4, du thao): kiss_icp + phat lai 40 s mot ban ghi .npz qua loc_core (KHONG ROS)"
+python3 -c "import kiss_icp; print('  kiss_icp', kiss_icp.__version__)" || bad "khong co kiss_icp (FUSED=1 se bi tu choi)"
+NPZ=$(ls ~/sysid/s2_test.npz ~/sysid/*.npz 2>/dev/null | head -1)
+if [ -n "$NPZ" ]; then
+    OPENBLAS_NUM_THREADS=1 python3 deploy/loc_replay.py "$NPZ" --check > /tmp/loc_check.txt 2>&1; tail -2 /tmp/loc_check.txt | cut -c1-400
+    grep -q "CHECK OK" /tmp/loc_check.txt && echo "  OK loc_replay --check (xem lidar_ms_mean/p95 = thoi gian KISS-ICP tren Orin)" || bad "loc_replay --check"
+else
+    echo "  (khong co ~/sysid/*.npz -> bo qua phat lai; chep mot ban ghi sysid_real.py vao ~/sysid/)"
+fi
 echo "== 5. dia trong (moi luot ~60-120 MB bag voi /go2/lidar/merged)"
 df -h "$HOME" | tail -1
 avail=$(df --output=avail -k "$HOME" | tail -1); [ "$avail" -gt 30000000 ] || bad "con < 30 GB"

@@ -116,7 +116,7 @@ class Session(object):
         import robot_ros
         from robot_real import RealRobotTools
         self.robot_ros = robot_ros
-        real = dict(ns="go2", odom_topic="/go2/odom", cloud_topic=a.cloud, imu_topic="/go2/imu/data",
+        real = dict(ns="go2", odom_topic=a.odom, cloud_topic=a.cloud, imu_topic="/go2/imu/data",
                     depth_topic=a.depth_topic, base_height=0.32)
         # goto_speed / goto_turn = gia tri cua fastsim.make_robot (dong bang): vmax bo dieu khien 0.595 m/s, wz 1.0;
         # gioi han THAT do bridge kep (--max-vx ...), thi nghiem chinh 0.30/0.15/0.50 (REAL_PREREG sua doi #1; CHAMP Gazebo TEST kep 0.3/0.25/0.5).
@@ -251,7 +251,7 @@ def run(a):
     S = Session(a)
     r, np = S.r, S.np
     print("\n  PHIEN THAT: remote trong tay nguoi giu (L2+B)? nguoi di bo da nghe huong dan? san trong? pin >= %d %%?" % a.min_battery)
-    print("  cloud=%s depth=%s cs=%s  cap bridge (go lai dung so khi bat bridge): " % (a.cloud, not a.no_depth, a.cs), end="")
+    print("  cloud=%s odom=%s depth=%s cs=%s  cap bridge (go lai dung so khi bat bridge): " % (a.cloud, a.odom, not a.no_depth, a.cs), end="")
     cap = ask("vx vy wz = ")
     try:
         caps = [float(v) for v in cap.split()]
@@ -263,6 +263,8 @@ def run(a):
         sys.exit("da huy")
     if not r.wait_ready(5.0) or not r.wait_sensors(10.0):
         print("  CANH BAO: cam bien chua du (odom/LiDAR/depth) - kiem lai truoc luot dau")
+    with open(os.path.join(a.out, "sessions.log"), "a") as sf:       # 30/11: nguon vi tri cua phien (sua doi #4, du thao)
+        sf.write("%s odom=%s cloud=%s speed_level=%d\n" % (time.strftime("%Y-%m-%d %H:%M:%S"), a.odom, a.cloud, a.speed_level))
     fn = os.path.join(a.out, "trials.csv")
     new = not os.path.exists(fn)
     f = open(fn, "a", newline="")
@@ -322,7 +324,7 @@ def run(a):
             bagdir = os.path.join(a.out, "bags", "t%03d" % idx)
             if not os.path.isdir(os.path.dirname(bagdir)):
                 os.makedirs(os.path.dirname(bagdir))
-            topics = ["/go2/odom", "/go2/imu/data", a.cloud, "/go2/cmd_vel", "/go2/status", "/realprep/events",
+            topics = ["/go2/odom", "/go2/odom/fused", "/go2/odom/fused/status", "/go2/odom/lidar", "/go2/imu/data", a.cloud, "/go2/cmd_vel", "/go2/status", "/realprep/events",
                       "/go2/govoice/path"]
             if a.bag_depth and not a.no_depth:
                 topics.append(a.depth_topic)
@@ -478,6 +480,9 @@ def main():
     ap.add_argument("--start", type=int, default=1, help="bat dau tu luot so (bo qua luot da xong trong trials.csv)")
     ap.add_argument("--cloud", default="/go2/lidar/points", help="/go2/lidar/points (L1; 29/11 bo OS1) hoac /go2/lidar/merged (L1+OS1, khong con dung)")
     ap.add_argument("--depth-topic", default="/camera/camera/depth/image_rect_raw")
+    ap.add_argument("--odom", default="/go2/odom", choices=("/go2/odom", "/go2/odom/fused"),
+                    help="vi tri cho bo dieu khien: /go2/odom (chan+IMU Unitree, mac dinh) hoac /go2/odom/fused "
+                         "(LiDAR L1 + chan, deploy/loc_*; start_stack FUSED=1; sua doi #4 REAL_PREREG, du thao)")
     ap.add_argument("--no-depth", action="store_true", help="khong dung D435i (phai giong nhau CA phien)")
     ap.add_argument("--cs", action="store_true", help="them ~cs (nan lenh) cho CA C1 va B1 (REAL_PREREG §3)")
     ap.add_argument("--speed-level", type=int, default=0, choices=sorted(SPEED_LEVELS),

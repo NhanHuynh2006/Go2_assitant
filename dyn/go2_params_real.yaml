@@ -1,0 +1,86 @@
+# go2_params_real.yaml - dong hoc van toc Go2 THUC o lop lenh SportClient.Move(vx, vy, wz), DO 29-30/11/2026 (agent DYN).
+# Bo sung cho dyn/go2_params.yaml. Tep go2_params.yaml va go2_params.py KHONG duoc sua vi nam trong
+# results/frozen_C1/SHA256SUMS_TEST (kiem bang sha256 o REPRODUCE.md, deploy/verify_on_dog.sh, deploy/make_bundle.sh).
+# Cac muc "command_response" cua go2_params.yaml (gia_dinh / tai_lieu) duoc THAY THE ve mat khoa hoc bang tep nay;
+# regime dong bang "go2" van dung tep cu de tai lap TEST.
+#
+# co:  do_that  = do tren chinh robot nay (29-30/11/2026), dyn/fit_real2.py
+#      gia_dinh = chua nhan dang duoc tu du lieu, giu gia tri cu / dai rong
+# Ma:  mo hinh + mau bootstrap: dyn/results/fit2_s123.json; ham: dyn/go2_real.py (smap, sample);
+#      regime tham do "go2real": research/go2real_fastsim.py.
+#
+# Dieu kien ghi:
+#   - giai doan 1 (29/11, gioi han 0.20/0.15/0.40): s1_fit, s1_test, tape_02_rec; dieu kien theo REPORT_REALPREP §9.
+#   - giai doan 2 (30/11, 0.40/0.25/0.80): s2_fit, s2_test, s2_db (cat o 1108.0 s, truoc luc nguoi van hanh gianh remote).
+#   - giai doan 3 (30/11, 0.60/0.40/1.00): s3_fit, s3_test (2 doan bi bo do vat can phia truoc).
+#   - 30/11: san ngoai troi phang; pin 56 % -> 52 % trong cac lan ghi; robot mang Orin + L1 (khong co OS1).
+#   - van toc "that" = twist odom x 1.215 (REPORT_DYN). Moi he so (gain) ty le thuan voi thang nay; nguong va do lech
+#     tinh theo don vi LENH nen khong phu thuoc thang. Thay --scale khi co uoc luong thang tu LiDAR.
+#   - dai lenh do: |vx| <= 0.6 m/s, |vy| <= 0.4 m/s, |wz| <= 1.0 rad/s. Ngoai dai nay mo hinh la NGOAI SUY.
+
+date: "2026-11-30"
+scale_true_over_odom: {c: 1.215, lo: 1.19, hi: 1.24, flag: do_that, src: "REPORT_DYN; phu thuoc toc do (1.17 o 0.3 m/s, 1.22 o 0.9 m/s)"}
+data:
+  fit: [real_20261129/s1_fit.npz, real_20261130/s2_fit.npz, "real_20261130/s2_db.npz:1108.0", real_20261130/s3_fit.npz, real_20261129/tape_02_rec.npz]
+  test: [real_20261129/s1_test.npz, real_20261130/s2_test.npz, real_20261130/s3_test.npz]
+  steady_segments: 107                 # doan lenh hang >= 1 s, 6 tep (dyn/results/static_s123.json)
+
+# ------------------------------------------------------------------ mo hinh chon (kiem cheo 4 khoi thoi gian, tap fit)
+model:
+  form: wgate_ro                       # xem dyn/fit_real2.py, dyn/go2_real.py
+  equation: |
+    n = |(ux/t_x, uy/t_y, uw/t_w)|     t_x = txf neu ux >= 0, nguoc lai txb
+    f = clip((n - 1)/r, 0, 1)          cong dang buoc CHUNG cho ca ba truc
+    m = |(ux/o_x, uy/o_y, uw/o_w)|     o_x = oxf / oxb theo chieu
+    v_ss,i = g_i * u_i * f * max(0, 1 - 1/m)
+             (lenh mot truc: v = g (|u| - o) khi cong mo; lenh ghep nhieu truc: do lech co lai -> lenh ghep di qua cong)
+    v' = clip((v_ss - v)/tau, +-a), lenh tre d giay
+  selection: "M7 wgate_ro thang ca kiem cheo khoi (0.341) lan bo tung tep (0.325); M5 wgate 0.348/0.348; M4 gate 0.369/0.363; M3 axis 0.422/0.427; tuyen tinh 0.68"
+  ci: "bootstrap khoi 3 s trong tung tep fit, 100 lan khop lai, KTC 95 % phan vi"
+
+params:                                # gia tri [KTC 95 %]
+  gain_x_fwd: {c: 1.233, ci: [1.184, 1.301], flag: do_that, note: "do doc PHIA TREN do lech; tuong quan 0.94 voi offset_x_fwd"}
+  gain_x_back: {c: 1.143, ci: [1.055, 1.186], flag: do_that, note: "tuong quan 0.92 voi offset_x_back"}
+  gain_y: {c: 1.106, ci: [1.038, 1.183], flag: do_that}
+  gain_w: {c: 1.137, ci: [1.035, 1.191], flag: do_that, note: "tuong quan 0.88 voi offset_w"}
+  gate_x_fwd: {c: 0.106, ci: [0.040, 0.146], flag: do_that, unit: m/s}
+  gate_x_back: {c: 0.105, ci: [0.032, 0.158], flag: do_that, unit: m/s}
+  gate_y: {c: 0.113, ci: [0.059, 0.187], flag: do_that, unit: m/s}
+  gate_w: {c: 0.140, ci: [0.050, 0.191], flag: do_that, unit: rad/s}
+  gate_ramp_r: {c: 1.0, ci: [0.28, 3.26], flag: "do_that, KTC RONG (tuong quan -0.87 voi gate_x_fwd)"}
+  offset_x_fwd: {c: 0.063, ci: [0.050, 0.082], flag: do_that, unit: m/s}
+  offset_x_back: {c: 0.127, ci: [0.102, 0.138], flag: do_that, unit: m/s}
+  offset_y: {c: 0.119, ci: [0.083, 0.131], flag: do_that, unit: m/s}
+  offset_w: {c: 0.265, ci: [0.198, 0.289], flag: do_that, unit: rad/s}
+  delay_s: {c: 0.017, ci: [0.012, 0.020], flag: "do_that THEO ODOM; xem lag_caveat"}
+  tau_xyw_s: {c: [0.010, 0.010, 0.010], ci_hi: [0.021, 0.026, 0.012], flag: "CHAM BIEN DUOI, khong nhan dang duoc"}
+  acc_x: {c: 3.36, ci: [2.92, 4.12], flag: "do_that THEO ODOM", unit: m/s2}
+  acc_y: {c: 2.71, ci: [2.10, 4.01], flag: "do_that THEO ODOM", unit: m/s2}
+  acc_w: {c: 25.4, ci: [12.7, 30.0], flag: "KTC RONG, cham bien tren: khong nhan dang duoc", unit: rad/s2}
+  residual_std_raw: {c: [0.063, 0.039, 0.064], flag: do_that, src: "twist tho - du doan tren 3 tap test (gom lac than theo buoc chan)"}
+
+lag_caveat: >
+  Twist odom phan ung voi buoc lenh sau trung vi 30 ms (t63; 24 buoc truc x), trang thai sport sau 70 ms, con tich phan
+  gia toc IMU cho t63 trung vi 0.26 s (nhieu, lan trong luc va nghieng than). Vi vay tre/tau/gioi han gia toc khop tu odom
+  co the mo ta van toc MUC TIEU cua bo dieu khien dang buoc thay vi chuyen dong than thuc. tau va gioi han gia toc thay the
+  nhau duoc (bo gia toc: tau_x 0.047 s, sai so khop nhu nhau). Can moc doc lap (LiDAR, dyn/lidar_odo.py) de do lai.
+  Kiem do nhay trong fastsim: G2R_LAG=go2 (giu tau/tre gia dinh cua go2_params.yaml).
+
+# van toc on dinh du doan (diem uoc luong [KTC 95 % bootstrap]); dung de doc nhanh, cung la kiem tra voi doan lenh hang
+steady_single_axis:
+  vx:  {"0.15": "0.05 [0.01, 0.09]", "0.20": "0.15 [0.13, 0.17]", "0.30": "0.29 [0.28, 0.30]", "0.40": "0.42 [0.41, 0.42]", "0.60": "0.66 [0.65, 0.68]"}
+  -vx: {"0.15": "0.01 [0.00, 0.04]", "0.20": "0.08 [0.05, 0.09]", "0.30": "0.20 [0.19, 0.21]", "0.45": "0.37 [0.36, 0.38]", "0.60": "0.54 [0.52, 0.55]"}
+  vy:  {"0.15": "0.01 [0.00, 0.03]", "0.20": "0.07 [0.03, 0.10]", "0.25": "0.15 [0.12, 0.16]", "0.40": "0.31 [0.29, 0.34]"}
+  wz:  {"0.30": "0.04 [0.01, 0.06]", "0.40": "0.15 [0.11, 0.17]", "0.50": "0.27 [0.22, 0.28]", "0.60": "0.38 [0.36, 0.40]", "0.80": "0.61 [0.59, 0.63]", "1.00": "0.84 [0.81, 0.86]"}
+  combined: {"(0.20, 0.15, 0)": "(0.18, 0.12)", "(0.16, 0, 0.28)": "(0.13, 0.20)", "(0.32, 0, 0.56)": "(0.32, 0.52)"}
+  extrapolation: "ngoai dai do: vx 1.0 -> 1.16, wz 1.5 -> 1.40 (do doc > 1 keo dai tuyen tinh); CHUA kiem, khong dung de ket luan o muc toc do >= 2"
+hysteresis: {v: "khong co", flag: do_that, src: "s2_db: sau cu hich lui 0.35 m/s, lenh -0.12 giu 2.5 s -> -0.05 m/s (khong hich: -0.035/-0.046); wz +-0.2 sau hich +-0.6 -> 0. Cu hich TIEN bi bo (vat can) nen chieu tien chua kiem"}
+session_variability: {v: "vx 0.20: 0.11 m/s (29/11) vs 0.18-0.19 m/s (30/11); yaw 0.40: 0.14/-0.13 (29/11) vs 0.15/-0.05 (30/11)", flag: do_that,
+                      note: "mat san / pin / thu tu doan khac nhau; mo hinh gop coi day la nhieu. Tap test s1 (29/11) co sai so du doan 1 s gan bang s3"}
+
+# de xuat lay mau cho mo phong (regime go2real dung truc tiep mau bootstrap, giu tuong quan; day la dai tom tat)
+domain_randomization:
+  form: wgate_ro
+  source: "dyn/results/fit2_s123.json boot (100 mau) x thang odom U(1.19, 1.24)/1.215 nhan vao moi gain"
+  lag_fit: {tau: [0.01, 0.03], delay: [0.012, 0.020], acc: {x: [2.9, 4.1], y: [2.1, 4.0], w: [12.7, 30.0]}, flag: "do_that theo odom (lac quan, xem lag_caveat)"}
+  lag_conservative: {tau: {x: [0.15, 0.45], y: [0.12, 0.35], w: [0.06, 0.30]}, delay: [0.04, 0.20], flag: gia_dinh, src: "go2_params.yaml (dong bang)"}

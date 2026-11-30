@@ -1,0 +1,17 @@
+start window [38.7, 58.7]
+{'t': 60.8, 'moved_m': 0.0, 'residual_m': 0.0163, 'inliers': 0.452, 'rivals': 0, 'ref': [1.161, 0.0, 3.88], 'trusted': True, 'legs': [0.213, -3.27], 'kiss': None, 'fused': [0.002, -0.16]}
+{'t': 91.2, 'moved_m': 0.0, 'residual_m': 0.0175, 'inliers': 0.446, 'rivals': 0, 'ref': [1.163, -0.001, 3.93], 'trusted': True, 'legs': [0.215, -3.23], 'kiss': None, 'fused': [0.005, -0.12]}
+{'t': 151.9, 'moved_m': 0.001, 'residual_m': 0.0171, 'inliers': 0.45, 'rivals': 0, 'ref': [1.163, 0.005, 3.82], 'trusted': True, 'legs': [0.218, -3.11], 'kiss': None, 'fused': [0.002, -0.02]}
+{'t': 225.3, 'moved_m': 0.007, 'residual_m': 0.0321, 'inliers': 0.182, 'rivals': 1, 'ref': [0.337, -1.185, 10.35], 'trusted': False, 'legs': [4.038, -4.95], 'kiss': None, 'fused': [4.573, 1.82]}
+{'t': 287.4, 'moved_m': 0.0, 'residual_m': 0.0169, 'inliers': 0.442, 'rivals': 0, 'ref': [1.442, -0.001, 6.83], 'trusted': True, 'legs': [0.457, -8.61], 'kiss': None, 'fused': [0.052, -0.31]}
+{'t': 315.4, 'moved_m': 0.001, 'residual_m': 0.0167, 'inliers': 0.421, 'rivals': 0, 'ref': [1.439, -0.005, 6.83], 'trusted': True, 'legs': [0.452, -8.67], 'kiss': None, 'fused': [0.036, -0.4]}
+{'t': 324.3, 'moved_m': 0.002, 'residual_m': 0.0503, 'inliers': 0.026, 'rivals': 14, 'ref': [1.87, -0.999, 143.39], 'trusted': False, 'legs': [1.128, 34.51], 'kiss': None, 'fused': [1.259, 42.76]}
+{'t': 330.4, 'moved_m': 0.003, 'residual_m': 0.0176, 'inliers': 0.37, 'rivals': 0, 'ref': [1.718, -0.259, 5.44], 'trusted': True, 'legs': [0.44, -8.41], 'kiss': None, 'fused': [0.06, -1.02]}
+{'t': 335.4, 'moved_m': 0.001, 'residual_m': 0.0181, 'inliers': 0.412, 'rivals': 0, 'ref': [1.637, -0.228, -6.61], 'trusted': True, 'legs': [0.41, -8.26], 'kiss': None, 'fused': [0.028, -1.49]}
+{'t': 342.7, 'moved_m': 0.002, 'residual_m': 0.0221, 'inliers': 0.026, 'rivals': 14, 'ref': [1.204, -5.151, 179.24], 'trusted': False, 'legs': [4.624, -12.33], 'kiss': None, 'fused': [4.975, -4.25]}
+{'t': 348.3, 'moved_m': 0.006, 'residual_m': 0.0824, 'inliers': 0.026, 'rivals': 14, 'ref': [2.781, -0.032, -168.74], 'trusted': False, 'legs': [1.656, -34.12], 'kiss': None, 'fused': [1.449, -28.63]}
+{'t': 399.9, 'moved_m': 0.001, 'residual_m': 0.0189, 'inliers': 0.422, 'rivals': 0, 'ref': [1.802, -0.292, 12.32], 'trusted': True, 'legs': [0.605, -7.95], 'kiss': None, 'fused': [0.135, 0.11]}
+{'t': 414.7, 'moved_m': 0.0, 'residual_m': 0.0368, 'inliers': 0.408, 'rivals': 0, 'ref': [1.518, 0.035, 4.92], 'trusted': False, 'legs': [0.499, -7.52], 'kiss': None, 'fused': [0.063, -0.38]}
+legs trusted n=8  mean 0.376 m  max 0.605 m  mean|yaw| 6.44  max 8.67
+fused trusted n=8  mean 0.040 m  max 0.135 m  mean|yaw| 0.45  max 1.49
+{'max_extra_step_mm': 35.97, 'lidar_ms_mean': 27.2, 'lidar_ms_p95': 55.7, 'lidar_results': {'anchor': 8, 'used': 1435, 'skip': 5, 'weak': 118, 'suspect': 17, 'rejected': 5, 'gated': 18}} path legs/fused/kiss 122.5 123.94 None scale 1.0154
