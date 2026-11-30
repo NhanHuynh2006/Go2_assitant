@@ -32,8 +32,8 @@ import time
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from loc_core import (FusionFilter, LegHistory, LidarFrontend, ScanBuilder, pose_T, se2, se2_between,  # noqa: E402
-                      wrap, yaw_of)
+from loc_core import (SCAN_ACCUM, SCAN_MAX_MOTION_M, SCAN_MAX_MOTION_RAD, SCAN_WINDOW, FusionFilter,  # noqa: E402
+                      LegHistory, LidarFrontend, ScanBuilder, pose_T, se2, se2_between, wrap, yaw_of)
 
 ODOM_SCALE = 1.19          # go2_hardware_bridge.py --odom-scale default
 
@@ -352,8 +352,9 @@ def score_checkpoints(D, R, legs_hist):
 
 
 # --------------------------------------------------------------------------- replay
-def replay(D, lidar_hz=10.0, yaw="legs", lidar_latency=0.06, use_lidar=True, filt_kw=None, fe_kw=None, accum=0.25, window=1.0,
-           dropout=None, max_range=20.0, max_motion_m=None, max_motion_rad=None):
+def replay(D, lidar_hz=10.0, yaw="legs", lidar_latency=0.06, use_lidar=True, filt_kw=None, fe_kw=None, accum=SCAN_ACCUM,
+           window=SCAN_WINDOW, dropout=None, max_range=20.0, max_motion_m=SCAN_MAX_MOTION_M,
+           max_motion_rad=SCAN_MAX_MOTION_RAD):
     """dropout=(t_from_start, seconds): no L1 packets in that span (LiDAR stale -> fallback test).
     max_range < 20: only near points (emulates an open, feature-poor area)."""
     legs_in = leg_msgs(D)
@@ -497,7 +498,7 @@ def main():
     ap.add_argument("--accum", type=float, default=None)
     ap.add_argument("--json", default="")
     ap.add_argument("--checkpoints", action="store_true", help="loop recordings: score every standing return to the start")
-    ap.add_argument("--window", type=float, default=1.0)
+    ap.add_argument("--window", type=float, default=SCAN_WINDOW)
     ap.add_argument("--zupt", action="store_true")
     ap.add_argument("--check", action="store_true", help="self-test: first 40 s, exit 1 if the core misbehaves")
     a = ap.parse_args()
@@ -517,7 +518,7 @@ def main():
         for t, T, _, _ in leg_msgs(D):
             hist.add(t, T)
         ref = None if a.check else closure_reference(D, hist)
-        R = replay(D, lidar_hz=a.lidar_hz, yaw=a.yaw, filt_kw=fk, fe_kw=ek, accum=a.accum or 0.25, window=a.window)
+        R = replay(D, lidar_hz=a.lidar_hz, yaw=a.yaw, filt_kw=fk, fe_kw=ek, accum=a.accum or SCAN_ACCUM, window=a.window)
         s = score(D, R, ref if (ref is not None and ref[0] is not None) else None)
         if ref is not None:
             s["reference"] = ref[1]

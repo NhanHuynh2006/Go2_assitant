@@ -9,7 +9,12 @@
 ---
 
 ## 00. KẾ HOẠCH TỔNG TỚI KHI CÓ KẾT QUẢ VIẾT BÁO (23h30 22/11 — người dùng giao toàn quyền điều phối)
-**TRẠNG THÁI 30/11 16:30 (mới nhất) — TẠM DỪNG ĐỂ TẮT MÁY; TIẾP TỤC THEO MỤC "CÁCH TIẾP TỤC" DƯỚI ĐÂY**
+**TRẠNG THÁI 30/11 20:00 (mới nhất):** hai việc dở đã hoàn tất trên laptop.
+- **Động học (REPORT_REALPREP §11):** mô hình M7 (cổng dáng bước chung); trễ + τ thân robot đo trực tiếp 0,05–0,09 s (`dyn/step_latency.py`). Thăm dò `go2real-meas`: C1 − B1 = +2,4 [−0,3; +5,2], p = 0,12 → lợi thế của C1 nhỏ trên thân phản ứng nhanh; giữ nguyên thiết kế REAL_PREREG, nêu trong Limitations (MANUSCRIPT mục 10).
+- **Định vị (REPORT_REALPREP §12, sửa đổi #4 dự thảo):** bộ kết hợp `deploy/loc_*` (KISS-ICP cửa sổ trượt 0,75 s + odometry chân, carrier + hiệu chỉnh tắt dần, chặn nghiêng 20°, dự phòng chân). Vòng kín 8 điểm kiểm: 0,014 m / 0,18° so với chân 0,376 m / 6,44° (coordinator đã chạy lại độc lập, khớp). Bật bằng `FUSED=1`, `--odom /go2/odom/fused`; mặc định vẫn `/go2/odom`.
+- **Buổi robot kế tiếp:** (1) chép gói mới, `verify_on_dog.sh` (bước 4b: thời gian KISS trên Orin); (2) thử định vị kết hợp chỉ đọc + vòng lái tay theo REPORT_REALPREP §12.6, rồi chốt sửa đổi #4; (3) chạy thử, chọn mức 1→3, thử phanh; (4) S1–S5.
+
+**TRẠNG THÁI 30/11 16:30 — TẠM DỪNG ĐỂ TẮT MÁY; TIẾP TỤC THEO MỤC "CÁCH TIẾP TỤC" DƯỚI ĐÂY**
 - **Robot thực, 30/11 (đã xong):** gói `govoice_real_20261130` kiểm ĐẠT trên Orin (p95 bước điều khiển 32 ms). Đo động học giai đoạn 2 (fit, test, db) và giai đoạn 3 (fit, test) xong; vòng kín định vị 473 s (~100 m) ghi bằng `sysid_real.py --check` (SYSID_CHECK_S). Dữ liệu: `dyn/real_20261130/` (gitignore; bản gốc còn trên robot `~/sysid/`).
 - **Kết quả chính:** vượt ngưỡng robot bám lệnh (tiến ~100 %, quay 85–90 %, lùi 75–89 %); ngưỡng tiến ~0,17 m/s, ngang ~0,2, quay ~0,4 rad/s; không có hiện tượng trễ; 0,6 m/s không vượt lệnh. IMU của L1 (`/utlidar/imu`) không phát dữ liệu; kiểu `unitree_go` không có trên Foxy (rosbag không ghi được sportmodestate). Đánh giá sơ bộ KISS-ICP + chân trên vòng kín: sai số khép vòng 1,75 m / 8,4° so với chân 3,37 m / 70° (còn rung, 402 bước bị loại) — cần chỉnh.
 - **Người dùng quyết định (30/11):** dùng **kết hợp cảm biến định vị trực tuyến** (LiDAR + IMU thân + chân + tiếp đất) trong điều hướng → sửa đổi #4 (dự thảo).

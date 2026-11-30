@@ -25,7 +25,7 @@ assert os.path.dirname(os.path.abspath(F.__file__)) == SNAP
 CAP = np.array([float(x) for x in os.environ.get("DB_CAP", "0.3,0.15,0.5").split(",")])
 LEVEL = os.environ.get("DB_LEVEL", "")
 POINT = os.environ.get("G2R_POINT", "") == "1"
-LAG = os.environ.get("G2R_LAG", "fit")          # fit | go2
+LAG = os.environ.get("G2R_LAG", "fit")          # fit | go2 | meas
 P = G2R.load(os.environ.get("G2R_FIT") or None)
 sys.path.insert(1, ROOT + "/deploy")
 import speed_level as SL                       # noqa: E402
@@ -47,6 +47,10 @@ def _init2(self, W, config, trial, regime="go2real", oracle=False, tmax=300.0):
         self.tau = np.array([q["taux"], q["tauy"], q["tauw"]])
         self.acc = np.array([q["ax"], q["ay"], q["aw"]])
         self.delay = float(q["d"])
+    if LAG == "meas":                           # 30/11 coordinator: tre DO TU BUOC LENH (dyn/step_latency.py, 41 buoc)
+        # IMU bat dau doi sau ~0,05 s; tre hieu dung theo vi tri 0,04-0,09 s (tre + tau) -> tre U(.04,.06), tau U(.02,.05)
+        self.delay = float(r.uniform(.04, .06))
+        self.tau = r.uniform(.02, .05, 3)
     # G2R_LAG=go2: giu tau/tre/gia toc gia dinh cua regime go2 (go2_params.yaml dong bang); chi thay phan tinh.
     # Ly do: twist odom phan ung sau ~30 ms (co the la van toc lenh cua bo dieu khien dang buoc, khong phai than that).
     self.cmdq = Q()

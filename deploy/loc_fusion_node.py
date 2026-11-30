@@ -7,11 +7,12 @@ RUNS ON THE ROBOT'S ORIN (ROS 2 Foxy, Python 3.8; numpy only, no kiss_icp). Star
   /go2/odom/lidar_scan (JSON from deploy/loc_lidar_node.py) +--> loc_core.FusionFilter --> /go2/odom/fused (60 Hz)
   /go2/imu/data (gyro), /go2/cmd_vel, /go2/status (feet)  --+                         --> /go2/odom/fused/status (2 Hz)
 
-One output per /go2/odom message, same stamp, frame odom -> base_link, twist in the body frame. The controller
-(robot_ros.py) differentiates the pose, so the LiDAR enters only as a gradual, rate-limited correction.
+One output per /go2/odom message, same stamp, frame odom -> base_link, twist in the body frame. The pose is the
+LiDAR-anchored carrier (newest accepted KISS-ICP pose + leg increment since its scan time); each correction is hidden
+behind an offset that decays with tau (rate limited), because the controller (robot_ros.py) differentiates the pose.
 No TF is broadcast (the bridge / twin own odom -> base_link).
 
-Fallback: LiDAR results older than 1 s (or none yet, or the LiDAR frame diverged and is being re-anchored) ->
+Fallback: LiDAR results older than 1 s (or none yet, or the body tilted > 20 deg, or not yet anchored) ->
 the output keeps moving with the leg-odometry increments only; the pose stays continuous and the status says
 "fallback_active": true. To run without this node at all: real_trial.py / dog_agent.py --odom /go2/odom.
 """
@@ -42,7 +43,8 @@ def stamp_sec(st):
 class LocFusion(Node):
     def __init__(self, a):
         super(LocFusion, self).__init__("loc_fusion")
-        self.F = FusionFilter(tau=a.tau, yaw_source=a.yaw, zupt=a.zupt, use_scale=not a.no_scale)
+        fk = {} if a.tau is None else dict(tau=a.tau)          # default: the frozen loc_core.TAU
+        self.F = FusionFilter(yaw_source=a.yaw, zupt=a.zupt, use_scale=not a.no_scale, **fk)
         self.a = a
         self.t_last = None
         self.lidar_info = {}
@@ -58,7 +60,7 @@ class LocFusion(Node):
         self.create_subscription(String, "/go2/status", self.on_status, 5)
         self.create_timer(0.5, self.report)
         self.get_logger().info("fusing %s + %s -> %s (tau %.1f s, yaw %s, zupt %s)"
-                               % (a.odom_topic, a.lidar_topic, a.out_topic, a.tau, a.yaw, a.zupt))
+                               % (a.odom_topic, a.lidar_topic, a.out_topic, self.F.tau, a.yaw, a.zupt))
 
     def on_imu(self, msg):
         self.F.on_gyro(stamp_sec(msg.header.stamp), msg.angular_velocity.z)
@@ -141,8 +143,10 @@ def main():
     ap.add_argument("--imu-topic", default="/go2/imu/data")
     ap.add_argument("--cmd-topic", default="/go2/cmd_vel")
     ap.add_argument("--out-topic", default="/go2/odom/fused")
-    ap.add_argument("--tau", type=float, default=1.5)
-    ap.add_argument("--yaw", default="legs", choices=("legs", "gyro"))
+    ap.add_argument("--tau", type=float, default=None, help="default loc_core.TAU (frozen)")
+    ap.add_argument("--yaw", default="legs", choices=("legs", "gyro"),
+                    help="legs (frozen). gyro: NOT validated (same IMU as the legs' heading, integrals agree within "
+                         "1 %%; the 20 Hz replay diverged), do not use in trials")
     ap.add_argument("--zupt", action="store_true", help="OFF by default: it cost up to 7.6 deg on the 30/11 replays")
     ap.add_argument("--no-scale", action="store_true")
     a, ros_args = ap.parse_known_args()

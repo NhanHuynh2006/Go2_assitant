@@ -4,7 +4,7 @@
 RUNS ON THE ROBOT'S ORIN (ROS 2 Foxy, Python 3.8, kiss_icp 1.3). Started by `FUSED=1 bash deploy/start_stack.sh`.
 
   /go2/lidar/points (L1 in its SENSOR frame 'utlidar', 10 Hz; NOT /go2/lidar/merged) + /go2/odom (60 Hz)
-     -> loc_core.ScanBuilder (1 s sliding window every 0.25 s, de-skewed with the legs)
+     -> loc_core.ScanBuilder (0.75 s sliding window every 0.25 s, de-skewed with the legs)
      -> loc_core.LidarFrontend (KISS-ICP, leg-increment prior, gates)
      -> /go2/odom/lidar_scan   std_msgs/String JSON {t, xyz, quat, epoch, state, dev_m, dev_deg, n, ms}
         /go2/odom/lidar        nav_msgs/Odometry (same pose, for RViz / bags)
@@ -34,8 +34,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from loc_core import LegHistory, LidarFrontend, R_to_quat, ScanBuilder, pose_T  # noqa: E402
 
 
-# pre-registered defaults (amendment #4 draft): chosen on loop_sdk.npz, see REPORT_REALPREP section 12
-WINDOW, MAX_MOTION_M, MAX_MOTION_RAD = 1.0, 0.5, 0.5
+# FROZEN (amendment #4 draft, REPORT_REALPREP §12; same values as loc_core.SCAN_*): chosen on loop_sdk.npz (473 s,
+# 8 checkpoints) and the 7 sysid recordings. 0.75 s window, no motion limit (0 = off): one KISS map for the whole loop.
+WINDOW, ACCUM, MAX_MOTION_M, MAX_MOTION_RAD = 0.75, 0.25, 0.0, 0.0
+VOXEL, MAX_RANGE, ICP_THREADS = 0.4, 20.0, 2
 
 
 def stamp_sec(st):
@@ -120,12 +122,12 @@ def main():
     ap.add_argument("--odom-topic", default="/go2/odom")
     ap.add_argument("--out-topic", default="/go2/odom/lidar_scan")
     ap.add_argument("--window", type=float, default=WINDOW)
-    ap.add_argument("--accum", type=float, default=0.25)
-    ap.add_argument("--voxel", type=float, default=0.4)
-    ap.add_argument("--max-range", type=float, default=20.0)
+    ap.add_argument("--accum", type=float, default=ACCUM)
+    ap.add_argument("--voxel", type=float, default=VOXEL)
+    ap.add_argument("--max-range", type=float, default=MAX_RANGE)
     ap.add_argument("--max-motion-m", type=float, default=MAX_MOTION_M, help="0 = time window only")
     ap.add_argument("--max-motion-rad", type=float, default=MAX_MOTION_RAD, help="0 = time window only")
-    ap.add_argument("--threads", type=int, default=2)
+    ap.add_argument("--threads", type=int, default=ICP_THREADS)
     a, ros_args = ap.parse_known_args()
     rclpy.init(args=ros_args)
     node = LocLidar(a)

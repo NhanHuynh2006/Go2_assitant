@@ -1,0 +1,214 @@
+dyn/results/loc_20261130/cache/s1_fit_w05_r3.pkl 426 {'scans': 426, 'rejected': 0, 'suspect': 0, 'weak': 425, 'resets': 0} lidar ms mean 2.6
+dyn/results/loc_20261130/cache/s1_fit_w05_drop.pkl 369 {'scans': 369, 'rejected': 0, 'suspect': 0, 'weak': 82, 'resets': 0} lidar ms mean 12.5
+dyn/results/loc_20261130/cache/s1_fit_w05_base.pkl 426 {'scans': 426, 'rejected': 0, 'suspect': 0, 'weak': 102, 'resets': 0} lidar ms mean 13.9
+dyn/results/loc_20261130/cache/s1_fit_w05_r5.pkl 426 {'scans': 426, 'rejected': 0, 'suspect': 0, 'weak': 393, 'resets': 0} lidar ms mean 6.5
+dyn/results/loc_20261130/cache/s1_fit_w05_r8.pkl 426 {'scans': 426, 'rejected': 0, 'suspect': 0, 'weak': 346, 'resets': 0} lidar ms mean 10.4
+dyn/results/loc_20261130/cache/s1_test_w05_base.pkl 396 {'scans': 396, 'rejected': 0, 'suspect': 0, 'weak': 286, 'resets': 0} lidar ms mean 13.5
+dyn/results/loc_20261130/cache/s1_test_w05_r3.pkl 396 {'scans': 396, 'rejected': 0, 'suspect': 0, 'weak': 395, 'resets': 0} lidar ms mean 2.5
+dyn/results/loc_20261130/cache/s1_fit_w05_hz15.pkl 426 {'scans': 426, 'rejected': 0, 'suspect': 0, 'weak': 2, 'resets': 0} lidar ms mean 21.6
+dyn/results/loc_20261130/cache/s1_test_w05_drop.pkl 339 {'scans': 339, 'rejected': 0, 'suspect': 0, 'weak': 235, 'resets': 0} lidar ms mean 13.1
+/home/nhanhuynh/Documents/Go2_assitant/deploy/loc_core.py:225: RuntimeWarning: Mean of empty slice.
+  info_yaw = float((tq ** 2).sum() / max(r2.mean(), 1e-6))
+/home/nhanhuynh/.venvs/loc_kiss/lib/python3.10/site-packages/numpy/core/_methods.py:192: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+dyn/results/loc_20261130/cache/s1_test_w05_r5.pkl 396 {'scans': 396, 'rejected': 0, 'suspect': 0, 'weak': 395, 'resets': 0} lidar ms mean 5.6
+dyn/results/loc_20261130/cache/s1_test_w05_r8.pkl 396 {'scans': 396, 'rejected': 0, 'suspect': 0, 'weak': 395, 'resets': 0} lidar ms mean 9.0
+dyn/results/loc_20261130/cache/s2_db_w05_base.pkl 458 {'scans': 458, 'rejected': 0, 'suspect': 2, 'weak': 261, 'resets': 0} lidar ms mean 5.7
+dyn/results/loc_20261130/cache/s2_db_w05_drop.pkl 401 {'scans': 401, 'rejected': 0, 'suspect': 0, 'weak': 243, 'resets': 0} lidar ms mean 5.7
+dyn/results/loc_20261130/cache/s1_test_w05_hz15.pkl 396 {'scans': 396, 'rejected': 0, 'suspect': 2, 'weak': 38, 'resets': 0} lidar ms mean 20.7
+dyn/results/loc_20261130/cache/s2_db_w05_r3.pkl 458 {'scans': 458, 'rejected': 0, 'suspect': 0, 'weak': 457, 'resets': 0} lidar ms mean 4.0
+dyn/results/loc_20261130/cache/s2_db_w05_r5.pkl 458 {'scans': 458, 'rejected': 0, 'suspect': 0, 'weak': 457, 'resets': 0} lidar ms mean 4.4
+dyn/results/loc_20261130/cache/s2_db_w05_r8.pkl 458 {'scans': 458, 'rejected': 0, 'suspect': 2, 'weak': 323, 'resets': 0} lidar ms mean 5.0
+dyn/results/loc_20261130/cache/s2_fit_w05_base.pkl 380 {'scans': 380, 'rejected': 0, 'suspect': 1, 'weak': 150, 'resets': 0} lidar ms mean 4.6
+dyn/results/loc_20261130/cache/s2_fit_w05_drop.pkl 323 {'scans': 323, 'rejected': 0, 'suspect': 1, 'weak': 137, 'resets': 0} lidar ms mean 4.6
+dyn/results/loc_20261130/cache/s2_db_w05_hz15.pkl 459 {'scans': 459, 'rejected': 0, 'suspect': 0, 'weak': 136, 'resets': 0} lidar ms mean 7.1
+dyn/results/loc_20261130/cache/s2_fit_w05_r3.pkl 380 {'scans': 380, 'rejected': 0, 'suspect': 0, 'weak': 376, 'resets': 0} lidar ms mean 3.6
+dyn/results/loc_20261130/cache/s2_fit_w05_r5.pkl 380 {'scans': 380, 'rejected': 0, 'suspect': 1, 'weak': 373, 'resets': 0} lidar ms mean 4.3
+dyn/results/loc_20261130/cache/s2_fit_w05_r8.pkl 380 {'scans': 380, 'rejected': 0, 'suspect': 1, 'weak': 243, 'resets': 0} lidar ms mean 4.2
+dyn/results/loc_20261130/cache/s2_test_w05_base.pkl 160 {'scans': 160, 'rejected': 0, 'suspect': 0, 'weak': 45, 'resets': 0} lidar ms mean 6.2
+dyn/results/loc_20261130/cache/s2_test_w05_drop.pkl 102 {'scans': 102, 'rejected': 0, 'suspect': 0, 'weak': 25, 'resets': 0} lidar ms mean 7.1
+dyn/results/loc_20261130/cache/s2_test_w05_r3.pkl 160 {'scans': 160, 'rejected': 0, 'suspect': 0, 'weak': 159, 'resets': 0} lidar ms mean 3.6
+dyn/results/loc_20261130/cache/s2_fit_w05_hz15.pkl 380 {'scans': 380, 'rejected': 0, 'suspect': 0, 'weak': 26, 'resets': 0} lidar ms mean 6.8
+dyn/results/loc_20261130/cache/s2_test_w05_r5.pkl 160 {'scans': 160, 'rejected': 0, 'suspect': 1, 'weak': 158, 'resets': 0} lidar ms mean 5.1
+dyn/results/loc_20261130/cache/s2_test_w05_r8.pkl 160 {'scans': 160, 'rejected': 0, 'suspect': 0, 'weak': 69, 'resets': 0} lidar ms mean 5.8
+dyn/results/loc_20261130/cache/s2_test_w05_hz15.pkl 160 {'scans': 160, 'rejected': 0, 'suspect': 0, 'weak': 6, 'resets': 0} lidar ms mean 8.0
+dyn/results/loc_20261130/cache/s3_fit_w05_base.pkl 324 {'scans': 324, 'rejected': 0, 'suspect': 2, 'weak': 137, 'resets': 0} lidar ms mean 6.4
+dyn/results/loc_20261130/cache/s3_fit_w05_drop.pkl 267 {'scans': 267, 'rejected': 0, 'suspect': 2, 'weak': 125, 'resets': 0} lidar ms mean 5.5
+dyn/results/loc_20261130/cache/s3_fit_w05_r3.pkl 324 {'scans': 324, 'rejected': 0, 'suspect': 0, 'weak': 323, 'resets': 0} lidar ms mean 3.8
+dyn/results/loc_20261130/cache/s3_fit_w05_r5.pkl 324 {'scans': 324, 'rejected': 0, 'suspect': 0, 'weak': 323, 'resets': 0} lidar ms mean 4.3
+dyn/results/loc_20261130/cache/s3_fit_w05_r8.pkl 324 {'scans': 324, 'rejected': 0, 'suspect': 3, 'weak': 189, 'resets': 0} lidar ms mean 4.5
+dyn/results/loc_20261130/cache/s3_fit_w05_hz15.pkl 325 {'scans': 325, 'rejected': 0, 'suspect': 0, 'weak': 21, 'resets': 0} lidar ms mean 7.9
+dyn/results/loc_20261130/cache/s3_test_w05_drop.pkl 333 {'scans': 333, 'rejected': 0, 'suspect': 0, 'weak': 119, 'resets': 0} lidar ms mean 4.8
+dyn/results/loc_20261130/cache/s3_test_w05_base.pkl 390 {'scans': 390, 'rejected': 0, 'suspect': 0, 'weak': 136, 'resets': 0} lidar ms mean 4.8
+dyn/results/loc_20261130/cache/s3_test_w05_r3.pkl 390 {'scans': 390, 'rejected': 0, 'suspect': 0, 'weak': 389, 'resets': 0} lidar ms mean 3.4
+dyn/results/loc_20261130/cache/s3_test_w05_r5.pkl 390 {'scans': 390, 'rejected': 0, 'suspect': 0, 'weak': 389, 'resets': 0} lidar ms mean 3.9
+dyn/results/loc_20261130/cache/s3_test_w05_r8.pkl 390 {'scans': 390, 'rejected': 0, 'suspect': 0, 'weak': 246, 'resets': 0} lidar ms mean 3.8
+dyn/results/loc_20261130/cache/s3_test_w05_hz15.pkl 390 {'scans': 390, 'rejected': 0, 'suspect': 0, 'weak': 10, 'resets': 0} lidar ms mean 8.0
+dyn/results/loc_20261130/cache/s1_fit_w1_drop.pkl 367 {'scans': 367, 'rejected': 0, 'suspect': 0, 'weak': 4, 'resets': 0} lidar ms mean 10.6
+dyn/results/loc_20261130/cache/s1_fit_w1_base.pkl 424 {'scans': 424, 'rejected': 0, 'suspect': 0, 'weak': 2, 'resets': 0} lidar ms mean 14.4
+dyn/results/loc_20261130/cache/s1_fit_w1_r3.pkl 424 {'scans': 424, 'rejected': 0, 'suspect': 0, 'weak': 423, 'resets': 0} lidar ms mean 2.3
+dyn/results/loc_20261130/cache/s1_fit_w1_r5.pkl 424 {'scans': 424, 'rejected': 0, 'suspect': 0, 'weak': 328, 'resets': 0} lidar ms mean 5.9
+dyn/results/loc_20261130/cache/s1_fit_w1_r8.pkl 424 {'scans': 424, 'rejected': 0, 'suspect': 0, 'weak': 221, 'resets': 0} lidar ms mean 7.0
+dyn/results/loc_20261130/cache/s1_test_w1_base.pkl 394 {'scans': 394, 'rejected': 0, 'suspect': 0, 'weak': 46, 'resets': 0} lidar ms mean 10.8
+dyn/results/loc_20261130/cache/s1_fit_w1_hz15.pkl 424 {'scans': 424, 'rejected': 0, 'suspect': 0, 'weak': 0, 'resets': 0} lidar ms mean 12.6
+dyn/results/loc_20261130/cache/s1_test_w1_r3.pkl 394 {'scans': 394, 'rejected': 0, 'suspect': 0, 'weak': 393, 'resets': 0} lidar ms mean 1.7
+dyn/results/loc_20261130/cache/s1_test_w1_drop.pkl 337 {'scans': 337, 'rejected': 0, 'suspect': 0, 'weak': 35, 'resets': 0} lidar ms mean 8.0
+dyn/results/loc_20261130/cache/s1_test_w1_r5.pkl 394 {'scans': 394, 'rejected': 0, 'suspect': 0, 'weak': 393, 'resets': 0} lidar ms mean 4.2
+dyn/results/loc_20261130/cache/s1_test_w1_r8.pkl 394 {'scans': 394, 'rejected': 0, 'suspect': 0, 'weak': 393, 'resets': 0} lidar ms mean 6.0
+dyn/results/loc_20261130/cache/s2_db_w1_base.pkl 456 {'scans': 456, 'rejected': 0, 'suspect': 0, 'weak': 135, 'resets': 0} lidar ms mean 3.7
+dyn/results/loc_20261130/cache/s1_test_w1_hz15.pkl 394 {'scans': 394, 'rejected': 0, 'suspect': 0, 'weak': 0, 'resets': 0} lidar ms mean 9.4
+dyn/results/loc_20261130/cache/s2_db_w1_r3.pkl 456 {'scans': 456, 'rejected': 0, 'suspect': 0, 'weak': 455, 'resets': 0} lidar ms mean 2.3
+dyn/results/loc_20261130/cache/s2_db_w1_drop.pkl 399 {'scans': 399, 'rejected': 0, 'suspect': 0, 'weak': 137, 'resets': 0} lidar ms mean 3.5
+dyn/results/loc_20261130/cache/s2_db_w1_r5.pkl 456 {'scans': 456, 'rejected': 0, 'suspect': 0, 'weak': 455, 'resets': 0} lidar ms mean 2.5
+dyn/results/loc_20261130/cache/s2_db_w1_r8.pkl 456 {'scans': 456, 'rejected': 0, 'suspect': 0, 'weak': 176, 'resets': 0} lidar ms mean 2.7
+dyn/results/loc_20261130/cache/s2_fit_w1_base.pkl 378 {'scans': 378, 'rejected': 0, 'suspect': 0, 'weak': 21, 'resets': 0} lidar ms mean 3.4
+dyn/results/loc_20261130/cache/s2_db_w1_hz15.pkl 457 {'scans': 457, 'rejected': 0, 'suspect': 0, 'weak': 79, 'resets': 0} lidar ms mean 4.4
+dyn/results/loc_20261130/cache/s2_fit_w1_drop.pkl 321 {'scans': 321, 'rejected': 0, 'suspect': 0, 'weak': 22, 'resets': 0} lidar ms mean 3.4
+dyn/results/loc_20261130/cache/s2_fit_w1_r3.pkl 378 {'scans': 378, 'rejected': 0, 'suspect': 0, 'weak': 374, 'resets': 0} lidar ms mean 2.0
+dyn/results/loc_20261130/cache/s2_fit_w1_r5.pkl 378 {'scans': 378, 'rejected': 0, 'suspect': 1, 'weak': 368, 'resets': 0} lidar ms mean 2.5
+dyn/results/loc_20261130/cache/s2_fit_w1_r8.pkl 378 {'scans': 378, 'rejected': 0, 'suspect': 0, 'weak': 70, 'resets': 0} lidar ms mean 2.6
+dyn/results/loc_20261130/cache/s2_test_w1_base.pkl 158 {'scans': 158, 'rejected': 0, 'suspect': 0, 'weak': 0, 'resets': 0} lidar ms mean 3.8
+dyn/results/loc_20261130/cache/s2_test_w1_drop.pkl 100 {'scans': 100, 'rejected': 0, 'suspect': 0, 'weak': 2, 'resets': 0} lidar ms mean 4.2
+dyn/results/loc_20261130/cache/s2_fit_w1_hz15.pkl 378 {'scans': 378, 'rejected': 0, 'suspect': 0, 'weak': 10, 'resets': 0} lidar ms mean 4.7
+dyn/results/loc_20261130/cache/s2_test_w1_r3.pkl 158 {'scans': 158, 'rejected': 0, 'suspect': 0, 'weak': 157, 'resets': 0} lidar ms mean 1.9
+dyn/results/loc_20261130/cache/s2_test_w1_r5.pkl 158 {'scans': 158, 'rejected': 0, 'suspect': 0, 'weak': 156, 'resets': 0} lidar ms mean 2.6
+dyn/results/loc_20261130/cache/s2_test_w1_r8.pkl 158 {'scans': 158, 'rejected': 0, 'suspect': 0, 'weak': 10, 'resets': 0} lidar ms mean 3.0
+dyn/results/loc_20261130/cache/s2_test_w1_hz15.pkl 158 {'scans': 158, 'rejected': 0, 'suspect': 0, 'weak': 0, 'resets': 0} lidar ms mean 5.5
+dyn/results/loc_20261130/cache/s3_fit_w1_base.pkl 322 {'scans': 322, 'rejected': 0, 'suspect': 0, 'weak': 19, 'resets': 0} lidar ms mean 3.6
+dyn/results/loc_20261130/cache/s3_fit_w1_drop.pkl 265 {'scans': 265, 'rejected': 0, 'suspect': 0, 'weak': 21, 'resets': 0} lidar ms mean 3.4
+dyn/results/loc_20261130/cache/s3_fit_w1_r3.pkl 322 {'scans': 322, 'rejected': 0, 'suspect': 0, 'weak': 321, 'resets': 0} lidar ms mean 1.9
+dyn/results/loc_20261130/cache/s3_fit_w1_r5.pkl 322 {'scans': 322, 'rejected': 0, 'suspect': 1, 'weak': 319, 'resets': 0} lidar ms mean 2.6
+dyn/results/loc_20261130/cache/s3_fit_w1_r8.pkl 322 {'scans': 322, 'rejected': 0, 'suspect': 1, 'weak': 51, 'resets': 0} lidar ms mean 2.8
+dyn/results/loc_20261130/cache/s3_fit_w1_hz15.pkl 323 {'scans': 323, 'rejected': 0, 'suspect': 0, 'weak': 2, 'resets': 0} lidar ms mean 5.1
+dyn/results/loc_20261130/cache/s3_test_w1_base.pkl 388 {'scans': 388, 'rejected': 0, 'suspect': 0, 'weak': 11, 'resets': 0} lidar ms mean 3.2
+dyn/results/loc_20261130/cache/s3_test_w1_drop.pkl 331 {'scans': 331, 'rejected': 0, 'suspect': 0, 'weak': 12, 'resets': 0} lidar ms mean 3.1
+dyn/results/loc_20261130/cache/s3_test_w1_r3.pkl 388 {'scans': 388, 'rejected': 0, 'suspect': 0, 'weak': 387, 'resets': 0} lidar ms mean 1.6
+dyn/results/loc_20261130/cache/s3_test_w1_r5.pkl 388 {'scans': 388, 'rejected': 0, 'suspect': 0, 'weak': 384, 'resets': 0} lidar ms mean 2.0
+dyn/results/loc_20261130/cache/s3_test_w1_r8.pkl 388 {'scans': 388, 'rejected': 0, 'suspect': 0, 'weak': 46, 'resets': 0} lidar ms mean 2.5
+dyn/results/loc_20261130/cache/s3_test_w1_hz15.pkl 388 {'scans': 388, 'rejected': 0, 'suspect': 0, 'weak': 8, 'resets': 0} lidar ms mean 4.3
+dyn/results/loc_20261130/cache/s1_fit_w05t_r3.pkl 426 {'scans': 426, 'rejected': 0, 'suspect': 0, 'weak': 425, 'resets': 0, 'tilted': 0} lidar ms mean 2.6
+dyn/results/loc_20261130/cache/s1_fit_w05t_drop.pkl 369 {'scans': 369, 'rejected': 0, 'suspect': 0, 'weak': 82, 'resets': 0, 'tilted': 0} lidar ms mean 13.7
+dyn/results/loc_20261130/cache/s1_fit_w05t_base.pkl 426 {'scans': 426, 'rejected': 0, 'suspect': 0, 'weak': 102, 'resets': 0, 'tilted': 0} lidar ms mean 13.8
+dyn/results/loc_20261130/cache/s1_fit_w05t_r5.pkl 426 {'scans': 426, 'rejected': 0, 'suspect': 0, 'weak': 393, 'resets': 0, 'tilted': 0} lidar ms mean 6.7
+dyn/results/loc_20261130/cache/s1_fit_w05t_r8.pkl 426 {'scans': 426, 'rejected': 0, 'suspect': 0, 'weak': 346, 'resets': 0, 'tilted': 0} lidar ms mean 9.5
+dyn/results/loc_20261130/cache/s1_test_w05t_base.pkl 396 {'scans': 396, 'rejected': 0, 'suspect': 0, 'weak': 286, 'resets': 0, 'tilted': 0} lidar ms mean 13.2
+dyn/results/loc_20261130/cache/s1_test_w05t_r3.pkl 396 {'scans': 396, 'rejected': 0, 'suspect': 0, 'weak': 395, 'resets': 0, 'tilted': 0} lidar ms mean 2.4
+dyn/results/loc_20261130/cache/s1_fit_w05t_hz15.pkl 426 {'scans': 426, 'rejected': 0, 'suspect': 0, 'weak': 2, 'resets': 0, 'tilted': 0} lidar ms mean 20.7
+dyn/results/loc_20261130/cache/s1_test_w05t_drop.pkl 339 {'scans': 339, 'rejected': 0, 'suspect': 0, 'weak': 235, 'resets': 0, 'tilted': 0} lidar ms mean 13.1
+dyn/results/loc_20261130/cache/s1_test_w05t_r5.pkl 396 {'scans': 396, 'rejected': 0, 'suspect': 0, 'weak': 395, 'resets': 0, 'tilted': 0} lidar ms mean 5.6
+dyn/results/loc_20261130/cache/s1_test_w05t_r8.pkl 396 {'scans': 396, 'rejected': 0, 'suspect': 0, 'weak': 395, 'resets': 0, 'tilted': 0} lidar ms mean 8.3
+dyn/results/loc_20261130/cache/s1_test_w05t_hz15.pkl 396 {'scans': 396, 'rejected': 0, 'suspect': 2, 'weak': 38, 'resets': 0, 'tilted': 0} lidar ms mean 13.8
+dyn/results/loc_20261130/cache/s2_db_w05t_drop.pkl 401 {'scans': 401, 'rejected': 0, 'suspect': 0, 'weak': 243, 'resets': 0, 'tilted': 0} lidar ms mean 3.9
+dyn/results/loc_20261130/cache/s2_db_w05t_base.pkl 458 {'scans': 458, 'rejected': 0, 'suspect': 2, 'weak': 261, 'resets': 0, 'tilted': 0} lidar ms mean 5.7
+dyn/results/loc_20261130/cache/s2_db_w05t_r3.pkl 458 {'scans': 458, 'rejected': 0, 'suspect': 0, 'weak': 457, 'resets': 0, 'tilted': 0} lidar ms mean 2.4
+dyn/results/loc_20261130/cache/s2_db_w05t_r5.pkl 458 {'scans': 458, 'rejected': 0, 'suspect': 0, 'weak': 457, 'resets': 0, 'tilted': 0} lidar ms mean 2.9
+dyn/results/loc_20261130/cache/s2_db_w05t_r8.pkl 458 {'scans': 458, 'rejected': 0, 'suspect': 2, 'weak': 323, 'resets': 0, 'tilted': 0} lidar ms mean 3.9
+dyn/results/loc_20261130/cache/s2_fit_w05t_base.pkl 380 {'scans': 380, 'rejected': 0, 'suspect': 1, 'weak': 150, 'resets': 0, 'tilted': 0} lidar ms mean 4.3
+dyn/results/loc_20261130/cache/s2_db_w05t_hz15.pkl 459 {'scans': 459, 'rejected': 0, 'suspect': 0, 'weak': 136, 'resets': 0, 'tilted': 0} lidar ms mean 4.4
+dyn/results/loc_20261130/cache/s2_fit_w05t_drop.pkl 323 {'scans': 323, 'rejected': 0, 'suspect': 1, 'weak': 137, 'resets': 0, 'tilted': 0} lidar ms mean 3.7
+dyn/results/loc_20261130/cache/s2_fit_w05t_r5.pkl 380 {'scans': 380, 'rejected': 0, 'suspect': 1, 'weak': 373, 'resets': 0, 'tilted': 0} lidar ms mean 2.8
+dyn/results/loc_20261130/cache/s2_fit_w05t_r3.pkl 380 {'scans': 380, 'rejected': 0, 'suspect': 0, 'weak': 376, 'resets': 0, 'tilted': 0} lidar ms mean 3.1
+dyn/results/loc_20261130/cache/s2_fit_w05t_r8.pkl 380 {'scans': 380, 'rejected': 0, 'suspect': 1, 'weak': 243, 'resets': 0, 'tilted': 0} lidar ms mean 3.2
+dyn/results/loc_20261130/cache/s2_test_w05t_base.pkl 160 {'scans': 160, 'rejected': 0, 'suspect': 0, 'weak': 45, 'resets': 0, 'tilted': 0} lidar ms mean 5.1
+dyn/results/loc_20261130/cache/s2_test_w05t_drop.pkl 102 {'scans': 102, 'rejected': 0, 'suspect': 0, 'weak': 25, 'resets': 0, 'tilted': 0} lidar ms mean 4.2
+dyn/results/loc_20261130/cache/s2_test_w05t_r3.pkl 160 {'scans': 160, 'rejected': 0, 'suspect': 0, 'weak': 159, 'resets': 0, 'tilted': 0} lidar ms mean 3.0
+dyn/results/loc_20261130/cache/s2_test_w05t_r5.pkl 160 {'scans': 160, 'rejected': 0, 'suspect': 1, 'weak': 158, 'resets': 0, 'tilted': 0} lidar ms mean 2.9
+dyn/results/loc_20261130/cache/s2_fit_w05t_hz15.pkl 380 {'scans': 380, 'rejected': 0, 'suspect': 0, 'weak': 26, 'resets': 0, 'tilted': 0} lidar ms mean 5.8
+dyn/results/loc_20261130/cache/s2_test_w05t_r8.pkl 160 {'scans': 160, 'rejected': 0, 'suspect': 0, 'weak': 69, 'resets': 0, 'tilted': 0} lidar ms mean 3.1
+dyn/results/loc_20261130/cache/s2_test_w05t_hz15.pkl 160 {'scans': 160, 'rejected': 0, 'suspect': 0, 'weak': 6, 'resets': 0, 'tilted': 0} lidar ms mean 5.1
+dyn/results/loc_20261130/cache/s3_fit_w05t_drop.pkl 267 {'scans': 267, 'rejected': 0, 'suspect': 2, 'weak': 125, 'resets': 0, 'tilted': 0} lidar ms mean 3.4
+dyn/results/loc_20261130/cache/s3_fit_w05t_base.pkl 324 {'scans': 324, 'rejected': 0, 'suspect': 2, 'weak': 137, 'resets': 0, 'tilted': 0} lidar ms mean 4.7
+dyn/results/loc_20261130/cache/s3_fit_w05t_r3.pkl 324 {'scans': 324, 'rejected': 0, 'suspect': 0, 'weak': 323, 'resets': 0, 'tilted': 0} lidar ms mean 2.3
+dyn/results/loc_20261130/cache/s3_fit_w05t_r5.pkl 324 {'scans': 324, 'rejected': 0, 'suspect': 0, 'weak': 323, 'resets': 0, 'tilted': 0} lidar ms mean 2.7
+dyn/results/loc_20261130/cache/s3_fit_w05t_r8.pkl 324 {'scans': 324, 'rejected': 0, 'suspect': 3, 'weak': 189, 'resets': 0, 'tilted': 0} lidar ms mean 3.9
+dyn/results/loc_20261130/cache/s3_fit_w05t_hz15.pkl 325 {'scans': 325, 'rejected': 0, 'suspect': 0, 'weak': 21, 'resets': 0, 'tilted': 0} lidar ms mean 5.0
+dyn/results/loc_20261130/cache/s3_test_w05t_base.pkl 390 {'scans': 390, 'rejected': 0, 'suspect': 0, 'weak': 136, 'resets': 0, 'tilted': 0} lidar ms mean 3.3
+dyn/results/loc_20261130/cache/s3_test_w05t_r3.pkl 390 {'scans': 390, 'rejected': 0, 'suspect': 0, 'weak': 389, 'resets': 0, 'tilted': 0} lidar ms mean 1.9
+dyn/results/loc_20261130/cache/s3_test_w05t_drop.pkl 333 {'scans': 333, 'rejected': 0, 'suspect': 0, 'weak': 119, 'resets': 0, 'tilted': 0} lidar ms mean 4.0
+dyn/results/loc_20261130/cache/s3_test_w05t_r5.pkl 390 {'scans': 390, 'rejected': 0, 'suspect': 0, 'weak': 389, 'resets': 0, 'tilted': 0} lidar ms mean 2.3
+dyn/results/loc_20261130/cache/s3_test_w05t_r8.pkl 390 {'scans': 390, 'rejected': 0, 'suspect': 0, 'weak': 246, 'resets': 0, 'tilted': 0} lidar ms mean 2.5
+dyn/results/loc_20261130/cache/s3_test_w05t_hz15.pkl 390 {'scans': 390, 'rejected': 0, 'suspect': 0, 'weak': 10, 'resets': 0, 'tilted': 0} lidar ms mean 4.6
+dyn/results/loc_20261130/cache/s1_fit_w075t_r3.pkl 425 {'scans': 425, 'rejected': 0, 'suspect': 0, 'weak': 424, 'resets': 0, 'tilted': 0} lidar ms mean 2.2
+dyn/results/loc_20261130/cache/s1_fit_w075t_drop.pkl 368 {'scans': 368, 'rejected': 0, 'suspect': 0, 'weak': 15, 'resets': 0, 'tilted': 0} lidar ms mean 8.3
+dyn/results/loc_20261130/cache/s1_fit_w075t_base.pkl 425 {'scans': 425, 'rejected': 0, 'suspect': 0, 'weak': 13, 'resets': 0, 'tilted': 0} lidar ms mean 7.9
+dyn/results/loc_20261130/cache/s1_fit_w075t_r5.pkl 425 {'scans': 425, 'rejected': 0, 'suspect': 0, 'weak': 369, 'resets': 0, 'tilted': 0} lidar ms mean 4.1
+dyn/results/loc_20261130/cache/s1_fit_w075t_r8.pkl 425 {'scans': 425, 'rejected': 0, 'suspect': 0, 'weak': 274, 'resets': 0, 'tilted': 0} lidar ms mean 5.8
+dyn/results/loc_20261130/cache/s1_test_w075t_base.pkl 395 {'scans': 395, 'rejected': 0, 'suspect': 0, 'weak': 139, 'resets': 0, 'tilted': 0} lidar ms mean 6.7
+dyn/results/loc_20261130/cache/s1_fit_w075t_hz15.pkl 425 {'scans': 425, 'rejected': 0, 'suspect': 0, 'weak': 0, 'resets': 0, 'tilted': 0} lidar ms mean 10.9
+dyn/results/loc_20261130/cache/s1_test_w075t_r3.pkl 395 {'scans': 395, 'rejected': 0, 'suspect': 0, 'weak': 394, 'resets': 0, 'tilted': 0} lidar ms mean 1.4
+dyn/results/loc_20261130/cache/s1_test_w075t_drop.pkl 338 {'scans': 338, 'rejected': 0, 'suspect': 0, 'weak': 113, 'resets': 0, 'tilted': 0} lidar ms mean 6.7
+dyn/results/loc_20261130/cache/s1_test_w075t_r5.pkl 395 {'scans': 395, 'rejected': 0, 'suspect': 0, 'weak': 394, 'resets': 0, 'tilted': 0} lidar ms mean 3.2
+dyn/results/loc_20261130/cache/s1_test_w075t_r8.pkl 395 {'scans': 395, 'rejected': 0, 'suspect': 0, 'weak': 394, 'resets': 0, 'tilted': 0} lidar ms mean 5.3
+dyn/results/loc_20261130/cache/s2_db_w075t_base.pkl 457 {'scans': 457, 'rejected': 0, 'suspect': 0, 'weak': 159, 'resets': 0, 'tilted': 0} lidar ms mean 2.8
+dyn/results/loc_20261130/cache/s1_test_w075t_hz15.pkl 395 {'scans': 395, 'rejected': 0, 'suspect': 0, 'weak': 4, 'resets': 0, 'tilted': 0} lidar ms mean 8.7
+dyn/results/loc_20261130/cache/s2_db_w075t_drop.pkl 400 {'scans': 400, 'rejected': 0, 'suspect': 0, 'weak': 160, 'resets': 0, 'tilted': 0} lidar ms mean 2.8
+dyn/results/loc_20261130/cache/s2_db_w075t_r3.pkl 457 {'scans': 457, 'rejected': 0, 'suspect': 0, 'weak': 456, 'resets': 0, 'tilted': 0} lidar ms mean 1.9
+dyn/results/loc_20261130/cache/s2_db_w075t_r5.pkl 457 {'scans': 457, 'rejected': 0, 'suspect': 0, 'weak': 456, 'resets': 0, 'tilted': 0} lidar ms mean 2.3
+dyn/results/loc_20261130/cache/s2_db_w075t_r8.pkl 457 {'scans': 457, 'rejected': 0, 'suspect': 0, 'weak': 225, 'resets': 0, 'tilted': 0} lidar ms mean 2.4
+dyn/results/loc_20261130/cache/s2_fit_w075t_base.pkl 379 {'scans': 379, 'rejected': 0, 'suspect': 0, 'weak': 42, 'resets': 0, 'tilted': 0} lidar ms mean 3.0
+dyn/results/loc_20261130/cache/s2_fit_w075t_drop.pkl 322 {'scans': 322, 'rejected': 0, 'suspect': 0, 'weak': 43, 'resets': 0, 'tilted': 0} lidar ms mean 2.9
+dyn/results/loc_20261130/cache/s2_db_w075t_hz15.pkl 458 {'scans': 458, 'rejected': 0, 'suspect': 0, 'weak': 105, 'resets': 0, 'tilted': 0} lidar ms mean 3.9
+dyn/results/loc_20261130/cache/s2_fit_w075t_r3.pkl 379 {'scans': 379, 'rejected': 0, 'suspect': 0, 'weak': 373, 'resets': 0, 'tilted': 0} lidar ms mean 1.9
+dyn/results/loc_20261130/cache/s2_fit_w075t_r5.pkl 379 {'scans': 379, 'rejected': 0, 'suspect': 0, 'weak': 366, 'resets': 0, 'tilted': 0} lidar ms mean 2.2
+dyn/results/loc_20261130/cache/s2_fit_w075t_r8.pkl 379 {'scans': 379, 'rejected': 0, 'suspect': 1, 'weak': 134, 'resets': 0, 'tilted': 0} lidar ms mean 2.3
+dyn/results/loc_20261130/cache/s2_test_w075t_drop.pkl 101 {'scans': 101, 'rejected': 0, 'suspect': 0, 'weak': 3, 'resets': 0, 'tilted': 0} lidar ms mean 3.6
+dyn/results/loc_20261130/cache/s2_test_w075t_base.pkl 159 {'scans': 159, 'rejected': 0, 'suspect': 0, 'weak': 8, 'resets': 0, 'tilted': 0} lidar ms mean 3.5
+dyn/results/loc_20261130/cache/s2_test_w075t_r3.pkl 159 {'scans': 159, 'rejected': 0, 'suspect': 0, 'weak': 158, 'resets': 0, 'tilted': 0} lidar ms mean 1.8
+dyn/results/loc_20261130/cache/s2_test_w075t_r5.pkl 159 {'scans': 159, 'rejected': 0, 'suspect': 0, 'weak': 157, 'resets': 0, 'tilted': 0} lidar ms mean 2.3
+dyn/results/loc_20261130/cache/s2_fit_w075t_hz15.pkl 379 {'scans': 379, 'rejected': 0, 'suspect': 0, 'weak': 14, 'resets': 0, 'tilted': 0} lidar ms mean 4.1
+dyn/results/loc_20261130/cache/s2_test_w075t_r8.pkl 159 {'scans': 159, 'rejected': 0, 'suspect': 0, 'weak': 28, 'resets': 0, 'tilted': 0} lidar ms mean 2.6
+dyn/results/loc_20261130/cache/s2_test_w075t_hz15.pkl 159 {'scans': 159, 'rejected': 0, 'suspect': 0, 'weak': 1, 'resets': 0, 'tilted': 0} lidar ms mean 4.6
+dyn/results/loc_20261130/cache/s3_fit_w075t_base.pkl 323 {'scans': 323, 'rejected': 0, 'suspect': 1, 'weak': 39, 'resets': 0, 'tilted': 0} lidar ms mean 3.0
+dyn/results/loc_20261130/cache/s3_fit_w075t_drop.pkl 266 {'scans': 266, 'rejected': 0, 'suspect': 1, 'weak': 41, 'resets': 0, 'tilted': 0} lidar ms mean 2.9
+dyn/results/loc_20261130/cache/s3_fit_w075t_r3.pkl 323 {'scans': 323, 'rejected': 0, 'suspect': 0, 'weak': 322, 'resets': 0, 'tilted': 0} lidar ms mean 1.6
+dyn/results/loc_20261130/cache/s3_fit_w075t_r5.pkl 323 {'scans': 323, 'rejected': 0, 'suspect': 0, 'weak': 322, 'resets': 0, 'tilted': 0} lidar ms mean 2.1
+dyn/results/loc_20261130/cache/s3_fit_w075t_r8.pkl 323 {'scans': 323, 'rejected': 0, 'suspect': 3, 'weak': 96, 'resets': 0, 'tilted': 0} lidar ms mean 2.4
+dyn/results/loc_20261130/cache/s3_fit_w075t_hz15.pkl 324 {'scans': 324, 'rejected': 0, 'suspect': 0, 'weak': 9, 'resets': 0, 'tilted': 0} lidar ms mean 4.3
+dyn/results/loc_20261130/cache/s3_test_w075t_base.pkl 389 {'scans': 389, 'rejected': 0, 'suspect': 0, 'weak': 16, 'resets': 0, 'tilted': 0} lidar ms mean 2.6
+dyn/results/loc_20261130/cache/s3_test_w075t_drop.pkl 332 {'scans': 332, 'rejected': 0, 'suspect': 0, 'weak': 17, 'resets': 0, 'tilted': 0} lidar ms mean 2.7
+dyn/results/loc_20261130/cache/s3_test_w075t_r3.pkl 389 {'scans': 389, 'rejected': 0, 'suspect': 0, 'weak': 387, 'resets': 0, 'tilted': 0} lidar ms mean 1.4
+dyn/results/loc_20261130/cache/s3_test_w075t_r5.pkl 389 {'scans': 389, 'rejected': 0, 'suspect': 0, 'weak': 386, 'resets': 0, 'tilted': 0} lidar ms mean 1.7
+dyn/results/loc_20261130/cache/s3_test_w075t_r8.pkl 389 {'scans': 389, 'rejected': 0, 'suspect': 0, 'weak': 136, 'resets': 0, 'tilted': 0} lidar ms mean 1.9
+dyn/results/loc_20261130/cache/s3_test_w075t_hz15.pkl 389 {'scans': 389, 'rejected': 0, 'suspect': 0, 'weak': 9, 'resets': 0, 'tilted': 0} lidar ms mean 3.8
+dyn/results/loc_20261130/cache/s1_fit_w1t_r3.pkl 424 {'scans': 424, 'rejected': 0, 'suspect': 0, 'weak': 423, 'resets': 0, 'tilted': 0} lidar ms mean 1.3
+dyn/results/loc_20261130/cache/s1_fit_w1t_drop.pkl 367 {'scans': 367, 'rejected': 0, 'suspect': 0, 'weak': 4, 'resets': 0, 'tilted': 0} lidar ms mean 6.7
+dyn/results/loc_20261130/cache/s1_fit_w1t_base.pkl 424 {'scans': 424, 'rejected': 0, 'suspect': 0, 'weak': 2, 'resets': 0, 'tilted': 0} lidar ms mean 6.6
+dyn/results/loc_20261130/cache/s1_fit_w1t_r5.pkl 424 {'scans': 424, 'rejected': 0, 'suspect': 0, 'weak': 328, 'resets': 0, 'tilted': 0} lidar ms mean 3.3
+dyn/results/loc_20261130/cache/s1_fit_w1t_r8.pkl 424 {'scans': 424, 'rejected': 0, 'suspect': 0, 'weak': 221, 'resets': 0, 'tilted': 0} lidar ms mean 6.5
+dyn/results/loc_20261130/cache/s1_test_w1t_base.pkl 394 {'scans': 394, 'rejected': 0, 'suspect': 0, 'weak': 46, 'resets': 0, 'tilted': 0} lidar ms mean 11.6
+dyn/results/loc_20261130/cache/s1_test_w1t_r3.pkl 394 {'scans': 394, 'rejected': 0, 'suspect': 0, 'weak': 393, 'resets': 0, 'tilted': 0} lidar ms mean 2.9
+dyn/results/loc_20261130/cache/s1_test_w1t_drop.pkl 337 {'scans': 337, 'rejected': 0, 'suspect': 0, 'weak': 35, 'resets': 0, 'tilted': 0} lidar ms mean 14.2
+dyn/results/loc_20261130/cache/s1_fit_w1t_hz15.pkl 424 {'scans': 424, 'rejected': 0, 'suspect': 0, 'weak': 0, 'resets': 0, 'tilted': 0} lidar ms mean 21.3
+dyn/results/loc_20261130/cache/s1_test_w1t_r5.pkl 394 {'scans': 394, 'rejected': 0, 'suspect': 0, 'weak': 393, 'resets': 0, 'tilted': 0} lidar ms mean 7.5
+dyn/results/loc_20261130/cache/s1_test_w1t_r8.pkl 394 {'scans': 394, 'rejected': 0, 'suspect': 0, 'weak': 393, 'resets': 0, 'tilted': 0} lidar ms mean 12.0
+dyn/results/loc_20261130/cache/s2_db_w1t_base.pkl 456 {'scans': 456, 'rejected': 0, 'suspect': 0, 'weak': 135, 'resets': 0, 'tilted': 0} lidar ms mean 7.0
+dyn/results/loc_20261130/cache/s1_test_w1t_hz15.pkl 394 {'scans': 394, 'rejected': 0, 'suspect': 0, 'weak': 0, 'resets': 0, 'tilted': 0} lidar ms mean 20.3
+dyn/results/loc_20261130/cache/s2_db_w1t_drop.pkl 399 {'scans': 399, 'rejected': 0, 'suspect': 0, 'weak': 137, 'resets': 0, 'tilted': 0} lidar ms mean 6.8
+dyn/results/loc_20261130/cache/s2_db_w1t_r3.pkl 456 {'scans': 456, 'rejected': 0, 'suspect': 0, 'weak': 455, 'resets': 0, 'tilted': 0} lidar ms mean 4.7
+dyn/results/loc_20261130/cache/s2_db_w1t_r5.pkl 456 {'scans': 456, 'rejected': 0, 'suspect': 0, 'weak': 455, 'resets': 0, 'tilted': 0} lidar ms mean 5.1
+dyn/results/loc_20261130/cache/s2_db_w1t_r8.pkl 456 {'scans': 456, 'rejected': 0, 'suspect': 0, 'weak': 176, 'resets': 0, 'tilted': 0} lidar ms mean 5.9
+dyn/results/loc_20261130/cache/s2_fit_w1t_base.pkl 378 {'scans': 378, 'rejected': 0, 'suspect': 0, 'weak': 21, 'resets': 0, 'tilted': 0} lidar ms mean 7.6
+dyn/results/loc_20261130/cache/s2_fit_w1t_drop.pkl 321 {'scans': 321, 'rejected': 0, 'suspect': 0, 'weak': 22, 'resets': 0, 'tilted': 0} lidar ms mean 6.6
+dyn/results/loc_20261130/cache/s2_db_w1t_hz15.pkl 457 {'scans': 457, 'rejected': 0, 'suspect': 0, 'weak': 79, 'resets': 0, 'tilted': 0} lidar ms mean 9.0
+dyn/results/loc_20261130/cache/s2_fit_w1t_r3.pkl 378 {'scans': 378, 'rejected': 0, 'suspect': 0, 'weak': 374, 'resets': 0, 'tilted': 0} lidar ms mean 4.4
+dyn/results/loc_20261130/cache/s2_fit_w1t_r5.pkl 378 {'scans': 378, 'rejected': 0, 'suspect': 1, 'weak': 368, 'resets': 0, 'tilted': 0} lidar ms mean 5.3
+dyn/results/loc_20261130/cache/s2_fit_w1t_r8.pkl 378 {'scans': 378, 'rejected': 0, 'suspect': 0, 'weak': 70, 'resets': 0, 'tilted': 0} lidar ms mean 5.7
+dyn/results/loc_20261130/cache/s2_test_w1t_drop.pkl 100 {'scans': 100, 'rejected': 0, 'suspect': 0, 'weak': 2, 'resets': 0, 'tilted': 0} lidar ms mean 8.9
+dyn/results/loc_20261130/cache/s2_test_w1t_base.pkl 158 {'scans': 158, 'rejected': 0, 'suspect': 0, 'weak': 0, 'resets': 0, 'tilted': 0} lidar ms mean 9.4
+dyn/results/loc_20261130/cache/s2_test_w1t_r3.pkl 158 {'scans': 158, 'rejected': 0, 'suspect': 0, 'weak': 157, 'resets': 0, 'tilted': 0} lidar ms mean 4.7
+dyn/results/loc_20261130/cache/s2_test_w1t_r5.pkl 158 {'scans': 158, 'rejected': 0, 'suspect': 0, 'weak': 156, 'resets': 0, 'tilted': 0} lidar ms mean 6.1
+dyn/results/loc_20261130/cache/s2_fit_w1t_hz15.pkl 378 {'scans': 378, 'rejected': 0, 'suspect': 0, 'weak': 10, 'resets': 0, 'tilted': 0} lidar ms mean 10.3
+dyn/results/loc_20261130/cache/s2_test_w1t_r8.pkl 158 {'scans': 158, 'rejected': 0, 'suspect': 0, 'weak': 10, 'resets': 0, 'tilted': 0} lidar ms mean 6.8
+dyn/results/loc_20261130/cache/s2_test_w1t_hz15.pkl 158 {'scans': 158, 'rejected': 0, 'suspect': 0, 'weak': 0, 'resets': 0, 'tilted': 0} lidar ms mean 12.9
+dyn/results/loc_20261130/cache/s3_fit_w1t_base.pkl 322 {'scans': 322, 'rejected': 0, 'suspect': 0, 'weak': 19, 'resets': 0, 'tilted': 0} lidar ms mean 8.0
+dyn/results/loc_20261130/cache/s3_fit_w1t_drop.pkl 265 {'scans': 265, 'rejected': 0, 'suspect': 0, 'weak': 21, 'resets': 0, 'tilted': 0} lidar ms mean 7.2
+dyn/results/loc_20261130/cache/s3_fit_w1t_r3.pkl 322 {'scans': 322, 'rejected': 0, 'suspect': 0, 'weak': 321, 'resets': 0, 'tilted': 0} lidar ms mean 5.0
+dyn/results/loc_20261130/cache/s3_fit_w1t_r5.pkl 322 {'scans': 322, 'rejected': 0, 'suspect': 1, 'weak': 319, 'resets': 0, 'tilted': 0} lidar ms mean 6.1
+dyn/results/loc_20261130/cache/s3_fit_w1t_r8.pkl 322 {'scans': 322, 'rejected': 0, 'suspect': 1, 'weak': 51, 'resets': 0, 'tilted': 0} lidar ms mean 6.8
+dyn/results/loc_20261130/cache/s3_fit_w1t_hz15.pkl 323 {'scans': 323, 'rejected': 0, 'suspect': 0, 'weak': 2, 'resets': 0, 'tilted': 0} lidar ms mean 11.8
+dyn/results/loc_20261130/cache/s3_test_w1t_base.pkl 388 {'scans': 388, 'rejected': 0, 'suspect': 0, 'weak': 11, 'resets': 0, 'tilted': 0} lidar ms mean 7.1
+dyn/results/loc_20261130/cache/s3_test_w1t_drop.pkl 331 {'scans': 331, 'rejected': 0, 'suspect': 0, 'weak': 12, 'resets': 0, 'tilted': 0} lidar ms mean 7.2
+dyn/results/loc_20261130/cache/s3_test_w1t_r3.pkl 388 {'scans': 388, 'rejected': 0, 'suspect': 0, 'weak': 387, 'resets': 0, 'tilted': 0} lidar ms mean 4.0
+dyn/results/loc_20261130/cache/s3_test_w1t_r5.pkl 388 {'scans': 388, 'rejected': 0, 'suspect': 0, 'weak': 384, 'resets': 0, 'tilted': 0} lidar ms mean 5.2
+dyn/results/loc_20261130/cache/s3_test_w1t_r8.pkl 388 {'scans': 388, 'rejected': 0, 'suspect': 0, 'weak': 46, 'resets': 0, 'tilted': 0} lidar ms mean 5.3
+dyn/results/loc_20261130/cache/s3_test_w1t_hz15.pkl 388 {'scans': 388, 'rejected': 0, 'suspect': 0, 'weak': 8, 'resets': 0, 'tilted': 0} lidar ms mean 10.6

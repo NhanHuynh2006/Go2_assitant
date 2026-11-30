@@ -256,3 +256,26 @@ Không dùng "hơn hẳn" hay "chắc chắn". Không gộp số robot thực v�
   - Hàng rào ±1,8 / 1,5 m và canh gác quá tốc (`--overspeed` 0,15 m/s trên mức kẹp) giữ nguyên.
   - Ở mức ≥ 2 phải kiểm quãng phanh trong buổi chạy thử (dừng bằng E-STOP từ 0,8 m/s trước một thùng mềm). Nếu robot trượt quá 0,5 m thì hạ một mức.
 - **Công bố:** nêu trong bài (mục thiết lập thực nghiệm và Limitations): mức, cách chọn, và vùng chết đo được.
+
+## Sửa đổi #4 (agent LOC, 30/11/2026; **dự thảo, chờ số liệu trên robot**; người dùng quyết định dùng kết hợp cảm biến định vị)
+- **Thay đổi đề xuất:** nguồn tư thế của bộ điều khiển trên robot thực đổi từ `/go2/odom` (odometry chân + IMU của Unitree) sang **`/go2/odom/fused`**: kết hợp trực tuyến LiDAR L1 (KISS-ICP) với odometry chân và IMU. Áp dụng **như nhau cho C1 và B1** trong cả phiên.
+  - Gọi bằng `FUSED=1 LEVEL=N bash deploy/start_stack.sh` và `real_trial.py --odom /go2/odom/fused` (hoặc `dog_agent.py --odom /go2/odom/fused`).
+  - Bộ điều khiển, khâu nhận thức, kịch bản, tiêu chí thành công và phép thống kê không đổi. Các file đóng băng không bị sửa.
+- **Phương pháp đóng băng** (REPORT_REALPREP §12; mã `deploy/loc_core.py`, `deploy/loc_lidar_node.py`, `deploy/loc_fusion_node.py`):
+  - Tiến trình 1: lần quét mỗi 0,25 s từ cửa sổ trượt 0,75 s của L1, bù chuyển động bằng chân; KISS-ICP 1.3 với tiên nghiệm là số gia chân; kiểm tra tính quan sát được; không đăng ký khi thân nghiêng > 20°.
+  - Tiến trình 2 (60 Hz): tư thế = tư thế LiDAR mới nhất được chấp nhận ⊕ số gia chân từ thời điểm quét đó. Mỗi hiệu chỉnh được che bằng một độ lệch suy giảm (τ = 1,0 s, giới hạn tốc độ), nên tư thế và vận tốc liên tục. Chỉ neo lại khi KISS đặt lại bản đồ.
+  - Dự phòng: LiDAR cũ hơn 1 s, chưa neo, hoặc thân nghiêng > 20° → chỉ dùng số gia chân; tư thế liên tục và trạng thái báo `fallback_active`.
+- **Bằng chứng offline** (phát lại dữ liệu robot thực, 30/11):
+  - Vòng kín 473 s, khoảng 122 m, 8 điểm kiểm: chân 0,376 m / 6,44° (lớn nhất 0,605 m / 8,67°); **kết hợp 0,014 m / 0,18° (lớn nhất 0,040 m / 0,49°)**. Tỉ số nhiễu vận tốc so với chân 1,01; bước thêm lớn nhất 5 mm mỗi chu kỳ 60 Hz.
+  - Bảy bản ghi ngắn: chân 0,041 m / 0,53°; kết hợp 0,017 m / 0,33°. Mất L1 15 s: 0,022 m / 0,35°.
+  - Hướng của chân sai 5 % theo tốc độ quay: kết hợp vẫn 0,014 m / 0,16°.
+- **Điều kiện kích hoạt** (kiểm trên robot thực, trước lượt 1, theo REPORT_REALPREP §12.6). Phải đạt đủ cả bốn:
+  1. `verify_on_dog.sh` bước 4b: `CHECK OK`; thời gian KISS trên Orin trung bình < 60 ms và p95 < 150 ms.
+  2. Sau khi bật `FUSED=1`: `/go2/odom/fused` khoảng 60 Hz, `lidar_ok` true.
+  3. Vòng kín ngắn bằng remote: tại các lần về dấu, tư thế kết hợp trùng lần đầu trong 0,05 m / 1°; tỉ lệ `fallback_active` khi robot đang đi < 5 %.
+  4. Thử dừng tiến trình LiDAR 10 s: trạng thái chuyển sang dự phòng rồi trở lại; tư thế không nhảy.
+  - Nếu đạt: coordinator điền số liệu đo vào sửa đổi này, đổi trạng thái thành "kích hoạt" và ghi vào §9 trước lượt 1.
+  - Nếu không đạt: cả C1 lẫn B1 dùng `/go2/odom` như đăng ký ban đầu; sửa đổi này ghi "không kích hoạt" cùng lý do.
+- **Trong phiên:** một lượt có lúc `fallback_active` vẫn được tính bình thường (tư thế khi đó lấy từ chân). Số giây dự phòng của mỗi lượt được ghi lại (bag chứa `/go2/odom/fused/status`) và công bố.
+- **Số liệu trên robot (chưa có):** thời gian KISS trên Orin: … ms (p95 …); sai số về dấu: … m / …°; tỉ lệ dự phòng: … %; ngày giờ kiểm: …
+- **Công bố:** nêu trong mục thiết lập thực nghiệm (nguồn tư thế, cách kết hợp, điều kiện kích hoạt) và trong Limitations (L1 thưa khi robot đứng yên; vùng thoáng làm kết quả lùi về odometry chân).

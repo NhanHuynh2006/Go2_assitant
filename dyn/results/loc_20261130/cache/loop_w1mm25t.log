@@ -1,0 +1,5 @@
+/home/nhanhuynh/Documents/Go2_assitant/deploy/loc_core.py:232: RuntimeWarning: Mean of empty slice.
+  info_yaw = float((tq ** 2).sum() / max(r2.mean(), 1e-6))
+/home/nhanhuynh/.venvs/loc_kiss/lib/python3.10/site-packages/numpy/core/_methods.py:192: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+dyn/results/loc_20261130/cache/loop_w1mm25t.pkl 1606 {'scans': 1505, 'rejected': 2, 'suspect': 35, 'weak': 229, 'resets': 0, 'tilted': 96} lidar ms mean 12.0
