@@ -352,13 +352,14 @@ def main():
     io.sleep(2.0)
     if a.check:
         t0 = time.monotonic()
-        while time.monotonic() - t0 < 10:
+        dur = float(os.environ.get("SYSID_CHECK_S", "10"))     # 30/11: ghi thu dong dai hon (vong kin cho dinh vi)
+        while time.monotonic() - t0 < dur:
             s = io.st
             print("pin %s nhiet %s than %.2f mode %s odom %s | L1 %d diem | loi: %s" % (
                 s.get("batt"), s.get("temp"), s.get("bh", 0), s.get("mode"), np.round(s.get("odom") or 0, 2),
                 0 if s.get("near") is None else len(s["near"]), preflight(io)), flush=True)
             time.sleep(1.0)
-        print("tan so: sport %.0f Hz, odom %.0f Hz, cloud %.1f Hz, remote %.0f Hz" % tuple(len(x) / 12.0 for x in (log.sport, log.odom, log.cl_t, log.remote)))
+        print("tan so: sport %.0f Hz, odom %.0f Hz, cloud %.1f Hz, remote %.0f Hz" % tuple(len(x) / (dur + 2.0) for x in (log.sport, log.odom, log.cl_t, log.remote)))
         log.save(out, dict(kind="check")); return 0
     bad = preflight(io)
     if bad:

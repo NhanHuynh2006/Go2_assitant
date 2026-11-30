@@ -9,7 +9,21 @@
 ---
 
 ## 00. KẾ HOẠCH TỔNG TỚI KHI CÓ KẾT QUẢ VIẾT BÁO (23h30 22/11 — người dùng giao toàn quyền điều phối)
-**TRẠNG THÁI 30/11 01:10 (mới nhất):**
+**TRẠNG THÁI 30/11 16:30 (mới nhất) — TẠM DỪNG ĐỂ TẮT MÁY; TIẾP TỤC THEO MỤC "CÁCH TIẾP TỤC" DƯỚI ĐÂY**
+- **Robot thực, 30/11 (đã xong):** gói `govoice_real_20261130` kiểm ĐẠT trên Orin (p95 bước điều khiển 32 ms). Đo động học giai đoạn 2 (fit, test, db) và giai đoạn 3 (fit, test) xong; vòng kín định vị 473 s (~100 m) ghi bằng `sysid_real.py --check` (SYSID_CHECK_S). Dữ liệu: `dyn/real_20261130/` (gitignore; bản gốc còn trên robot `~/sysid/`).
+- **Kết quả chính:** vượt ngưỡng robot bám lệnh (tiến ~100 %, quay 85–90 %, lùi 75–89 %); ngưỡng tiến ~0,17 m/s, ngang ~0,2, quay ~0,4 rad/s; không có hiện tượng trễ; 0,6 m/s không vượt lệnh. IMU của L1 (`/utlidar/imu`) không phát dữ liệu; kiểu `unitree_go` không có trên Foxy (rosbag không ghi được sportmodestate). Đánh giá sơ bộ KISS-ICP + chân trên vòng kín: sai số khép vòng 1,75 m / 8,4° so với chân 3,37 m / 70° (còn rung, 402 bước bị loại) — cần chỉnh.
+- **Người dùng quyết định (30/11):** dùng **kết hợp cảm biến định vị trực tuyến** (LiDAR + IMU thân + chân + tiếp đất) trong điều hướng → sửa đổi #4 (dự thảo).
+- **Hai agent đang làm khi tắt máy** (ghi tiến độ ở `research/RESUME_DYN.md`, `research/RESUME_LOC.md`):
+  - DYN: khớp mô hình động học trên giai đoạn 1–3, cập nhật `dyn/go2_params.yaml`, thăm dò fastsim "go2real" mức 1–3, REPORT_REALPREP §11.
+  - LOC: bộ kết hợp định vị trực tuyến (`deploy/`, `/go2/odom/fused`, `FUSED=1`), đánh giá trên `loop_sdk.npz`, REPORT_REALPREP §12, sửa đổi #4.
+- **CÁCH TIẾP TỤC (khi người dùng bảo "chạy tiếp"):**
+  1. Đọc `research/RESUME_DYN.md` và `research/RESUME_LOC.md`; xem `git status` (thay đổi của agent chưa commit).
+  2. Giao lại hai việc dở cho agent mới (dán nội dung RESUME_* vào bản giao việc), hoặc tự làm nếu phần còn lại nhỏ.
+  3. Coordinator tự kiểm lại số liệu chính (chạy lại script), rồi commit và push.
+  4. Buổi robot kế tiếp: (a) thử bộ định vị kết hợp ở chế độ chỉ đọc + một vòng lái tay; (b) chạy thử, chọn mức tốc độ 1→3, thử phanh; (c) thí nghiệm chính S1–S5 (CHECKLIST_ROBOT_THUC.md).
+  - Robot: SSH `unitree@<IP hotspot>` (30/11: 10.118.143.245), khoá `~/.ssh/go2_key`. Chạy đo: `~/sysid/wait_and_run.sh` (chờ robot đứng, rồi chờ gạt cần trái), `~/sysid/pty_run.py`.
+
+**TRẠNG THÁI 30/11 01:10:**
 - **Robot thực đã làm (29/11):** kiểm gói (ĐẠT), bước 4 ghi có người (chỉ L1, bỏ OS1 — sửa đổi #2), đo động học giai đoạn 1 (A, B, C).
 - **Phát hiện:** SportClient.Move có vùng chết lớn ở tốc độ thấp (REPORT_REALPREP §9). Thăm dò fastsim §10: mức tốc độ 2–3 tốt nhất, C1 > B1 ở mọi mức → **sửa đổi #3** (mức tốc độ, tối đa mức 3, chọn trong buổi chạy thử).
 - **Phần mềm đã thêm:** `deploy/speed_level.py` (dùng chung sim/robot), `LEVEL=n` trong `start_stack.sh`, `real_trial.py --speed-level`, `sysid_real.py --set db`, `dyn/deadband_real.py`; Studio có hàng chọn tốc độ, sửa lỗi đổi số robot. Agent đang làm lại giao diện Studio + chế độ robot thực (REPORT_STUDIO).
