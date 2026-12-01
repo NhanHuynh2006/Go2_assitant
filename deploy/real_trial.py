@@ -165,6 +165,9 @@ class Session(object):
             c = base()
             if hasattr(c, "rng") and self.cur_seed is not None:
                 c.rng = np.random.default_rng([self.cur_seed, 0, 11])
+            if getattr(self.a, "stop", False):              # ~stop (gD, du kien sua doi #5): GIONG NHAU cho C1 va B1
+                import stop_guard
+                stop_guard.wrap_ctrl(c, stop_guard.make_gd(tuple(c.vmax), tuple(c.vmin)))
             s0 = c.step
 
             def step(*aa, **kk):
@@ -251,7 +254,7 @@ def run(a):
     S = Session(a)
     r, np = S.r, S.np
     print("\n  PHIEN THAT: remote trong tay nguoi giu (L2+B)? nguoi di bo da nghe huong dan? san trong? pin >= %d %%?" % a.min_battery)
-    print("  cloud=%s odom=%s depth=%s cs=%s  cap bridge (go lai dung so khi bat bridge): " % (a.cloud, a.odom, not a.no_depth, a.cs), end="")
+    print("  stop=%s" % getattr(a, "stop", False)); print("  cloud=%s odom=%s depth=%s cs=%s  cap bridge (go lai dung so khi bat bridge): " % (a.cloud, a.odom, not a.no_depth, a.cs), end="")
     cap = ask("vx vy wz = ")
     try:
         caps = [float(v) for v in cap.split()]
@@ -485,6 +488,8 @@ def main():
                          "(LiDAR L1 + chan, deploy/loc_*; start_stack FUSED=1; sua doi #4 REAL_PREREG, du thao)")
     ap.add_argument("--no-depth", action="store_true", help="khong dung D435i (phai giong nhau CA phien)")
     ap.add_argument("--cs", action="store_true", help="them ~cs (nan lenh) cho CA C1 va B1 (REAL_PREREG §3)")
+    ap.add_argument("--stop", action="store_true",
+                    help="them lop dung gD (deploy/stop_guard.py; du kien sua doi #5) cho CA C1 va B1: dung khi va cham khong tranh duoc")
     ap.add_argument("--speed-level", type=int, default=0, choices=sorted(SPEED_LEVELS),
                     help="nac toc do (vx vy wz toi da): " + "; ".join("%d=%.1f/%.2f/%.1f" % ((k,) + v) for k, v in sorted(SPEED_LEVELS.items())))
     ap.add_argument("--timeout", type=float, default=90.0)

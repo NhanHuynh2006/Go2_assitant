@@ -547,7 +547,8 @@ class DogLink:
             return False, "Chưa xác nhận an toàn (cầm remote, L2+B là phanh)"
         tok = self._new_token()
         args = "--port %d --speed-level %d --controller C1~cs%s" % (int(self.cfg["port"]), level,
-                                                                    " --allow-motion" if motion else "")
+                                                                    " --allow-motion --stop" if motion else "")
+        # --stop: lop dung gD (robot dung khi tinh ra va cham khong tranh duoc; yeu cau nguoi dung 30/11)
         script = START % {"dir": self.cfg["dir"], "token": tok, "agent_args": args,
                           "stack_env": ("LEVEL=%d" % level) if motion else "READONLY=1",
                           "label": ("chuyen dong, nac %d" % level) if motion else "chi doc"}

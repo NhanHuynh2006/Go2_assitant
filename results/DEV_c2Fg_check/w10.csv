@@ -1,0 +1,2 @@
+world,kind,npeople,trial,config,success,why,err,time,travel,col,fault,min_static,min_person,info,cpu
+20,office,2,0,p3+geo-haz+gcv~t3~nl~cs:ppl=32;ppl_len=0.5,1,ok,0.192,76.2,27.22,,,0.267,0.623,{},19.0

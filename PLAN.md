@@ -9,9 +9,16 @@
 ---
 
 ## 00. KẾ HOẠCH TỔNG TỚI KHI CÓ KẾT QUẢ VIẾT BÁO (23h30 22/11 — người dùng giao toàn quyền điều phối)
-**TRẠNG THÁI 30/11 20:00 (mới nhất):** hai việc dở đã hoàn tất trên laptop.
+**TRẠNG THÁI 01/12 (mới nhất):** khảo cứu (research/LIT2_CAITIEN.md, 43 tài liệu đã kiểm) và phát triển C2 trên DEV (agent ALGO) xong.
+- Mô phỏng nhận thức kiểu L1 (P0): C1 − B1 = +12,5 [+8,8; +16,4] → với tầm phát hiện ngắn, lợi thế của C1 rõ trở lại.
+- C2 (vết vừa mất + vết tạm trong rủi ro) không hơn C1 có ý nghĩa (+1,1, n.s.) → **không đưa C2 vào kiểm định**; giữ C1.
+- Lớp dừng gD `deploy/stop_guard.py` (yêu cầu người dùng) → **sửa đổi #5** đã ghi; `real_trial.py --stop`, `dog_agent.py --stop`, Studio bật mặc định; CHECKLIST cập nhật; gói `govoice_real_20261201`.
+- Agent ALGO bị chặn ghi `research/REPORT_C2.md`; nội dung báo cáo nằm trong tin nhắn bàn giao (chờ người dùng quyết định có lưu không).
+
+**TRẠNG THÁI 30/11 20:00:** hai việc dở đã hoàn tất trên laptop.
 - **Động học (REPORT_REALPREP §11):** mô hình M7 (cổng dáng bước chung); trễ + τ thân robot đo trực tiếp 0,05–0,09 s (`dyn/step_latency.py`). Thăm dò `go2real-meas`: C1 − B1 = +2,4 [−0,3; +5,2], p = 0,12 → lợi thế của C1 nhỏ trên thân phản ứng nhanh; giữ nguyên thiết kế REAL_PREREG, nêu trong Limitations (MANUSCRIPT mục 10).
 - **Định vị (REPORT_REALPREP §12, sửa đổi #4 dự thảo):** bộ kết hợp `deploy/loc_*` (KISS-ICP cửa sổ trượt 0,75 s + odometry chân, carrier + hiệu chỉnh tắt dần, chặn nghiêng 20°, dự phòng chân). Vòng kín 8 điểm kiểm: 0,014 m / 0,18° so với chân 0,376 m / 6,44° (coordinator đã chạy lại độc lập, khớp). Bật bằng `FUSED=1`, `--odom /go2/odom/fused`; mặc định vẫn `/go2/odom`.
+- **Quyết định của người dùng (30/11 tối):** giữ **mức tốc độ 3** cho thí nghiệm thực; yêu cầu **robot tự dừng khi tính toán cho thấy không thể tránh va chạm** → lớp an toàn triển khai `~stop` áp dụng như nhau cho C1 và B1 (dự kiến sửa đổi #5, chờ số liệu DEV) và tích hợp trong C2. Agent ALGO đang phát triển C2 trên DEV (khảo cứu: research/LIT2_CAITIEN.md; giới hạn chính trên robot thực là tầm xác nhận người của L1 ≈ 1,6 m).
 - **Buổi robot kế tiếp:** (1) chép gói mới, `verify_on_dog.sh` (bước 4b: thời gian KISS trên Orin); (2) thử định vị kết hợp chỉ đọc + vòng lái tay theo REPORT_REALPREP §12.6, rồi chốt sửa đổi #4; (3) chạy thử, chọn mức 1→3, thử phanh; (4) S1–S5.
 
 **TRẠNG THÁI 30/11 16:30 — TẠM DỪNG ĐỂ TẮT MÁY; TIẾP TỤC THEO MỤC "CÁCH TIẾP TỤC" DƯỚI ĐÂY**

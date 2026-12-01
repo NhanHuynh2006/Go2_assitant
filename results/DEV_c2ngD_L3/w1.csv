@@ -1,0 +1,35 @@
+world,kind,npeople,trial,config,success,why,err,time,travel,col,fault,min_static,min_person,info,cpu
+1,warehouse,5,0,p3+geo-haz+gcv~t3~nl~cs~stopm:ppl=32;ppl_len=0.5,1,ok,0.154,20.2,16.77,,,0.375,0.971,{},5.9
+1,warehouse,5,0,mppi~t3~nl~cs~stopm:ppl=100;ppl_len=0.5,1,ok,0.177,40.6,25.57,,,0.442,0.45,{},13.2
+5,office,5,0,p3+geo-haz+gcv~t3~nl~cs~stopm:ppl=32;ppl_len=0.5,1,ok,0.186,33.4,19.66,,,0.135,0.02,{},11.9
+5,office,5,0,mppi~t3~nl~cs~stopm:ppl=100;ppl_len=0.5,1,ok,0.163,55.2,30.6,,,0.094,0.02,{},15.4
+24,clutter,6,0,p3+geo-haz+gcv~t3~nl~cs~stopm:ppl=32;ppl_len=0.5,1,ok,0.183,18.1,14.21,,,0.186,0.881,{},5.7
+24,clutter,6,0,mppi~t3~nl~cs~stopm:ppl=100;ppl_len=0.5,1,ok,0.152,15.6,14.03,,,0.244,0.981,{},5.9
+32,lobby,2,0,p3+geo-haz+gcv~t3~nl~cs~stopm:ppl=32;ppl_len=0.5,1,ok,0.18,26.8,13.77,,,0.561,0.656,{},6.8
+32,lobby,2,0,mppi~t3~nl~cs~stopm:ppl=100;ppl_len=0.5,1,ok,0.184,34.6,16.39,,,0.652,0.866,{},9.3
+68,corridor,3,0,p3+geo-haz+gcv~t3~nl~cs~stopm:ppl=32;ppl_len=0.5,1,ok,0.198,35.2,17.69,,,0.114,0.902,{},9.5
+68,corridor,3,0,mppi~t3~nl~cs~stopm:ppl=100;ppl_len=0.5,1,ok,0.193,36.7,23.86,,,0.105,0.449,{},10.3
+83,corridor,4,0,p3+geo-haz+gcv~t3~nl~cs~stopm:ppl=32;ppl_len=0.5,1,ok,0.203,46.3,27.51,,,0.297,1.025,{},15.4
+83,corridor,4,0,mppi~t3~nl~cs~stopm:ppl=100;ppl_len=0.5,1,ok,0.142,67.5,42.12,,,0.027,0.46,{},23.8
+116,warehouse,2,0,p3+geo-haz+gcv~t3~nl~cs~stopm:ppl=32;ppl_len=0.5,1,ok,0.195,25.2,17.03,,,0.246,0.847,{},5.1
+116,warehouse,2,0,mppi~t3~nl~cs~stopm:ppl=100;ppl_len=0.5,1,ok,0.204,31.4,19.35,,,0.132,1.246,{},6.0
+130,office,3,0,p3+geo-haz+gcv~t3~nl~cs~stopm:ppl=32;ppl_len=0.5,1,ok,0.189,22.3,15.79,,,0.445,1.428,{},5.8
+130,office,3,0,mppi~t3~nl~cs~stopm:ppl=100;ppl_len=0.5,1,ok,0.191,21.7,15.7,,,0.417,1.438,{},6.0
+145,office,6,0,p3+geo-haz+gcv~t3~nl~cs~stopm:ppl=32;ppl_len=0.5,1,ok,0.202,35.2,20.39,,,0.163,0.502,{},11.2
+145,office,6,0,mppi~t3~nl~cs~stopm:ppl=100;ppl_len=0.5,0,va nguoi,11.521,8.5,3.87,person,0,0.164,-0.005,"{""kind"": ""person"", ""t"": 8.5, ""robot_in"": 0.0, ""person_in"": -0.06, ""robot_v"": 0.0, ""wz"": 0.0, ""bearing"": 115, ""at_fault"": 0, ""lead"": {""0.5"": {""d"": 0.6, ""miss"": 0.41, ""ahead"": 0.44, ""trk"": 1, ""sp"": 0.95, ""rv"": 0.0, ""wall"": 0.54}, ""1.0"": {""d"": 1.01, ""miss"": 0.44, ""ahead"": 0.91, ""trk"": 1, ""sp"": 0.96, ""rv"": 0.01, ""wall"": 0.54}, ""1.5"": {""d"": 1.42, ""miss"": 0.45, ""ahead"": 1.35, ""trk"": 1, ""sp"": 0.95, ""rv"": 0.29, ""wall"": 0.54}, ""2.0"": {""d"": 1.78, ""miss"": 0.42, ""ahead"": 1.73, ""trk"": 1, ""sp"": 0.97, ""rv"": 0.29, ""wall"": 0.56}, ""3.0"": {""d"": 2.53, ""miss"": 0.18, ""ahead"": 2.52, ""trk"": 1, ""sp"": 0.94, ""rv"": 0.16, ""wall"": 0.62}}, ""distracted"": 1}",2.8
+168,corridor,3,0,p3+geo-haz+gcv~t3~nl~cs~stopm:ppl=32;ppl_len=0.5,1,ok,0.194,24.2,13.14,,,0.568,0.905,{},6.4
+168,corridor,3,0,mppi~t3~nl~cs~stopm:ppl=100;ppl_len=0.5,1,ok,0.219,26.4,14.03,,,0.227,0.935,{},6.7
+181,warehouse,3,0,p3+geo-haz+gcv~t3~nl~cs~stopm:ppl=32;ppl_len=0.5,1,ok,0.193,28.1,20.32,,,0.256,0.822,{},8.9
+181,warehouse,3,0,mppi~t3~nl~cs~stopm:ppl=100;ppl_len=0.5,1,ok,0.193,29.2,21.19,,,0.253,1.163,{},8.8
+195,office,4,0,p3+geo-haz+gcv~t3~nl~cs~stopm:ppl=32;ppl_len=0.5,1,ok,0.174,21.5,15.24,,,0.378,1.062,{},5.5
+195,office,4,0,mppi~t3~nl~cs~stopm:ppl=100;ppl_len=0.5,0,va nguoi,8.756,7.0,5.8,person,0,0.606,-0.001,"{""kind"": ""person"", ""t"": 7.0, ""robot_in"": 0.0, ""person_in"": 0.09, ""robot_v"": 0.0, ""wz"": -0.0, ""bearing"": -106, ""at_fault"": 0, ""lead"": {""0.5"": {""d"": 0.66, ""miss"": 0.26, ""ahead"": 0.61, ""trk"": 1, ""sp"": 0.84, ""rv"": 0.46, ""wall"": 0.94}, ""1.0"": {""d"": 1.38, ""miss"": 0.23, ""ahead"": 1.37, ""trk"": 1, ""sp"": 0.91, ""rv"": 1.06, ""wall"": 0.91}, ""1.5"": {""d"": 2.11, ""miss"": 0.64, ""ahead"": 2.01, ""trk"": 1, ""sp"": 0.92, ""rv"": 0.84, ""wall"": 0.8}, ""2.0"": {""d"": 2.88, ""miss"": 1.04, ""ahead"": 2.69, ""trk"": 0, ""sp"": 0.92, ""rv"": 0.91, ""wall"": 1.0}, ""3.0"": {""d"": 4.44, ""miss"": 1.6, ""ahead"": 4.14, ""trk"": 0, ""sp"": 0.93, ""rv"": 0.75, ""wall"": 1.27}}, ""distracted"": 1}",1.8
+209,clutter,3,0,p3+geo-haz+gcv~t3~nl~cs~stopm:ppl=32;ppl_len=0.5,1,ok,0.187,33.3,16.33,,,0.273,1.409,{},9.2
+209,clutter,3,0,mppi~t3~nl~cs~stopm:ppl=100;ppl_len=0.5,1,ok,0.193,49.2,18.9,,,0.328,1.505,{},10.8
+221,warehouse,3,0,p3+geo-haz+gcv~t3~nl~cs~stopm:ppl=32;ppl_len=0.5,1,ok,0.156,29.6,22.32,,,0.362,1.201,{},8.0
+221,warehouse,3,0,mppi~t3~nl~cs~stopm:ppl=100;ppl_len=0.5,1,ok,0.151,31.5,22.92,,,0.211,1.378,{},7.2
+253,corridor,3,0,p3+geo-haz+gcv~t3~nl~cs~stopm:ppl=32;ppl_len=0.5,1,ok,0.142,23.2,14.32,,,0.297,1.063,{},5.1
+253,corridor,3,0,mppi~t3~nl~cs~stopm:ppl=100;ppl_len=0.5,1,ok,0.197,33.5,20.36,,,0.156,0.411,{},7.2
+272,lobby,2,0,p3+geo-haz+gcv~t3~nl~cs~stopm:ppl=32;ppl_len=0.5,1,ok,0.19,28.7,17.33,,,0.453,1.598,{},5.6
+272,lobby,2,0,mppi~t3~nl~cs~stopm:ppl=100;ppl_len=0.5,1,ok,0.139,23.7,17.24,,,0.576,1.564,{},5.0
+288,corridor,2,0,p3+geo-haz+gcv~t3~nl~cs~stopm:ppl=32;ppl_len=0.5,1,ok,0.16,23.6,15.92,,,0.418,1.396,{},4.5
+288,corridor,2,0,mppi~t3~nl~cs~stopm:ppl=100;ppl_len=0.5,1,ok,0.179,29.0,17.9,,,0.279,1.716,{},5.8

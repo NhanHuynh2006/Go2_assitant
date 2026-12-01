@@ -1,0 +1,29 @@
+GUARD HET 09:03:22
+trace L1 xong 09:08:43
+trace L3 xong 09:11:51
+TRACE HET 09:11:51
+09:11:51 c2p0gD L2 bat dau
+09:15:46 c2p0gD L2 xong
+09:15:46 c2p0gD L3 bat dau
+09:19:00 c2p0gD L3 xong
+09:19:00 c2ngD L1 bat dau
+09:27:41 c2ngD L1 xong
+09:27:41 c2ngD L2 bat dau
+09:34:10 c2ngD L2 xong
+09:34:10 c2ngD L3 bat dau
+09:39:37 c2ngD L3 xong
+GD HET 09:39:37
+smoke ok 09:40:41
+09:40:41 c2B L1 bat dau
+09:55:01 c2B L1 xong
+09:55:01 c2B L2 bat dau
+10:05:08 c2B L2 xong
+10:05:08 c2B L3 bat dau
+10:13:31 c2B L3 xong
+10:13:31 b1B L1 bat dau
+10:25:45 b1B L1 xong
+10:25:45 b1B L2 bat dau
+10:34:31 b1B L2 xong
+10:34:31 b1B L3 bat dau
+10:41:30 b1B L3 xong
+HET

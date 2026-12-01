@@ -93,6 +93,8 @@ class RealBackend(object):
         self.r = RealRobotTools(cfg_real=real, sport=None, goto_speed=0.35, goto_turn=0.8,
                                 use_depth=a.depth, shared_map=True)
         apply_speed_level(self.r, level=a.speed_level)
+        self.use_stop = bool(getattr(a, "stop", False))
+        self._install_stop()
         if a.cloud.endswith("merged"):
             self.r._lidar_tf = (np.eye(3), np.zeros(3))          # lidar_merge da o base_link (xem real_trial.py)
         self.status, self.status_t = {}, 0.0
@@ -152,7 +154,21 @@ class RealBackend(object):
         r = self.r
         r.__dict__.pop("_make_ctrl", None)
         apply_speed_level(r, level=level)
+        self._install_stop()
         r._ctrl = None
+
+    def _install_stop(self):
+        """~stop (gD, deploy/stop_guard.py; du kien sua doi #5): boc ctrl khi tao; robot dung khi va cham khong tranh duoc."""
+        if not getattr(self, "use_stop", False):
+            return
+        r = self.r
+        base = r._make_ctrl
+
+        def make():
+            import stop_guard
+            c = base()
+            return stop_guard.wrap_ctrl(c, stop_guard.make_gd(tuple(c.vmax), tuple(c.vmin)))
+        r._make_ctrl = make
 
 
 # --------------------------------------------------------------------------- cho GIA (thu tren laptop)
@@ -713,6 +729,7 @@ def main():
     ap.add_argument("--speed-level", type=int, default=0, choices=sorted(SPEED_LEVELS),
                     help="PHAI trung LEVEL cua start_stack.sh")
     ap.add_argument("--controller", default="C1~cs", choices=sorted(CONTROLLERS))
+    ap.add_argument("--stop", action="store_true", help="lop dung gD: robot dung khi tinh ra va cham khong tranh duoc (du kien sua doi #5)")
     ap.add_argument("--cloud", default="/go2/lidar/points")
     ap.add_argument("--odom", default="/go2/odom", choices=("/go2/odom", "/go2/odom/fused"),
                     help="vi tri cho bo dieu khien: /go2/odom (chan+IMU Unitree, mac dinh) hoac /go2/odom/fused "

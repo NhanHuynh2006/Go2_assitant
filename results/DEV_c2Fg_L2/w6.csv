@@ -1,0 +1,18 @@
+world,kind,npeople,trial,config,success,why,err,time,travel,col,fault,min_static,min_person,info,cpu
+20,office,2,0,c2+geo-haz+gcv+mem+tent~t3~nl~cs:ppl=32;ppl_len=0.5;gw=1.0;mem=2.5,1,ok,0.156,47.0,24.09,,,0.109,0.229,{},9.7
+39,clutter,2,0,c2+geo-haz+gcv+mem+tent~t3~nl~cs:ppl=32;ppl_len=0.5;gw=1.0;mem=2.5,1,ok,0.196,32.0,15.88,,,0.323,0.442,{},5.8
+59,clutter,4,0,c2+geo-haz+gcv+mem+tent~t3~nl~cs:ppl=32;ppl_len=0.5;gw=1.0;mem=2.5,1,ok,0.156,27.1,12.58,,,0.265,0.86,{},5.7
+76,warehouse,3,0,c2+geo-haz+gcv+mem+tent~t3~nl~cs:ppl=32;ppl_len=0.5;gw=1.0;mem=2.5,1,ok,0.19,34.2,16.89,,,0.03,0.437,{},6.2
+91,warehouse,3,0,c2+geo-haz+gcv+mem+tent~t3~nl~cs:ppl=32;ppl_len=0.5;gw=1.0;mem=2.5,1,ok,0.197,31.9,15.37,,,0.34,0.823,{},6.1
+105,office,5,0,c2+geo-haz+gcv+mem+tent~t3~nl~cs:ppl=32;ppl_len=0.5;gw=1.0;mem=2.5,1,ok,0.187,40.9,20.96,,,0.148,0.435,{},8.5
+120,office,6,0,c2+geo-haz+gcv+mem+tent~t3~nl~cs:ppl=32;ppl_len=0.5;gw=1.0;mem=2.5,0,va vat,4.701,21.7,11.01,static,1,-0.002,0.228,"{""kind"": ""static"", ""t"": 21.7, ""robot_v"": 0.16, ""wz"": 0.01, ""at_fault"": 1}",5.2
+139,clutter,2,0,c2+geo-haz+gcv+mem+tent~t3~nl~cs:ppl=32;ppl_len=0.5;gw=1.0;mem=2.5,1,ok,0.185,38.0,18.27,,,0.485,0.561,{},7.5
+154,clutter,2,0,c2+geo-haz+gcv+mem+tent~t3~nl~cs:ppl=32;ppl_len=0.5;gw=1.0;mem=2.5,1,ok,0.195,40.7,19.28,,,0.286,0.729,{},7.6
+174,clutter,2,0,c2+geo-haz+gcv+mem+tent~t3~nl~cs:ppl=32;ppl_len=0.5;gw=1.0;mem=2.5,1,ok,0.19,37.0,19.83,,,0.498,2.257,{},6.9
+187,lobby,3,0,c2+geo-haz+gcv+mem+tent~t3~nl~cs:ppl=32;ppl_len=0.5;gw=1.0;mem=2.5,1,ok,0.189,32.2,17.2,,,0.215,0.98,{},7.9
+213,corridor,6,0,c2+geo-haz+gcv+mem+tent~t3~nl~cs:ppl=32;ppl_len=0.5;gw=1.0;mem=2.5,1,ok,0.162,34.1,16.97,,,0.718,0.115,{},10.1
+229,clutter,4,0,c2+geo-haz+gcv+mem+tent~t3~nl~cs:ppl=32;ppl_len=0.5;gw=1.0;mem=2.5,1,ok,0.183,22.8,12.79,,,0.499,1.286,{},6.3
+245,office,5,0,c2+geo-haz+gcv+mem+tent~t3~nl~cs:ppl=32;ppl_len=0.5;gw=1.0;mem=2.5,1,ok,0.163,33.4,18.32,,,0.192,0.577,{},10.0
+264,clutter,2,0,c2+geo-haz+gcv+mem+tent~t3~nl~cs:ppl=32;ppl_len=0.5;gw=1.0;mem=2.5,1,ok,0.194,28.3,12.36,,,0.284,0.419,{},7.0
+278,corridor,4,0,c2+geo-haz+gcv+mem+tent~t3~nl~cs:ppl=32;ppl_len=0.5;gw=1.0;mem=2.5,1,ok,0.192,23.9,10.71,,,0.849,1.142,{},6.3
+292,lobby,3,0,c2+geo-haz+gcv+mem+tent~t3~nl~cs:ppl=32;ppl_len=0.5;gw=1.0;mem=2.5,1,ok,0.186,29.7,13.79,,,0.515,0.919,{},5.6

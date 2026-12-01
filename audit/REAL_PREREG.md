@@ -279,3 +279,21 @@ Không dùng "hơn hẳn" hay "chắc chắn". Không gộp số robot thực v�
 - **Trong phiên:** một lượt có lúc `fallback_active` vẫn được tính bình thường (tư thế khi đó lấy từ chân). Số giây dự phòng của mỗi lượt được ghi lại (bag chứa `/go2/odom/fused/status`) và công bố.
 - **Số liệu trên robot (chưa có):** thời gian KISS trên Orin: … ms (p95 …); sai số về dấu: … m / …°; tỉ lệ dự phòng: … %; ngày giờ kiểm: …
 - **Công bố:** nêu trong mục thiết lập thực nghiệm (nguồn tư thế, cách kết hợp, điều kiện kích hoạt) và trong Limitations (L1 thưa khi robot đứng yên; vùng thoáng làm kết quả lùi về odometry chân).
+
+## Sửa đổi #5 (coordinator, 01/12/2026, TRƯỚC mọi lượt thí nghiệm; người dùng yêu cầu ngày 30/11)
+- **Yêu cầu của người dùng:** khi tính toán cho thấy va chạm không thể tránh, hoặc bộ lập kế hoạch không tìm được phương án an toàn, robot phải dừng.
+- **Thay đổi:** thêm lớp triển khai `~stop`, tức biến thể gD của `deploy/stop_guard.py` (`GD_PARAMS`: mode = min, v2, sig_v = 0, m_ppl = 0, h_chosen = 0,6 s, h_opt = 1,0 s, plan = 1).
+  - Lệnh bị coi là không an toàn khi giữ nguyên chuỗi kế hoạch của bộ điều khiển thì chạm người trong 0,6 s. Robot dừng (lệnh 0) **chỉ khi** không mẫu nào trong 96 mẫu né tránh an toàn trong 1,0 s. Robot đi tiếp ngay khi có phương án an toàn; không khoá robot khi đã đứng sát người.
+  - Áp dụng **giống hệt cho C1 và B1** suốt phiên: sau bộ điều khiển đóng băng, trước `~cs`. Bật bằng `real_trial.py --stop`; chế độ robot thực của Studio bật mặc định khi cho phép chuyển động.
+  - sha256 của `deploy/stop_guard.py` được ghi vào §9 trước lượt 1.
+- **Không đổi:** câu hỏi nghiên cứu, kịch bản, số lượt, chỉ số chính (thành công) và phép thống kê chính.
+- **Chỉ số phụ thêm** (chỉ báo cáo): va người khi robot đứng yên (|v| < 0,1 m/s, |wz| < 0,3 rad/s) so với khi robot đang chạy; số lần lớp dừng kích hoạt; tổng thời gian dừng mỗi lượt. Va chạm khi lớp dừng đang giữ robot đứng yên được ghi theo nhánh "người bước vào robot đang đứng" của quy tắc R1.
+- **Bằng chứng DEV phải công bố** (fastsim DEV, 205 thế giới có người, động học robot thực `go2real-meas`, mức 1–3, gộp; coordinator đã tính lại độc lập từ dữ liệu thô):
+
+  | Nhận thức | Cấu hình | Đổi thành công khi thêm `~stop` | Va người khi đang chạy |
+  |---|---|---|---|
+  | Mặc định của fastsim | C1 / B1 | −0,5 / +0,3 (không ý nghĩa) | 41 → 26 / 61 → 25 |
+  | Kiểu L1 (P0: xác nhận ≈ 1,6 m, vết đứt quãng) | C1 / B1 | −3,4 [−5,0; −1,8] / +1,1 (không ý nghĩa) | 173 → 139 / 257 → 149 |
+
+  Với P0, C1 − B1 = +12,5 [+8,8; +16,4] khi không có lớp dừng và +8,0 [+4,4; +11,4] khi cả hai có lớp dừng. Lớp dừng tăng mạnh tỉ lệ va chạm mà robot đã đứng yên lúc chạm. Trong fastsim người vẫn va vào robot đang đứng, nên mức giảm thành công có thể đánh giá thấp lợi ích ngoài đời.
+- **Công bố:** nêu trong mục thiết lập thực nghiệm và Limitations của bài báo.

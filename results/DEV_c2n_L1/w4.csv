@@ -1,0 +1,35 @@
+world,kind,npeople,trial,config,success,why,err,time,travel,col,fault,min_static,min_person,info,cpu
+36,warehouse,3,0,p3+geo-haz+gcv~t3~nl~cs~stop:ppl=32;ppl_len=0.5,1,ok,0.157,43.6,18.49,,,0.566,0.724,{},12.8
+36,warehouse,3,0,mppi~t3~nl~cs~stop:ppl=100;ppl_len=0.5,1,ok,0.193,79.1,29.71,,,0.574,0.758,{},21.5
+54,clutter,3,0,p3+geo-haz+gcv~t3~nl~cs~stop:ppl=32;ppl_len=0.5,1,ok,0.184,43.3,16.38,,,0.318,0.868,{},12.5
+54,clutter,3,0,mppi~t3~nl~cs~stop:ppl=100;ppl_len=0.5,1,ok,0.188,45.9,19.53,,,0.319,1.102,{},13.2
+73,corridor,5,0,p3+geo-haz+gcv~t3~nl~cs~stop:ppl=32;ppl_len=0.5,1,ok,0.191,50.1,18.48,,,0.498,0.685,{},15.0
+73,corridor,5,0,mppi~t3~nl~cs~stop:ppl=100;ppl_len=0.5,1,ok,0.181,41.6,18.1,,,0.663,1.166,{},13.1
+89,clutter,2,0,p3+geo-haz+gcv~t3~nl~cs~stop:ppl=32;ppl_len=0.5,1,ok,0.192,47.6,16.01,,,0.379,0.868,{},14.2
+89,clutter,2,0,mppi~t3~nl~cs~stop:ppl=100;ppl_len=0.5,1,ok,0.125,53.4,19.21,,,0.514,1.311,{},13.7
+102,lobby,4,0,p3+geo-haz+gcv~t3~nl~cs~stop:ppl=32;ppl_len=0.5,1,ok,0.191,41.5,15.13,,,0.57,2.089,{},9.0
+102,lobby,4,0,mppi~t3~nl~cs~stop:ppl=100;ppl_len=0.5,1,ok,0.157,41.8,15.36,,,0.552,2.609,{},11.1
+119,clutter,5,0,p3+geo-haz+gcv~t3~nl~cs~stop:ppl=32;ppl_len=0.5,1,ok,0.168,53.2,19.28,,,0.595,1.009,{},15.6
+119,clutter,5,0,mppi~t3~nl~cs~stop:ppl=100;ppl_len=0.5,1,ok,0.182,69.6,23.37,,,0.325,0.105,{},19.0
+137,lobby,6,0,p3+geo-haz+gcv~t3~nl~cs~stop:ppl=32;ppl_len=0.5,1,ok,0.201,52.6,18.37,,,0.545,0.871,{},13.7
+137,lobby,6,0,mppi~t3~nl~cs~stop:ppl=100;ppl_len=0.5,1,ok,0.188,48.2,18.98,,,0.546,1.268,{},14.4
+150,office,6,0,p3+geo-haz+gcv~t3~nl~cs~stop:ppl=32;ppl_len=0.5,1,ok,0.153,79.5,28.49,,,0.209,0.526,{},22.2
+150,office,6,0,mppi~t3~nl~cs~stop:ppl=100;ppl_len=0.5,1,ok,0.188,57.5,23.32,,,0.108,0.348,{},18.3
+172,lobby,4,0,p3+geo-haz+gcv~t3~nl~cs~stop:ppl=32;ppl_len=0.5,1,ok,0.183,40.7,18.1,,,0.528,1.037,{},11.8
+172,lobby,4,0,mppi~t3~nl~cs~stop:ppl=100;ppl_len=0.5,1,ok,0.204,37.9,20.12,,,0.265,0.849,{},10.9
+184,clutter,3,0,p3+geo-haz+gcv~t3~nl~cs~stop:ppl=32;ppl_len=0.5,1,ok,0.188,42.9,15.32,,,0.409,0.959,{},13.2
+184,clutter,3,0,mppi~t3~nl~cs~stop:ppl=100;ppl_len=0.5,1,ok,0.187,37.3,15.12,,,0.678,0.04,{},10.2
+199,clutter,2,0,p3+geo-haz+gcv~t3~nl~cs~stop:ppl=32;ppl_len=0.5,1,ok,0.188,47.2,15.38,,,0.503,0.686,{},12.1
+199,clutter,2,0,mppi~t3~nl~cs~stop:ppl=100;ppl_len=0.5,1,ok,0.173,45.9,16.97,,,0.359,0.797,{},11.7
+211,warehouse,2,0,p3+geo-haz+gcv~t3~nl~cs~stop:ppl=32;ppl_len=0.5,1,ok,0.196,37.8,13.52,,,0.513,0.205,{},10.3
+211,warehouse,2,0,mppi~t3~nl~cs~stop:ppl=100;ppl_len=0.5,1,ok,0.194,39.8,14.27,,,0.329,0.201,{},10.3
+224,clutter,6,0,p3+geo-haz+gcv~t3~nl~cs~stop:ppl=32;ppl_len=0.5,0,va nguoi,2.059,37.8,12.57,person,0,0.587,-0.054,"{""kind"": ""person"", ""t"": 37.8, ""robot_in"": -0.0, ""person_in"": 0.81, ""robot_v"": 0.0, ""wz"": -0.0, ""bearing"": 62, ""at_fault"": 0, ""lead"": {""0.5"": {""d"": 0.79, ""miss"": 0.14, ""ahead"": 0.77, ""trk"": 1, ""sp"": 0.87, ""rv"": 0.0, ""wall"": 1.36}, ""1.0"": {""d"": 1.22, ""miss"": 0.14, ""ahead"": 1.21, ""trk"": 1, ""sp"": 0.82, ""rv"": 0.0, ""wall"": 1.36}, ""1.5"": {""d"": 1.58, ""miss"": 0.06, ""ahead"": 1.58, ""trk"": 1, ""sp"": 0.73, ""rv"": 0.2, ""wall"": 1.28}, ""2.0"": {""d"": 1.81, ""miss"": 0.03, ""ahead"": 1.81, ""trk"": 1, ""sp"": 0.42, ""rv"": 0.06, ""wall"": 1.29}, ""3.0"": {""d"": 1.75, ""miss"": 9.0, ""ahead"": 0.0, ""trk"": 1, ""sp"": 0.01, ""rv"": 0.14, ""wall"": 1.32}}, ""distracted"": 1}",9.6
+224,clutter,6,0,mppi~t3~nl~cs~stop:ppl=100;ppl_len=0.5,0,va nguoi,2.755,38.4,14.13,person,0,0.596,-0.034,"{""kind"": ""person"", ""t"": 38.4, ""robot_in"": -0.0, ""person_in"": 0.83, ""robot_v"": 0.0, ""wz"": 0.0, ""bearing"": -1, ""at_fault"": 0, ""lead"": {""0.5"": {""d"": 0.94, ""miss"": 0.13, ""ahead"": 0.93, ""trk"": 1, ""sp"": 0.89, ""rv"": 0.0, ""wall"": 1.05}, ""1.0"": {""d"": 1.39, ""miss"": 0.11, ""ahead"": 1.38, ""trk"": 1, ""sp"": 0.87, ""rv"": 0.0, ""wall"": 1.06}, ""1.5"": {""d"": 1.78, ""miss"": 0.07, ""ahead"": 1.78, ""trk"": 1, ""sp"": 0.83, ""rv"": 0.17, ""wall"": 1.13}, ""2.0"": {""d"": 2.11, ""miss"": 0.1, ""ahead"": 2.11, ""trk"": 1, ""sp"": 0.76, ""rv"": 0.27, ""wall"": 1.12}, ""3.0"": {""d"": 2.33, ""miss"": 9.0, ""ahead"": 0.0, ""trk"": 1, ""sp"": 0.0, ""rv"": 0.25, ""wall"": 1.03}}, ""distracted"": 1}",11.1
+242,lobby,6,0,p3+geo-haz+gcv~t3~nl~cs~stop:ppl=32;ppl_len=0.5,1,ok,0.2,61.7,19.29,,,0.269,0.376,{},18.8
+242,lobby,6,0,mppi~t3~nl~cs~stop:ppl=100;ppl_len=0.5,1,ok,0.158,65.6,26.21,,,0.512,0.202,{},19.7
+261,warehouse,3,0,p3+geo-haz+gcv~t3~nl~cs~stop:ppl=32;ppl_len=0.5,1,ok,0.194,39.8,16.1,,,0.469,1.388,{},10.9
+261,warehouse,3,0,mppi~t3~nl~cs~stop:ppl=100;ppl_len=0.5,1,ok,0.179,31.6,16.18,,,0.294,1.503,{},7.4
+276,warehouse,6,0,p3+geo-haz+gcv~t3~nl~cs~stop:ppl=32;ppl_len=0.5,1,ok,0.181,43.9,19.7,,,0.538,0.917,{},13.6
+276,warehouse,6,0,mppi~t3~nl~cs~stop:ppl=100;ppl_len=0.5,0,va nguoi,7.631,35.3,13.3,person,0,0.211,-0.052,"{""kind"": ""person"", ""t"": 35.3, ""robot_in"": 0.0, ""person_in"": 0.65, ""robot_v"": 0.0, ""wz"": 0.0, ""bearing"": 11, ""at_fault"": 0, ""lead"": {""0.5"": {""d"": 0.8, ""miss"": 0.25, ""ahead"": 0.76, ""trk"": 1, ""sp"": 0.69, ""rv"": 0.0, ""wall"": 0.51}, ""1.0"": {""d"": 1.16, ""miss"": 0.32, ""ahead"": 1.12, ""trk"": 1, ""sp"": 0.84, ""rv"": 0.0, ""wall"": 0.51}, ""1.5"": {""d"": 1.57, ""miss"": 0.33, ""ahead"": 1.54, ""trk"": 1, ""sp"": 0.86, ""rv"": 0.0, ""wall"": 0.51}, ""2.0"": {""d"": 2.0, ""miss"": 0.36, ""ahead"": 1.97, ""trk"": 1, ""sp"": 0.85, ""rv"": 0.0, ""wall"": 0.51}, ""3.0"": {""d"": 2.89, ""miss"": 0.45, ""ahead"": 2.86, ""trk"": 1, ""sp"": 0.87, ""rv"": 0.13, ""wall"": 0.51}}, ""distracted"": 1}",10.1
+290,office,4,0,p3+geo-haz+gcv~t3~nl~cs~stop:ppl=32;ppl_len=0.5,1,ok,0.178,60.2,20.62,,,0.189,0.541,{},14.4
+290,office,4,0,mppi~t3~nl~cs~stop:ppl=100;ppl_len=0.5,1,ok,0.156,92.8,26.57,,,0.238,1.227,{},20.5

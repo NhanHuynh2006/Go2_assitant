@@ -17,7 +17,7 @@ SYSID=(dyn/sysid_real.py dyn/HUONG_DAN_DO.md)
 DEPLOY=(deploy/real_trial.py deploy/dog_agent.py deploy/replay_perception.py deploy/bench_steps.py deploy/py38check.py
         deploy/caminfo_relay.py deploy/start_stack.sh deploy/estop.sh deploy/verify_on_dog.sh deploy/DEPLOY.md
         deploy/live_view_dog.py deploy/live_view_laptop.sh deploy/twin_realprep.rviz deploy/lidar_noise_monitor.py research/lidar_noise_scan.py
-        deploy/speed_level.py dyn/deadband_real.py
+        deploy/speed_level.py dyn/deadband_real.py deploy/stop_guard.py
         deploy/loc_core.py deploy/loc_lidar_node.py deploy/loc_fusion_node.py deploy/loc_replay.py)   # 30/11: sua doi #4 (du thao)
 DOCS=(results/frozen_C1/SHA256SUMS_TEST research/FROZEN.md audit/REAL_PREREG.md audit/REAL_SCHEDULE.csv audit/real_power.py CHECKLIST_ROBOT_THUC.md)
 ALL=("${FROZEN[@]}" "${RUNTIME[@]}" "${SYSID[@]}" "${DEPLOY[@]}" "${DOCS[@]}")
